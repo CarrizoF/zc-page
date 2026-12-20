@@ -1,0 +1,3871 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+  <style id="zc-motion">
+    :root {
+      /* Brand Motion Identity: 4 directional curves + 4 duration steps */
+      --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+      --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+      --ease-snap: cubic-bezier(0.2, 0, 0, 1);
+      --ease-pop: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+      --dur-micro: 110ms;
+      --dur-quick: 190ms;
+      --dur-std: 300ms;
+      --dur-heavy: 360ms;
+      --dur-exit: 220ms;
+    }
+
+    /* Ambient Layer: Counter-motion halo on Hero (GPU-composited only) */
+    .hero { isolation: isolate; }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: -14% -8%;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(44% 48% at 22% 24%, rgba(20, 60, 255, 0.42), transparent 68%),
+        radial-gradient(38% 42% at 82% 28%, rgba(6, 182, 212, 0.24), transparent 66%);
+      transform: translate3d(0, var(--hero-py, 0px), 0);
+      will-change: transform;
+    }
+
+    /* Hero Coordinated Entry: Headline -> Copy -> CTA -> Stage (Total < 500ms) */
+    .hero-copy {
+      animation: zcFadeRise 380ms var(--ease-enter) 180ms both;
+    }
+    .hero-center > .btn {
+      animation: zcFadeRise 360ms var(--ease-enter) 240ms both;
+    }
+    .hero-tile {
+      --rx: 0deg;
+      --ry: 0deg;
+      --sheen-x: 50%;
+      --sheen-y: 50%;
+      position: relative;
+      overflow: hidden;
+      animation: zcTileIn 380ms var(--ease-enter) calc(260ms + var(--stagger, 0) * 50ms) both;
+      transform-style: preserve-3d;
+      transition:
+        transform var(--dur-std) var(--ease-enter),
+        background-color var(--dur-quick) var(--ease-snap),
+        border-color var(--dur-quick) var(--ease-snap);
+    }
+    .hero-tile::after,
+    .product-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        circle 130px at var(--sheen-x, 50%) var(--sheen-y, 50%),
+        rgba(255, 255, 255, 0.32),
+        rgba(6, 182, 212, 0.12) 42%,
+        transparent 72%
+      );
+      transition: opacity var(--dur-quick) var(--ease-snap);
+    }
+    .hero-tile.is-tilting::after,
+    .product-card.is-tilting .product-media::after { opacity: 1; }
+
+    /* Secondary Layer: 3D Vinyl Tilt + Dynamic Drop-Shadow Depth */
+    .hero-tile.is-tilting {
+      transform: perspective(650px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px);
+    }
+    .product-media { position: relative; }
+    .product-card.is-tilting .product-media img {
+      transform: perspective(600px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.06);
+      filter: drop-shadow(calc(var(--ry) * -1.4) 16px 20px rgba(17, 19, 26, 0.22));
+      transition: transform var(--dur-micro) var(--ease-snap), filter var(--dur-micro) var(--ease-snap);
+    }
+
+    @keyframes zcFadeRise {
+      from { opacity: 0; transform: translate3d(0, 14px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes zcTileIn {
+      from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.96); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Disney Button Press: Anticipation -> Squash -> Spring Follow-Through */
+    .btn, .btn-add-card, .fab-wa {
+      transition:
+        transform var(--dur-quick) var(--ease-pop),
+        background-color var(--dur-quick) var(--ease-snap),
+        border-color var(--dur-quick) var(--ease-snap),
+        box-shadow var(--dur-quick) var(--ease-snap);
+    }
+    .btn:active, .btn-add-card:active, .fab-wa:active {
+      transform: scale(0.96, 0.94) translateY(1px);
+      transition-duration: var(--dur-micro);
+      transition-timing-function: var(--ease-snap);
+    }
+    .btn-add-card.added {
+      animation: zcSuccessPop 340ms var(--ease-pop);
+    }
+    @keyframes zcSuccessPop {
+      0% { transform: scale(0.94); }
+      55% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    /* Animated SVG Checkmark Draw inside Added Button */
+    .zc-check-ico {
+      width: 15px;
+      height: 15px;
+      vertical-align: -2px;
+      margin-right: 4px;
+    }
+    .zc-check-ico path {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      animation: zcDrawCheck 260ms var(--ease-enter) 40ms forwards;
+    }
+    @keyframes zcDrawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Sliding Thumb inside Connected Segmented Controls (Framer-like layout glide) */
+    .seg-group { position: relative; }
+    .seg-group .seg-item { position: relative; z-index: 1; }
+    .seg-group.has-thumb .seg-item.active {
+      background: transparent;
+      box-shadow: none;
+    }
+    .seg-thumb {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      height: calc(100% - 8px);
+      border-radius: 9px;
+      background: var(--surface);
+      box-shadow: 0 2px 6px rgba(17, 19, 26, 0.11);
+      pointer-events: none;
+      z-index: 0;
+      transition: transform 220ms var(--ease-snap), width 220ms var(--ease-snap);
+      will-change: transform, width;
+    }
+    .seg-group.compact .seg-thumb {
+      top: 3px;
+      height: calc(100% - 6px);
+      border-radius: 7px;
+    }
+
+    /* True Enter (> Exit) Choreography for Overlays, Drawers & Modals */
+    .overlay {
+      display: flex;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity var(--dur-exit) var(--ease-exit),
+        visibility 0ms linear var(--dur-exit);
+    }
+    .overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        opacity var(--dur-heavy) var(--ease-enter),
+        visibility 0ms linear 0ms;
+    }
+    .overlay .drawer {
+      transform: translate3d(100%, 0, 0);
+      transition: transform var(--dur-exit) var(--ease-exit);
+    }
+    .overlay.open .drawer {
+      transform: translate3d(0, 0, 0);
+      transition: transform var(--dur-heavy) var(--ease-enter);
+    }
+    .overlay.left .nav-drawer {
+      transform: translate3d(-100%, 0, 0);
+      transition: transform var(--dur-exit) var(--ease-exit);
+    }
+    .overlay.left.open .nav-drawer {
+      transform: translate3d(0, 0, 0);
+      transition: transform var(--dur-heavy) var(--ease-enter);
+    }
+    .overlay .modal-box,
+    .overlay .quickview-box,
+    .overlay .auth-box,
+    .overlay .chat-box {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0) scale(0.97);
+      transition:
+        transform var(--dur-exit) var(--ease-exit),
+        opacity var(--dur-exit) var(--ease-exit);
+    }
+    .overlay.open .modal-box,
+    .overlay.open .quickview-box,
+    .overlay.open .auth-box,
+    .overlay.open .chat-box {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      transition:
+        transform var(--dur-heavy) var(--ease-enter),
+        opacity var(--dur-std) var(--ease-enter);
+    }
+
+    /* Scroll-Triggered Choreographed Reveals (1/3 distance rule: subtle 18px rise) */
+    .zc-reveal {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0) scale(0.985);
+      transition:
+        opacity var(--dur-std) var(--ease-enter) var(--rev-delay, 0ms),
+        transform var(--dur-std) var(--ease-enter) var(--rev-delay, 0ms);
+    }
+    .zc-reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Quick View Surface Switch & Scale Comparator Elastic Settle */
+    .qv-stage img.zc-surface-pop {
+      animation: zcSurfaceSettle 240ms var(--ease-enter);
+    }
+    @keyframes zcSurfaceSettle {
+      from { transform: scale(0.95); opacity: 0.72; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .scale-sticker-rect {
+      transition:
+        width 220ms var(--ease-pop),
+        height 220ms var(--ease-pop),
+        box-shadow 220ms var(--ease-snap);
+    }
+    .scale-sticker-rect.zc-sizing {
+      box-shadow: 0 0 0 5px rgba(20, 60, 255, 0.24);
+    }
+
+    /* Corporate Error Shake (Firm, 0% Overshoot, 3 oscillations in 340ms) */
+    .zc-shake {
+      animation: zcShake 340ms ease-in-out;
+      border-color: var(--err) !important;
+    }
+    @keyframes zcShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-10px); }
+      38% { transform: translateX(9px); }
+      58% { transform: translateX(-6px); }
+      78% { transform: translateX(4px); }
+    }
+
+    /* Chat Message Entry */
+    .msg {
+      animation: zcMsgIn 240ms var(--ease-enter) both;
+    }
+    @keyframes zcMsgIn {
+      from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Ambient Success Micro-Particles (Vinyl Confetti Burst) */
+    .zc-particle {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 150;
+      animation: zcBurst 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes zcBurst {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale(0.2) rotate(var(--rot)); }
+    }
+
+    /* Smooth FAQ Answer Reveal */
+    .faq-item[open] .faq-answer {
+      animation: zcFadeRise 240ms var(--ease-enter);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero::before { transform: none !important; }
+      .zc-reveal { opacity: 1 !important; transform: none !important; }
+      .zc-particle { display: none !important; }
+      .overlay, .overlay .drawer, .overlay .nav-drawer,
+      .overlay .modal-box, .overlay .quickview-box,
+      .overlay .auth-box, .overlay .chat-box { transition: none !important; transform: none !important; }
+    }
+  </style>
+  </body>
+  <script id="zc-motion-engine">
+  (() => {
+    'use strict';
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+    /* 1. Ambient Hero Counter-Motion on Scroll (22% inverse speed, rAF-throttled) */
+    const heroEl = document.querySelector('.hero');
+    let heroTicking = false;
+    function syncHeroParallax() {
+      heroTicking = false;
+      if (!heroEl || reducedMotion.matches) return;
+      const y = window.scrollY;
+      if (y < heroEl.offsetHeight + 120) {
+        heroEl.style.setProperty('--hero-py', `${Math.round(y * -0.22)}px`);
+      }
+    }
+    window.addEventListener('scroll', () => {
+      if (!heroTicking) {
+        heroTicking = true;
+        requestAnimationFrame(syncHeroParallax);
+      }
+    }, { passive: true });
+
+    /* 2. Hero Tile Stagger Indexing */
+    function tagHeroTiles() {
+      document.querySelectorAll('.hero-tile').forEach((tile, idx) => {
+        tile.style.setProperty('--stagger', String(idx));
+      });
+    }
+
+    /* 3. Scroll-Triggered Choreographed Reveals (Capped < 360ms stagger, never hides above-the-fold) */
+    const REVEAL_SELECTOR = '.cat-tile, .product-card, .b2b-list li, .client-item, .gallery-item, .review-quote, .faq-item, .studio-grid';
+    let revealQueue = [];
+    let queueTimer = null;
+
+    const revealObserver = !reducedMotion.matches && 'IntersectionObserver' in window
+      ? new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            revealObserver.unobserve(entry.target);
+            revealQueue.push(entry.target);
+          });
+          if (revealQueue.length && !queueTimer) {
+            queueTimer = requestAnimationFrame(() => {
+              const batch = revealQueue.splice(0);
+              const maxDelay = 300;
+              const step = batch.length > 1 ? Math.min(50, Math.floor(maxDelay / batch.length)) : 0;
+              batch.forEach((el, idx) => {
+                el.style.setProperty('--rev-delay', `${idx * step}ms`);
+                el.classList.add('is-visible');
+              });
+              queueTimer = null;
+            });
+          }
+        }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' })
+      : null;
+
+    function scanReveals() {
+      if (!revealObserver) return;
+      const vh = window.innerHeight;
+      document.querySelectorAll(REVEAL_SELECTOR).forEach(el => {
+        if (el.dataset.zcRevealInit) return;
+        el.dataset.zcRevealInit = '1';
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.92) {
+          el.classList.add('is-visible');
+        } else {
+          el.classList.add('zc-reveal');
+          revealObserver.observe(el);
+        }
+      });
+    }
+
+    /* 4. Connected Segmented Sliding Thumb (Survives innerHTML re-renders via rect cache) */
+    const prevThumbRects = new Map();
+
+    function getGroupKey(group) {
+      if (group.id) return group.id;
+      const aria = group.getAttribute('aria-label');
+      if (aria) return aria;
+      const firstAction = group.querySelector('[data-action]');
+      return firstAction ? `${firstAction.dataset.action}_${firstAction.dataset.id || ''}` : '';
+    }
+
+    function syncSegGroups() {
+      document.querySelectorAll('.seg-group').forEach(group => {
+        const active = group.querySelector('.seg-item.active');
+        if (!active || active.offsetWidth === 0) return;
+
+        let thumb = group.querySelector(':scope > .seg-thumb');
+        if (!thumb) {
+          thumb = document.createElement('span');
+          thumb.className = 'seg-thumb';
+          thumb.setAttribute('aria-hidden', 'true');
+          group.prepend(thumb);
+          group.classList.add('has-thumb');
+        }
+
+        const key = getGroupKey(group);
+        const targetX = active.offsetLeft;
+        const targetW = active.offsetWidth;
+        const prev = key ? prevThumbRects.get(key) : null;
+
+        if (prev && (prev.x !== targetX || prev.w !== targetW) && !reducedMotion.matches) {
+          thumb.style.transition = 'none';
+          thumb.style.transform = `translate3d(${prev.x}px, 0, 0)`;
+          thumb.style.width = `${prev.w}px`;
+          void thumb.offsetWidth;
+          thumb.style.transition = '';
+        }
+
+        thumb.style.transform = `translate3d(${targetX}px, 0, 0)`;
+        thumb.style.width = `${targetW}px`;
+        if (key) prevThumbRects.set(key, { x: targetX, w: targetW });
+      });
+    }
+
+    /* 5. Secondary Layer: 3D Die-Cut Tilt & Holographic Sheen (Desktop fine pointer) */
+    if (finePointer.matches && !reducedMotion.matches) {
+      let tiltRaf = null;
+      document.addEventListener('pointermove', (e) => {
+        const card = e.target.closest('.hero-tile, .product-card');
+        if (!card) return;
+        if (tiltRaf) return;
+        tiltRaf = requestAnimationFrame(() => {
+          tiltRaf = null;
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const ry = ((px - 0.5) * 9).toFixed(2);
+          const rx = ((0.5 - py) * 9).toFixed(2);
+          card.style.setProperty('--rx', `${rx}deg`);
+          card.style.setProperty('--ry', `${ry}deg`);
+          card.style.setProperty('--sheen-x', `${Math.round(px * 100)}%`);
+          card.style.setProperty('--sheen-y', `${Math.round(py * 100)}%`);
+          card.classList.add('is-tilting');
+        });
+      });
+
+      document.addEventListener('pointerout', (e) => {
+        const card = e.target.closest('.hero-tile, .product-card');
+        if (card && !card.contains(e.relatedTarget)) {
+          card.classList.remove('is-tilting');
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+        }
+      });
+    }
+
+    /* 6. Ambient Success Celebration: Micro-Particle Burst + SVG Checkmark Draw */
+    const BURST_COLORS = ['#143cff', '#06b6d4', '#db2777', '#16a34a', '#11131a'];
+
+    function spawnSuccessBurst(el) {
+      if (!el || reducedMotion.matches) return;
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+
+      for (let i = 0; i < 7; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'zc-particle';
+        const angle = (Math.PI * 2 * i) / 7 + (Math.random() * 0.4 - 0.2);
+        const dist = 26 + Math.random() * 24;
+        dot.style.left = `${cx}px`;
+        dot.style.top = `${cy}px`;
+        dot.style.backgroundColor = BURST_COLORS[i % BURST_COLORS.length];
+        dot.style.setProperty('--dx', `${Math.round(Math.cos(angle) * dist)}px`);
+        dot.style.setProperty('--dy', `${Math.round(Math.sin(angle) * dist - 8)}px`);
+        dot.style.setProperty('--rot', `${Math.round(Math.random() * 140 - 70)}deg`);
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 450);
+      }
+    }
+
+    function triggerShake(el) {
+      if (!el || reducedMotion.matches) return;
+      el.classList.remove('zc-shake');
+      void el.offsetWidth;
+      el.classList.add('zc-shake');
+      setTimeout(() => el.classList.remove('zc-shake'), 380);
+    }
+
+    /* Hook interactive clicks for Success Burst, Checkmark Draw, Quick View pop & Error Shake */
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const act = btn.dataset.action;
+
+      if (act === 'add-catalog-cart' || act === 'qv-add-cart' || act === 'add-custom-cart') {
+        spawnSuccessBurst(btn);
+        if (act === 'add-catalog-cart') {
+          setTimeout(() => {
+            if (btn.classList.contains('added')) {
+              btn.innerHTML = `<svg class="zc-check-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>Sumado`;
+            }
+          }, 25);
+        }
+      }
+
+      if (act === 'qv-surface') {
+        requestAnimationFrame(() => {
+          const img = document.querySelector('.qv-stage img');
+          if (img) {
+            img.classList.remove('zc-surface-pop');
+            void img.offsetWidth;
+            img.classList.add('zc-surface-pop');
+          }
+        });
+      }
+
+      if (act === 'apply-coupon') {
+        requestAnimationFrame(() => {
+          const row = document.getElementById('cartCouponRow');
+          const inp = document.getElementById('couponInput');
+          if (row && row.classList.contains('hidden')) triggerShake(inp);
+        });
+      }
+    });
+
+    /* Scale Comparator Sizing Ring Pulse */
+    const sizeRange = document.getElementById('studioSizeRange');
+    if (sizeRange) {
+      let sizePulseTimer;
+      sizeRange.addEventListener('input', () => {
+        const rect = document.querySelector('.scale-sticker-rect');
+        if (!rect) return;
+        rect.classList.add('zc-sizing');
+        clearTimeout(sizePulseTimer);
+        sizePulseTimer = setTimeout(() => rect.classList.remove('zc-sizing'), 220);
+      });
+    }
+
+    /* Error Shake on Wrong Admin Password */
+    const authErr = document.getElementById('authError');
+    if (authErr) {
+      new MutationObserver(() => {
+        if (!authErr.classList.contains('hidden')) {
+          triggerShake(document.getElementById('adminPwdInput'));
+          triggerShake(document.querySelector('.auth-box'));
+        }
+      }).observe(authErr, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    /* Observe Dynamic DOM Re-renders (Catalog, QuickView, Cart, Hero) */
+    const dynamicTargets = [
+      '#heroShowcaseGrid',
+      '#categoryCardsGrid',
+      '#materialFilterBar',
+      '#catalogGrid',
+      '#quickViewContent',
+      '#clientsGrid',
+      '#galleryGrid',
+      '#cartOverlay'
+    ];
+    const domObserver = new MutationObserver(() => {
+      requestAnimationFrame(() => {
+        tagHeroTiles();
+        syncSegGroups();
+        scanReveals();
+      });
+    });
+    dynamicTargets.forEach(sel => {
+      const node = document.querySelector(sel);
+      if (node) domObserver.observe(node, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    });
+
+    window.addEventListener('resize', () => requestAnimationFrame(syncSegGroups), { passive: true });
+
+    /* Initial Boot */
+    requestAnimationFrame(() => {
+      tagHeroTiles();
+      syncSegGroups();
+      scanReveals();
+    });
+  })();
+  </script>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ZC Vinilos | Stickers UV y Holográficos en Punta Alta y Bahía Blanca</title>
+  <meta name="description" content="Stickers y calcos en vinilo UV, holográfico y transparente resistentes al agua y sol. Catálogo por categorías, cotizador personalizado y promos mayoristas en Punta Alta, Bahía Blanca y envíos a toda Argentina." />
+  <meta name="theme-color" content="#0d194d" />
+
+  <!-- Open Graph para compartir en WhatsApp e Instagram -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="ZC Vinilos" />
+  <meta property="og:title" content="ZC Vinilos | Stickers UV y Holográficos en Punta Alta y Bahía Blanca" />
+  <meta property="og:description" content="Calcos que bancan agua, sol y mate. Cotizá diseños personalizados por volumen o pedí packs para emprendedores y revendedores." />
+  <meta property="og:image" content="og-zc-vinilos.jpg" />
+
+  <!-- Favicon SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23143cff'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='26' fill='%23ffffff'%3EZC%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Palette: Crisp Vinyl Release-Liner Light + Print-Shop Ultramarine Ink */
+      --bg: #f7f7f3;
+      --surface: #ffffff;
+      --surface-2: #eceee8;
+      --ink: #11131a;
+      --muted: #4b5060;
+      --border: rgba(17, 19, 26, 0.11);
+      --border-strong: rgba(17, 19, 26, 0.2);
+      --accent: #143cff;
+      --accent-hover: #0e2fd1;
+      --accent-soft: rgba(20, 60, 255, 0.09);
+      --hero-bg: #0c1642;
+      --hero-ink: #f7f8fc;
+      --hero-muted: #cdd6f6;
+
+      /* Genuine Semantic States */
+      --ok: #15803d;
+      --ok-soft: #eaf8ef;
+      --warn: #a16207;
+      --err: #c81e1e;
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+
+      /* Strictly 2 Font Families + 3 Body Type Steps */
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --text-heading: clamp(1.75rem, 3.1vw, 2.5rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 22px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-soft: 0 12px 32px rgba(17, 19, 26, 0.08);
+      --shadow-modal: 0 24px 60px rgba(12, 22, 66, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body.overlay-open { overflow: hidden; }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1220px, 100% - 32px); margin-inline: auto; }
+    .hidden { display: none !important; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .ico { width: 18px; height: 18px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .ico-lg { width: 22px; height: 22px; }
+
+    /* Typography Hierarchy */
+    h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+    h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+    p { max-width: 62ch; }
+
+    /* Borderless Fixed Header (Bleeds over Hero at y = 0, clean frosted surface on scroll) */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      color: var(--hero-ink);
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background-color 200ms var(--ease), color 200ms var(--ease), border-color 200ms var(--ease);
+    }
+    .header.scrolled {
+      background: rgba(247, 247, 243, 0.94);
+      backdrop-filter: blur(14px);
+      color: var(--ink);
+      border-bottom-color: var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 72px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.45rem;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+    .nav-desktop a {
+      opacity: 0.84;
+      white-space: nowrap;
+      transition: opacity 160ms var(--ease);
+    }
+    .nav-desktop a:hover { opacity: 1; }
+    .header-search { flex: 1; max-width: 230px; position: relative; }
+    .header-search input {
+      width: 100%;
+      padding: 8px 12px 8px 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--hero-ink);
+      font-size: var(--text-sm);
+      outline: none;
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+    }
+    .header-search input::placeholder { color: rgba(247, 248, 252, 0.72); }
+    .header.scrolled .header-search input {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .header.scrolled .header-search input::placeholder { color: var(--muted); }
+    .header-search input:focus { border-color: var(--accent); }
+    .header-search .search-ico {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      opacity: 0.75;
+    }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      height: 40px;
+      min-width: 40px;
+      padding: 0 12px;
+      border-radius: var(--r-sm);
+      background: rgba(255, 255, 255, 0.12);
+      color: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      position: relative;
+      transition: background-color 160ms var(--ease), transform 140ms var(--ease);
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .header.scrolled .icon-btn { background: var(--surface-2); color: var(--ink); }
+    .header.scrolled .icon-btn:hover { background: #e1e4dc; }
+    .icon-btn.cart-trigger { background: var(--accent); color: #ffffff; }
+    .icon-btn.cart-trigger:hover { background: var(--accent-hover); }
+    .icon-btn:active { transform: scale(0.96); }
+    .cart-count {
+      font-variant-numeric: tabular-nums;
+      font-size: var(--text-sm);
+      font-weight: 800;
+    }
+    .cart-count.pop { animation: countPop 320ms var(--ease); }
+    @keyframes countPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+    .mobile-only { display: none; }
+    .mobile-search-bar {
+      display: none;
+      padding: 0 16px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-search-bar.open { display: block; }
+    .mobile-search-bar input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: var(--text-body);
+      outline: none;
+    }
+
+    /* Primary & Utility Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: var(--r-sm);
+      font-size: var(--text-body);
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease), transform 140ms var(--ease), border-color 160ms var(--ease);
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-light { background: #ffffff; color: var(--ink); }
+    .btn-light:hover { background: #eef1ff; }
+    .btn-dark { background: var(--ink); color: #ffffff; }
+    .btn-dark:hover { background: #232734; }
+    .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--border-strong); }
+    .btn-outline:hover { border-color: var(--ink); }
+    .btn-wa { background: var(--wa); color: #ffffff; }
+    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-sm { padding: 9px 15px; font-size: var(--text-sm); }
+
+    /* Connected Segmented Controls (Non-button mode/filter/size selectors) */
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 2px;
+    }
+    .seg-group.full { display: flex; width: 100%; }
+    .seg-group input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .seg-item {
+      position: relative;
+      flex: 1;
+      text-align: center;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease);
+    }
+    .seg-item:hover { color: var(--ink); }
+    .seg-item.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(17, 19, 26, 0.09);
+    }
+    .seg-group.compact { padding: 3px; border-radius: 9px; }
+    .seg-group.compact .seg-item { padding: 5px 6px; border-radius: 7px; }
+
+    /* Hero: Full-Bleed Chromatic Studio from y = 0 + Centered Monumental Headline + Wide Interactive Stage */
+    .hero {
+      background:
+        radial-gradient(62% 58% at 18% 12%, rgba(20, 60, 255, 0.72), transparent 68%),
+        radial-gradient(50% 55% at 86% 18%, rgba(6, 182, 212, 0.34), transparent 64%),
+        radial-gradient(48% 50% at 50% 96%, rgba(219, 39, 119, 0.22), transparent 72%),
+        var(--hero-bg);
+      color: var(--hero-ink);
+      padding: 118px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.85rem, 6.8vw, 5.75rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      max-width: 16ch;
+      margin-bottom: 20px;
+    }
+    .hero-word {
+      display: inline-block;
+      animation: wordRise 520ms var(--ease) both;
+      animation-delay: calc(var(--i, 0) * 45ms);
+    }
+    @keyframes wordRise {
+      from { transform: translateY(14px); opacity: 0.2; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .hero-copy {
+      font-size: var(--text-body);
+      color: var(--hero-muted);
+      max-width: 52ch;
+      margin-bottom: 28px;
+    }
+    .hero-stage {
+      width: 100%;
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .hero-tile {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--r-md);
+      padding: 20px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+      color: var(--hero-ink);
+      transition: transform 200ms var(--ease), background-color 200ms var(--ease), border-color 200ms var(--ease);
+    }
+    .hero-tile:hover {
+      transform: translateY(-6px) rotate(-1deg);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+    .hero-tile:nth-child(even):hover { transform: translateY(-6px) rotate(1deg); }
+    .hero-tile img {
+      width: 118px;
+      height: 118px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 14px 20px rgba(6, 10, 34, 0.45));
+    }
+    .hero-tile-name {
+      font-weight: 700;
+      font-size: var(--text-sm);
+      line-height: 1.25;
+    }
+    .hero-tile-meta {
+      font-size: var(--text-sm);
+      color: var(--hero-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sections */
+    .section { padding: 72px 0; }
+    .section-tight { padding: 52px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: var(--text-body);
+      margin-top: 8px;
+    }
+
+    /* Categories Visual Strip (Real Sticker Thumbs, surface tint, zero badges) */
+    .categories-section {
+      padding: 56px 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 12px;
+    }
+    .cat-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      transition: transform 180ms var(--ease), border-color 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease);
+    }
+    .cat-tile:hover { transform: translateY(-3px); border-color: var(--ink); }
+    .cat-tile.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .cat-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      padding: 6px;
+    }
+    .cat-tile.active .cat-thumb { background: rgba(255, 255, 255, 0.12); }
+    .cat-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 8px rgba(17, 19, 26, 0.14));
+    }
+    .cat-tile strong { font-size: var(--text-sm); font-weight: 700; line-height: 1.2; }
+    .cat-tile span { font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+    .cat-tile.active span { color: rgba(255, 255, 255, 0.76); }
+
+    /* Catalog: Pack Incentive Strip + Segmented Filter Toolbar + Clean Product Grid */
+    .pack-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      margin-bottom: 24px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .pack-strip.unlocked { border-color: rgba(21, 128, 61, 0.4); }
+    .pack-strip-text { font-size: var(--text-body); font-weight: 600; }
+    .pack-strip.unlocked .pack-strip-text { color: var(--ok); }
+    .pack-bar-wrap { width: min(260px, 100%); }
+    .pack-track { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .pack-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 240ms var(--ease), background-color 240ms var(--ease);
+    }
+    .pack-strip.unlocked .pack-fill { background: var(--ok); }
+
+    .catalog-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .toolbar-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .results-count { font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+    .sort-select {
+      padding: 8px 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      outline: none;
+    }
+    .text-link {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), border-color 200ms var(--ease);
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
+      border-color: var(--border-strong);
+    }
+    .product-media {
+      aspect-ratio: 1 / 1;
+      background: var(--surface-2);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 16px rgba(17, 19, 26, 0.14));
+      transition: transform 220ms var(--ease);
+    }
+    .product-card:hover .product-media img { transform: scale(1.06); }
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .product-title {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 700;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .product-meta {
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .card-bottom {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 6px;
+    }
+    .price-list {
+      font-size: var(--text-body);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .btn-add-card {
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease), transform 140ms var(--ease);
+    }
+    .btn-add-card:hover { background: var(--accent); }
+    .btn-add-card.added { background: var(--ok); }
+    .catalog-load-more {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Full-Bleed B2B Band (Asymmetric Editorial Split, Hairline Dividers, One Primary CTA) */
+    .b2b-band {
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      padding: 76px 0;
+    }
+    .b2b-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .b2b-band p {
+      color: var(--hero-muted);
+      margin: 16px 0 28px;
+    }
+    .b2b-list {
+      list-style: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .b2b-list li {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: var(--text-body);
+    }
+    .b2b-list strong { font-weight: 700; color: #ffffff; }
+    .b2b-list span { color: var(--hero-muted); font-size: var(--text-sm); text-align: right; }
+
+    /* Trusted Local Businesses Band (Directly validates B2B) */
+    .clients-band {
+      background: var(--surface);
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .clients-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 16px;
+    }
+    .client-item {
+      padding: 18px 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .client-item img { max-height: 52px; max-width: 130px; object-fit: contain; }
+    .client-item span { font-size: var(--text-sm); font-weight: 600; color: var(--muted); }
+
+    /* Custom Multi-Design Studio + Real-Time Scale Comparator (Flat Workbench, 1px Dividers) */
+    .studio-grid {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      overflow: hidden;
+    }
+    .studio-col { padding: 30px; }
+    .studio-col + .studio-col { border-left: 1px solid var(--border); }
+
+    .upload-drop {
+      border: 2px dashed var(--border-strong);
+      background: var(--bg);
+      border-radius: var(--r-md);
+      padding: 24px 18px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+    }
+    .upload-drop:hover, .upload-drop.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .upload-drop strong { font-size: var(--text-body); }
+    .upload-note { font-size: var(--text-sm); color: var(--muted); max-width: 44ch; }
+
+    .designs-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 18px 0 10px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+    .designs-head-actions { display: flex; align-items: center; gap: 14px; }
+    .designs-list {
+      display: flex;
+      flex-direction: column;
+      max-height: 290px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+    }
+    .designs-empty {
+      margin-top: 14px;
+      padding: 14px 0;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .design-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .design-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      background: var(--bg);
+      object-fit: contain;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .design-info { flex: 1; min-width: 0; }
+    .design-name {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dpi-status {
+      display: block;
+      margin-top: 2px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .dpi-ok { color: var(--ok); }
+    .dpi-warn { color: var(--warn); }
+    .dpi-bad { color: var(--err); }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 3px 6px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .qty-stepper button { width: 24px; height: 24px; font-weight: 800; }
+    .del-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      color: var(--err);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .del-icon-btn:hover { background: rgba(200, 30, 30, 0.08); }
+
+    /* Scale Comparator */
+    .scale-block {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .scale-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .scale-stage {
+      height: 152px;
+      background: var(--bg);
+      border-radius: var(--r-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 16px;
+    }
+    .ref-silhouette { display: flex; align-items: center; justify-content: center; }
+    .ref-thermo {
+      width: 46px;
+      height: 122px;
+      border-radius: 10px 10px 6px 6px;
+      background: linear-gradient(90deg, #1b1e2b 0%, #34394f 38%, #161822 100%);
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .ref-thermo::before {
+      content: '';
+      position: absolute;
+      top: -11px;
+      width: 28px;
+      height: 12px;
+      border-radius: 4px 4px 0 0;
+      background: #474d68;
+    }
+    .ref-card {
+      width: 118px;
+      height: 75px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #1d2238, #364166);
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .ref-card::before {
+      content: '';
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      width: 18px;
+      height: 13px;
+      border-radius: 3px;
+      background: #d8c27a;
+      opacity: 0.72;
+    }
+    .scale-sticker-rect {
+      border: 2px dashed #ffffff;
+      background: rgba(20, 60, 255, 0.72);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: width 160ms var(--ease), height 160ms var(--ease);
+    }
+    .scale-caption { font-size: var(--text-sm); color: var(--muted); max-width: 20ch; }
+    .scale-caption strong { display: block; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+    /* Studio Controls */
+    .studio-controls { display: flex; flex-direction: column; gap: 22px; height: 100%; }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .control-hint { font-size: var(--text-sm); color: var(--muted); margin-top: 6px; }
+    .range-input { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .studio-summary {
+      margin-top: auto;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .studio-unit { font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+    .studio-total {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 800;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Gallery ("Recién salidos del plotter") */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .gallery-item figure { display: flex; flex-direction: column; gap: 10px; }
+    .gallery-media {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--r-md);
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .gallery-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 240ms var(--ease);
+    }
+    .gallery-item:hover .gallery-media img { transform: scale(1.04); }
+    .gallery-item figcaption strong { display: block; font-size: var(--text-body); font-weight: 700; }
+    .gallery-item figcaption span { font-size: var(--text-sm); color: var(--muted); }
+
+    /* Reviews & FAQ (Hairline Editorial Rhythm, No Box Cages) */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+    }
+    .review-quote p { font-size: var(--text-body); color: var(--ink); margin-bottom: 12px; }
+    .review-quote footer { font-size: var(--text-sm); color: var(--muted); font-weight: 600; }
+
+    .faq-list { border-top: 1px solid var(--border); }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item summary {
+      list-style: none;
+      padding: 20px 0;
+      font-size: var(--text-body);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-plus {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease);
+    }
+    .faq-item[open] .faq-plus { transform: rotate(45deg); background: var(--ink); color: #ffffff; }
+    .faq-answer {
+      padding-bottom: 20px;
+      font-size: var(--text-body);
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--ink);
+      color: #d6dae6;
+      padding: 56px 0 calc(40px + env(safe-area-inset-bottom));
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer-col h3 { color: #ffffff; margin-bottom: 12px; }
+    .footer-col p { color: #a7aec4; font-size: var(--text-sm); }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: var(--text-sm);
+      color: #c2c8db;
+    }
+    .footer-links a:hover { color: #ffffff; text-decoration: underline; }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 20px;
+      font-size: var(--text-sm);
+      color: #8f96ad;
+    }
+    .admin-stealth {
+      color: rgba(255, 255, 255, 0.34);
+      font-size: var(--text-sm);
+      padding: 4px 8px;
+      transition: color 180ms var(--ease);
+    }
+    .admin-stealth:hover { color: rgba(255, 255, 255, 0.85); }
+
+    /* Single Floating WhatsApp Action */
+    .fab-wa-wrap {
+      position: fixed;
+      right: 18px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 70;
+      transition: opacity 180ms var(--ease);
+    }
+    body.overlay-open .fab-wa-wrap { opacity: 0; pointer-events: none; }
+    .fab-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--wa);
+      color: #ffffff;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      box-shadow: 0 12px 26px rgba(22, 163, 74, 0.34);
+      transition: transform 160ms var(--ease), background-color 160ms var(--ease);
+    }
+    .fab-wa:hover { background: var(--wa-hover); transform: translateY(-2px); }
+
+    /* Overlays, Drawers, Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(12, 22, 66, 0.62);
+      backdrop-filter: blur(5px);
+      display: none;
+      justify-content: flex-end;
+    }
+    .overlay.open { display: flex; }
+    .overlay.center { align-items: center; justify-content: center; padding: 16px; }
+    .overlay.left { justify-content: flex-start; }
+
+    .drawer { width: min(440px, 100vw); height: 100dvh; background: var(--surface); display: flex; flex-direction: column; }
+    .nav-drawer { width: min(300px, 84vw); height: 100dvh; background: var(--surface); padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .nav-drawer a, .nav-drawer button.nav-link-btn {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-body);
+      font-weight: 600;
+      text-align: left;
+    }
+    .modal-box {
+      width: min(920px, 100%);
+      max-height: 90dvh;
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-modal);
+    }
+    .quickview-box {
+      width: min(800px, 100%);
+      max-height: 90dvh;
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-modal);
+    }
+    .quickview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 22px;
+      overflow-y: auto;
+    }
+    .qv-stage {
+      border-radius: var(--r-md);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      border: 1px solid var(--border);
+      transition: background 200ms var(--ease);
+    }
+    .qv-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.24));
+    }
+    .surface-swatches {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .surface-swatches span { font-size: var(--text-sm); font-weight: 600; color: var(--muted); }
+    .swatch-list { display: flex; gap: 8px; }
+    .swatch-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      transition: transform 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .swatch-btn.active { border-color: var(--accent); transform: scale(1.16); }
+
+    .auth-box {
+      width: min(360px, 100%);
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-modal);
+    }
+    .chat-box {
+      width: min(410px, 100vw);
+      height: min(590px, 86dvh);
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      margin: auto 16px 16px auto;
+      box-shadow: var(--shadow-modal);
+    }
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 18px 20px; }
+    .drawer-foot {
+      padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--r-sm);
+      background: var(--surface-2);
+      display: grid;
+      place-items: center;
+    }
+
+    /* Cart Internals */
+    .shipping-bar { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border); font-size: var(--text-sm); font-weight: 600; }
+    .shipping-track { height: 6px; background: var(--surface-2); border-radius: 999px; margin-top: 8px; overflow: hidden; }
+    .shipping-fill { height: 100%; background: var(--accent); width: 0%; transition: width 240ms var(--ease); }
+    .cart-pack-note { font-size: var(--text-sm); font-weight: 600; color: var(--muted); margin-bottom: 12px; }
+    .cart-pack-note.unlocked { color: var(--ok); }
+    .cart-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); align-items: center; }
+    .cart-thumb { width: 56px; height: 56px; border-radius: 10px; background: var(--bg); padding: 4px; object-fit: contain; flex-shrink: 0; }
+    .coupon-row { display: flex; gap: 8px; margin: 12px 0; }
+    .coupon-row input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: var(--text-body);
+    }
+    .tot-line { display: flex; justify-content: space-between; font-size: var(--text-sm); margin-bottom: 5px; font-variant-numeric: tabular-nums; }
+    .tot-line.grand {
+      font-size: var(--text-body);
+      font-weight: 800;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    /* Chatbot */
+    .chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); }
+    .msg { max-width: 86%; padding: 10px 13px; border-radius: 14px; font-size: var(--text-sm); white-space: pre-line; }
+    .msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); }
+    .msg.user { align-self: flex-end; background: var(--ink); color: #ffffff; }
+    .chat-suggestions { display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px; border-top: 1px solid var(--border); }
+    .chat-sug-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .chat-form { display: flex; gap: 8px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); }
+    .chat-form input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      font-size: var(--text-body);
+      outline: none;
+    }
+
+    /* Admin Modal */
+    .admin-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 10px 20px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .admin-tab {
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--muted);
+    }
+    .admin-tab.active { background: var(--ink); color: #ffffff; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .form-group label { display: block; font-size: var(--text-sm); font-weight: 700; margin-bottom: 5px; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      font-size: var(--text-body);
+      background: var(--surface);
+    }
+    .admin-note {
+      padding: 12px 14px;
+      border-left: 3px solid var(--accent);
+      background: var(--bg);
+      font-size: var(--text-sm);
+      margin-bottom: 16px;
+    }
+    .folder-dropzone {
+      border: 2px dashed var(--border-strong);
+      background: var(--bg);
+      border-radius: var(--r-md);
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+    }
+    .folder-dropzone.dragover { background: var(--accent-soft); border-color: var(--accent); }
+    .admin-cat-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+    .admin-cat-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+    .admin-cat-item button { color: var(--err); font-weight: 800; }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); margin-top: 14px; }
+    .admin-table th, .admin-table td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    .admin-table input, .admin-table select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      font-size: var(--text-sm);
+    }
+    .admin-media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
+    .admin-media-item {
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+    .admin-media-item img { max-height: 60px; object-fit: contain; }
+    .admin-media-item input {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      font-size: var(--text-sm);
+      text-align: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(18px);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero-stage { grid-template-columns: repeat(2, 1fr); }
+      .b2b-grid, .studio-grid, .quickview-grid, .footer-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .studio-col + .studio-col { border-left: none; border-top: 1px solid var(--border); }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-desktop, .header-search { display: none; }
+      .mobile-only { display: inline-flex; }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: calc(100% - 24px); }
+      .header-inner { height: 64px; }
+      .hero { padding: 94px 0 46px; }
+      .hero-stage { gap: 10px; margin-top: 32px; }
+      .hero-tile { padding: 14px 10px; }
+      .hero-tile img { width: 88px; height: 88px; }
+      .section { padding: 48px 0; }
+      .cat-strip {
+        display: flex;
+        overflow-x: auto;
+        gap: 10px;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+      }
+      .cat-strip::-webkit-scrollbar { display: none; }
+      .cat-tile { min-width: 130px; flex-shrink: 0; }
+      .catalog-toolbar .seg-group {
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .catalog-toolbar .seg-group::-webkit-scrollbar { display: none; }
+      .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .product-media { padding: 14px; }
+      .product-body { padding: 12px; gap: 8px; }
+      .card-bottom { flex-direction: column; align-items: stretch; gap: 8px; }
+      .btn-add-card { width: 100%; text-align: center; }
+      .studio-col { padding: 20px 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .clients-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .overlay.center { padding: 0; }
+      .modal-box, .chat-box, .quickview-box { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0; }
+      .auth-box { width: min(340px, 92vw); }
+      .fab-wa .fab-label, .header-help-label { display: none; }
+      .fab-wa { width: 52px; height: 52px; padding: 0; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Borderless Fixed Header -->
+  <header class="header" id="siteHeader">
+    <div class="container header-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="icon-btn mobile-only" data-action="open-mobile-nav" aria-label="Abrir menú">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        </button>
+        <a href="#top" class="brand"><span class="brand-mark">ZC</span><span>ZC Vinilos</span></a>
+      </div>
+
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <a href="#categorias">Categorías</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#emprendedores">Emprendedores</a>
+        <a href="#estudio">Personalizados</a>
+        <a href="#galeria">Trabajos</a>
+        <a href="#faq">Dudas</a>
+      </nav>
+
+      <div class="header-search">
+        <span class="search-ico">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input type="search" id="searchDesktop" placeholder="Buscar diseños..." autocomplete="off" aria-label="Buscar diseños" />
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn mobile-only" data-action="toggle-mobile-search" aria-label="Buscar">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" data-action="open-chat" aria-label="Abrir asistente">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="header-help-label">Ayuda</span>
+        </button>
+        <button class="icon-btn cart-trigger" data-action="open-cart" aria-label="Abrir carrito">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span class="cart-count" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-search-bar" id="mobileSearchBar">
+      <input type="search" id="searchMobile" placeholder="Buscar diseños, holográficos o combos..." autocomplete="off" aria-label="Buscar diseños en móvil" />
+    </div>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="overlay left" id="mobileNavOverlay" role="dialog" aria-modal="true" aria-labelledby="mobileNavTitle">
+    <div class="nav-drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <span class="brand" id="mobileNavTitle" style="color:var(--ink);"><span class="brand-mark">ZC</span> ZC Vinilos</span>
+        <button class="close-btn" data-action="close-overlays" aria-label="Cerrar menú">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <a href="#categorias" data-action="close-overlays">Categorías</a>
+      <a href="#catalogo" data-action="close-overlays">Catálogo y combos</a>
+      <a href="#emprendedores" data-action="close-overlays">Emprendedores y revendedores</a>
+      <a href="#clientes" data-action="close-overlays">Negocios que confían</a>
+      <a href="#estudio" data-action="close-overlays">Stickers personalizados</a>
+      <a href="#galeria" data-action="close-overlays">Recién salidos del plotter</a>
+      <a href="#faq" data-action="close-overlays">Preguntas frecuentes</a>
+      <button class="nav-link-btn" data-action="open-chat">Asistente de consultas</button>
+    </div>
+  </div>
+
+  <!-- Hero: Centered Monumental Headline + Wide Interactive Die-Cut Stage -->
+  <section class="hero" id="top">
+    <div class="container hero-center">
+      <h1>
+        <span class="hero-word" style="--i:0">Stickers</span>
+        <span class="hero-word" style="--i:1">que</span>
+        <span class="hero-word" style="--i:2">bancan</span>
+        <span class="hero-word" style="--i:3">agua,</span>
+        <span class="hero-word" style="--i:4">sol</span>
+        <span class="hero-word" style="--i:5">y</span>
+        <span class="hero-word" style="--i:6">mate.</span>
+      </h1>
+      <p class="hero-copy">
+        Vinilo UV, holográfico y transparente cortados a medida en Punta Alta y Bahía Blanca, con envíos a todo el país.
+      </p>
+      <a href="#catalogo" class="btn btn-light">Explorar catálogo</a>
+
+      <div class="hero-stage" id="heroShowcaseGrid" aria-label="Diseños destacados del taller"></div>
+    </div>
+  </section>
+
+  <!-- Visual Categories Strip -->
+  <section class="categories-section" id="categorias">
+    <div class="container">
+      <div class="section-head">
+        <h2>Elegí por temática</h2>
+      </div>
+      <div class="cat-strip" id="categoryCardsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Catalog -->
+  <section class="section" id="catalogo">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Catálogo de diseños y combos</h2>
+          <p class="section-sub">Tocá cualquier diseño para ampliarlo y probar cómo contrasta sobre termo negro, acero, vidrio o blanco.</p>
+        </div>
+      </div>
+
+      <!-- Gamified "Armá tu Pack" Strip -->
+      <div class="pack-strip" id="packBanner">
+        <div class="pack-strip-text" id="packBannerText">Armá tu pack: llevando 5 stickers sueltos tenés 15% OFF automático en tu carrito.</div>
+        <div class="pack-bar-wrap">
+          <div class="pack-track"><div class="pack-fill" id="packBannerFill"></div></div>
+        </div>
+      </div>
+
+      <!-- Non-button Segmented Material Selector + Sort + Result Count -->
+      <div class="catalog-toolbar">
+        <div class="seg-group" id="materialFilterBar" role="tablist" aria-label="Filtrar por material"></div>
+        <div class="toolbar-right">
+          <span class="results-count" id="catalogCount"></span>
+          <button class="text-link hidden" id="clearFiltersBtn" data-action="clear-filters">Limpiar filtros</button>
+          <select class="sort-select" id="catalogSort" aria-label="Ordenar diseños">
+            <option value="featured">Orden: Destacados</option>
+            <option value="price_asc">Menor precio</option>
+            <option value="price_desc">Mayor precio</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid"></div>
+      <div class="catalog-load-more hidden" id="catalogLoadMoreWrap">
+        <button class="btn btn-outline" data-action="load-more">Mostrar más diseños</button>
+        <span class="results-count" id="catalogLoadMoreInfo"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Entrepreneurs & Resellers Full-Bleed Editorial Band -->
+  <section class="b2b-band" id="emprendedores">
+    <div class="container b2b-grid">
+      <div>
+        <h2>Stickers con tu logo y packs para revender en tu negocio</h2>
+        <p>
+          Vestí bolsas, cajas, frascos y botellas con etiquetas resistentes al agua, o sumá surtidos de alta rotación a precio mayorista desde 25 unidades.
+        </p>
+        <button class="btn btn-light" data-action="wa-entrepreneurs">Consultar lista mayorista</button>
+      </div>
+      <ul class="b2b-list">
+        <li><strong>Escalas por volumen</strong><span>Desde 25, 50 y 100 unidades</span></li>
+        <li><strong>Múltiples diseños</strong><span>Combiná modelos en el mismo pedido</span></li>
+        <li><strong>Revisión sin cargo</strong><span>Verificamos tu archivo antes de imprimir</span></li>
+        <li><strong>Entregas y envíos</strong><span>Punta Alta, Bahía Blanca y todo el país</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Trusted Local Businesses -->
+  <section class="clients-band" id="clientes">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Negocios que confían en nuestro taller</h2>
+          <p class="section-sub">Comercios y emprendimientos de Punta Alta, Bahía Blanca y la región que imprimen con ZC Vinilos.</p>
+        </div>
+      </div>
+      <div class="clients-grid" id="clientsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Multi-Design Custom Stickers + Real-Time Scale Comparator -->
+  <section class="section" id="estudio">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Cotizá tus diseños personalizados al instante</h2>
+          <p class="section-sub">Cargá uno o varios archivos, verificá su resolución real y comprobá la escala antes de sumar al carrito.</p>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left: Uploader + Design List + Scale Comparator -->
+        <div class="studio-col">
+          <label class="upload-drop" id="studioDropZone" for="studioFileInput">
+            <svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <strong>Subí uno o varios diseños (PNG, JPG o WEBP)</strong>
+            <div class="upload-note">
+              Calculamos precio por volumen y calidad DPI en el momento. Al confirmar por WhatsApp nos reenviás los archivos finales sin compresión.
+            </div>
+            <input type="file" id="studioFileInput" accept="image/*" multiple class="hidden" />
+          </label>
+
+          <div class="designs-head hidden" id="designsHead">
+            <span id="designsCountLabel">0 diseños cargados</span>
+            <div class="designs-head-actions">
+              <button class="text-link hidden" id="applyAllQtyBtn" data-action="apply-all-qty">Aplicar 10 u. a todos</button>
+              <button class="text-link" style="color:var(--err);" data-action="clear-studio-designs">Quitar todos</button>
+            </div>
+          </div>
+
+          <div id="studioDesignsContainer"></div>
+
+          <!-- Real-Time Scale Comparator -->
+          <div class="scale-block">
+            <div class="scale-head">
+              <h3>Referencia real de tamaño</h3>
+              <div class="seg-group compact" role="tablist" aria-label="Objeto de referencia">
+                <span class="seg-item active" role="tab" tabindex="0" data-action="set-scale-ref" data-ref="termo">Termo</span>
+                <span class="seg-item" role="tab" tabindex="0" data-action="set-scale-ref" data-ref="tarjeta">Tarjeta / DNI</span>
+              </div>
+            </div>
+            <div class="scale-stage">
+              <div class="ref-silhouette" id="scaleSilhouette"></div>
+              <div class="scale-caption" id="scaleCaption"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Material, Size, Quantity & Total -->
+        <div class="studio-col studio-controls">
+          <div>
+            <div class="control-label">
+              <span>Material</span>
+              <span id="materialNote" style="font-weight:500;color:var(--muted);">Colores plenos</span>
+            </div>
+            <div class="seg-group full" id="materialOptions" role="tablist" aria-label="Elegir material">
+              <span class="seg-item active" role="tab" tabindex="0" data-action="set-mat" data-mat="blanco">Vinilo blanco UV</span>
+              <span class="seg-item" role="tab" tabindex="0" data-action="set-mat" data-mat="holografico">Holográfico</span>
+              <span class="seg-item" role="tab" tabindex="0" data-action="set-mat" data-mat="transparente">Transparente</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="control-label">
+              <span>Medida (lado mayor)</span>
+              <span class="tnum" id="studioSizeVal">7 cm</span>
+            </div>
+            <input type="range" class="range-input" id="studioSizeRange" min="3" max="15" value="7" step="1" aria-label="Medida en centímetros" />
+            <p class="control-hint">Arrastrá de 3 a 15 cm y verificá el tamaño real en la referencia de la izquierda.</p>
+          </div>
+
+          <div>
+            <div class="control-label">
+              <span id="studioQtyLabel">Cantidad</span>
+              <span class="tnum" id="studioQtyVal">10 u.</span>
+            </div>
+            <div class="seg-group full" id="qtyPresets" role="tablist" aria-label="Cantidad de unidades">
+              <span class="seg-item" role="tab" tabindex="0" data-action="set-qty" data-qty="5">5</span>
+              <span class="seg-item active" role="tab" tabindex="0" data-action="set-qty" data-qty="10">10</span>
+              <span class="seg-item" role="tab" tabindex="0" data-action="set-qty" data-qty="25">25</span>
+              <span class="seg-item" role="tab" tabindex="0" data-action="set-qty" data-qty="50">50</span>
+              <span class="seg-item" role="tab" tabindex="0" data-action="set-qty" data-qty="100">100</span>
+            </div>
+          </div>
+
+          <div class="studio-summary">
+            <div>
+              <div class="studio-unit" id="studioUnitText">10 u. × $850 c/u</div>
+              <div class="studio-total" id="studioTotalText">$8.500</div>
+            </div>
+            <button class="btn btn-primary" data-action="add-custom-cart">Sumar al carrito</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery: "Recién salidos del plotter" -->
+  <section class="section section-tight" id="galeria">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Recién salidos del plotter</h2>
+          <p class="section-sub">Pedidos terminados en vinilo UV, holográfico y etiquetas para marcas locales.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" data-action="wa-gallery">Pedir algo así para mi marca</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section section-tight">
+    <div class="container">
+      <div class="section-head">
+        <h2>Lo que dicen quienes ya imprimieron</h2>
+      </div>
+      <div class="reviews-grid">
+        <blockquote class="review-quote">
+          <p>"Pedí 100 stickers holográficos con mi logo y la nitidez es tremenda. Levantan muchísimo el packaging."</p>
+          <footer>Camila R., emprendedora</footer>
+        </blockquote>
+        <blockquote class="review-quote">
+          <p>"Los pegué en el termo hace meses, lo lavo todos los días y siguen intactos. Súper recomendables."</p>
+          <footer>Lucas M., Punta Alta</footer>
+        </blockquote>
+        <blockquote class="review-quote">
+          <p>"Encargué un pack revendedor para el local y se vendieron rapidísimo. Atención de diez."</p>
+          <footer>Sofía G., Bahía Blanca</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section class="section section-tight" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>¿Cuánto demora un pedido personalizado?<span class="faq-plus">+</span></summary>
+          <div class="faq-answer">La producción habitual demora entre 2 y 5 días hábiles según la cantidad. Los modelos de catálogo en stock suelen coordinarse en el día o en 24 a 48 horas.</div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo son los retiros y envíos?<span class="faq-plus">+</span></summary>
+          <div class="faq-answer">Coordinamos retiros locales en Punta Alta y Bahía Blanca sin costo, y despachamos a todo el país por Correo Argentino o Andreani.</div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué cuidados necesitan para durar años?<span class="faq-plus">+</span></summary>
+          <div class="faq-answer">Están impresos en vinilo resistente al agua y al sol. Para máxima adherencia, limpiá la superficie con alcohol antes de aplicar y esperá 24 horas antes del primer lavado.</div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué formato conviene mandar para mi logo?<span class="faq-plus">+</span></summary>
+          <div class="faq-answer">PNG en alta resolución (ideal 300 DPI o más), PDF o vector (AI/SVG). Si tenés dudas con tu archivo, te lo revisamos sin cargo por WhatsApp antes de imprimir.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="color:#ffffff;margin-bottom:12px;"><span class="brand-mark">ZC</span> ZC Vinilos</div>
+          <p>Impresión y troquelado de stickers en vinilo UV, holográfico y transparente. Venta minorista y mayorista para emprendedores y comercios.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Contacto y ubicación</h3>
+          <ul class="footer-links">
+            <li>Punta Alta y Bahía Blanca, Buenos Aires</li>
+            <li id="footerHours">Lun a vie 9:00 a 19:00, sáb 10:00 a 13:00</li>
+            <li><a href="#" data-action="wa-direct" id="footerPhone">WhatsApp: 2932-550744</a></li>
+            <li id="footerShipping">Envío gratis desde $35.000</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Redes y ayuda</h3>
+          <ul class="footer-links">
+            <li><a id="footerInstagramLink" href="https://instagram.com/zcvinilos" target="_blank" rel="noopener"><span id="footerInstagram">@zcvinilos</span></a></li>
+            <li><button style="color:#ffffff;font-weight:700;text-decoration:underline;" data-action="open-chat">Abrir asistente de consultas</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>ZC Vinilos, envíos a todo el país</span>
+        <button class="admin-stealth" data-action="request-admin" title="Administración">Acceso</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Single Floating WhatsApp Button -->
+  <div class="fab-wa-wrap">
+    <button class="fab-wa" data-action="wa-direct" aria-label="Escribir por WhatsApp">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span class="fab-label">WhatsApp</span>
+    </button>
+  </div>
+
+  <!-- Quick View Modal (Zoom + Surface Tester) -->
+  <div class="overlay center" id="quickViewOverlay" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="quickview-box">
+      <div class="drawer-head">
+        <h3 id="qvTitle">Vista rápida</h3>
+        <button class="close-btn" data-action="close-overlays" aria-label="Cerrar vista rápida">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="quickview-grid" id="quickViewContent"></div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3 id="cartTitle">Tu carrito</h3>
+        <button class="close-btn" data-action="close-overlays" aria-label="Cerrar carrito">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <div class="shipping-bar">
+          <div id="shippingBarText">Te faltan $35.000 para envío gratis</div>
+          <div class="shipping-track"><div class="shipping-fill" id="shippingFill"></div></div>
+        </div>
+        <div class="cart-pack-note" id="cartPackPill"></div>
+        <div id="cartItemsList"></div>
+      </div>
+      <div class="drawer-foot">
+        <div class="seg-group full compact" role="tablist" aria-label="Modalidad de entrega">
+          <span class="seg-item active" role="tab" tabindex="0" data-action="set-delivery" data-delivery="envio">Envío a domicilio</span>
+          <span class="seg-item" role="tab" tabindex="0" data-action="set-delivery" data-delivery="retiro">Retiro Punta Alta / BB</span>
+        </div>
+        <div class="coupon-row">
+          <input type="text" id="couponInput" placeholder="Cupón (ej: ZCVINILOS10)" aria-label="Código de cupón" />
+          <button class="btn btn-dark btn-sm" data-action="apply-coupon">Aplicar</button>
+        </div>
+        <div class="tot-line"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
+        <div class="tot-line hidden" id="cartPackDiscRow" style="color:var(--ok);"><span>Descuento pack</span><strong id="cartPackDiscVal">-$0</strong></div>
+        <div class="tot-line hidden" id="cartCouponRow" style="color:var(--accent);"><span>Cupón</span><strong id="cartCouponVal">-$0</strong></div>
+        <div class="tot-line grand"><span>Total</span><span id="cartTotal">$0</span></div>
+        <button class="btn btn-wa" style="width:100%;margin-top:12px;" data-action="checkout-wa">Finalizar pedido por WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chatbot Modal -->
+  <div class="overlay" id="chatOverlay" role="dialog" aria-modal="true" aria-labelledby="chatModalTitle">
+    <div class="chat-box">
+      <div class="drawer-head" style="background:var(--ink);color:#ffffff;">
+        <div>
+          <h3 id="chatModalTitle">Asistente ZC Vinilos</h3>
+          <div style="font-size:var(--text-sm);color:#b8bfd6;" id="chatModeLabel">Modo local offline (.txt)</div>
+        </div>
+        <button class="close-btn" style="background:rgba(255,255,255,0.14);color:#ffffff;" data-action="close-overlays" aria-label="Cerrar asistente">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-suggestions">
+        <button class="chat-sug-btn" data-action="quick-chat" data-q="¿Dónde están ubicados y cómo son los envíos?">Ubicación y envíos</button>
+        <button class="chat-sug-btn" data-action="quick-chat" data-q="¿Qué promos tienen para emprendedores y revendedores?">Emprendedores</button>
+        <button class="chat-sug-btn" data-action="quick-chat" data-q="¿Qué materiales trabajan y si resisten agua?">Materiales</button>
+        <button class="chat-sug-btn" data-action="quick-chat" data-q="¿Cómo envío mi logo o archivo?">Enviar logo</button>
+      </div>
+      <form class="chat-form" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Escribí tu consulta..." autocomplete="off" aria-label="Escribir consulta" />
+        <button type="submit" class="btn btn-dark btn-sm">Enviar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Discreet Password Modal -->
+  <div class="overlay center" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-box">
+      <div class="drawer-head">
+        <h3 id="authTitle">Acceso administración</h3>
+        <button class="close-btn" data-action="close-overlays" aria-label="Cerrar">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="authForm" style="padding:20px;display:flex;flex-direction:column;gap:14px;">
+        <div class="form-group">
+          <label for="adminPwdInput">Contraseña</label>
+          <input type="password" id="adminPwdInput" placeholder="Ingresá la clave" autocomplete="off" />
+        </div>
+        <div id="authError" class="hidden" style="color:var(--err);font-size:var(--text-sm);font-weight:700;">Contraseña incorrecta.</div>
+        <button type="submit" class="btn btn-dark" style="width:100%;">Ingresar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Owner Admin Modal -->
+  <div class="overlay center" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-box">
+      <div class="drawer-head">
+        <h3 id="adminModalTitle">Panel dueño: ZC Vinilos</h3>
+        <button class="close-btn" data-action="close-overlays" aria-label="Cerrar panel">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-action="switch-tab" data-tab="general">General</button>
+        <button class="admin-tab" data-action="switch-tab" data-tab="catalogo">Carpetas y categorías</button>
+        <button class="admin-tab" data-action="switch-tab" data-tab="logos">Logos clientes</button>
+        <button class="admin-tab" data-action="switch-tab" data-tab="galeria">Galería trabajos</button>
+        <button class="admin-tab" data-action="switch-tab" data-tab="chatbot">Chatbot (.txt)</button>
+      </div>
+      <div class="drawer-body">
+        <!-- Tab General -->
+        <div id="tab-general">
+          <div class="admin-note">
+            <strong>Para publicar en hosting:</strong> usá este panel en tu PC para descargar <code>catalogo.js</code> e <code>info-chatbot.js</code>. Si publicás la tienda online, dejá vacía la Gemini API Key en el navegador cliente.
+          </div>
+          <div class="form-grid">
+            <div class="form-group"><label>WhatsApp (con 549, ej: 5492932550744)</label><input type="text" id="cfgWhatsapp" /></div>
+            <div class="form-group"><label>Envío gratis desde ($ ARS)</label><input type="number" id="cfgFreeShip" min="0" step="1000" /></div>
+            <div class="form-group"><label>Base personalizado ($ por cm²)</label><input type="number" id="cfgBaseCm2" min="5" step="1" /></div>
+            <div class="form-group"><label>Instagram (ej: @zcvinilos)</label><input type="text" id="cfgInstagram" /></div>
+            <div class="form-group"><label>Horarios de atención</label><input type="text" id="cfgHours" /></div>
+            <div class="form-group"><label>Código de cupón activo</label><input type="text" id="cfgCouponCode" /></div>
+            <div class="form-group"><label>Descuento del cupón (%)</label><input type="number" id="cfgCouponPct" min="0" max="50" /></div>
+            <div class="form-group"><label>Armá tu pack: mínimo unidades sueltas</label><input type="number" id="cfgPackMin" min="2" max="50" /></div>
+            <div class="form-group"><label>Armá tu pack: descuento (%)</label><input type="number" id="cfgPackPct" min="0" max="50" /></div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" data-action="save-config">Guardar configuración</button>
+            <button class="btn btn-outline btn-sm" data-action="reset-config">Restaurar valores</button>
+          </div>
+        </div>
+
+        <!-- Tab Catalog -->
+        <div id="tab-catalogo" class="hidden">
+          <div class="folder-dropzone" id="folderDropZone">
+            <strong>Arrastrá y soltá varias carpetas juntas acá</strong>
+            <div style="font-size:var(--text-sm);color:var(--muted);margin-top:4px;">
+              El nombre de cada carpeta se crea automáticamente como categoría y su primera imagen sirve de portada. Podés sumar carpetas sin borrar las anteriores.
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn btn-primary btn-sm" data-action="trigger-folder-import">Sumar carpeta</button>
+            <button class="btn btn-outline btn-sm" data-action="trigger-files-import">Fotos sueltas</button>
+            <button class="btn btn-dark btn-sm" data-action="export-catalogo-js">Descargar catalogo.js</button>
+            <button class="btn btn-outline btn-sm" style="color:var(--err);" data-action="clear-local-products">Vaciar todo</button>
+          </div>
+          <div class="admin-cat-list" id="adminCatChips"></div>
+          <div style="overflow-x:auto;" id="adminCatalogTable"></div>
+        </div>
+
+        <!-- Tab Client Logos -->
+        <div id="tab-logos" class="hidden">
+          <p style="font-size:var(--text-sm);color:var(--muted);margin-bottom:12px;">
+            Subí los logos de negocios locales (PNG sin fondo, SVG, JPG o WEBP). Se guardan en tu navegador y se exportan en <code>catalogo.js</code> (carpeta <code>logos/</code>).
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn btn-primary btn-sm" data-action="trigger-logos-import">Subir logos de negocios</button>
+            <button class="btn btn-dark btn-sm" data-action="export-catalogo-js">Descargar catalogo.js</button>
+            <button class="btn btn-outline btn-sm" style="color:var(--err);" data-action="clear-local-logos">Borrar logos</button>
+          </div>
+          <div class="admin-media-grid" id="adminLogosGrid"></div>
+        </div>
+
+        <!-- Tab Gallery -->
+        <div id="tab-galeria" class="hidden">
+          <p style="font-size:var(--text-sm);color:var(--muted);margin-bottom:12px;">
+            Subí fotos reales de pedidos entregados (termos, packaging de marcas locales, hologramas). Se exportan en <code>catalogo.js</code> (carpeta <code>galeria/</code>).
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn btn-primary btn-sm" data-action="trigger-gallery-import">Subir fotos de trabajos</button>
+            <button class="btn btn-dark btn-sm" data-action="export-catalogo-js">Descargar catalogo.js</button>
+            <button class="btn btn-outline btn-sm" style="color:var(--err);" data-action="clear-local-gallery">Borrar galería</button>
+          </div>
+          <div class="admin-media-grid" id="adminGalleryGrid"></div>
+        </div>
+
+        <!-- Tab Chatbot -->
+        <div id="tab-chatbot" class="hidden">
+          <p style="font-size:var(--text-sm);color:var(--muted);margin-bottom:12px;">
+            El asistente responde offline usando bloques separados por <code># Título</code> o líneas en blanco dentro de tu archivo <code>.txt</code> o <code>.md</code>.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <button class="btn btn-outline btn-sm" data-action="trigger-txt-import">Cargar .txt / .md</button>
+            <button class="btn btn-outline btn-sm" data-action="download-txt">Descargar .txt</button>
+            <button class="btn btn-dark btn-sm" data-action="download-chatbot-js">Descargar info-chatbot.js</button>
+          </div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label>Base de conocimiento (.txt editable)</label>
+            <textarea id="cfgChatTxt" rows="8"></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom:14px;">
+            <label>Gemini API Key (solo pruebas locales; vacío = modo offline gratis)</label>
+            <input type="password" id="cfgGeminiKey" placeholder="AIza..." />
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" data-action="save-chatbot">Guardar info chatbot</button>
+            <button class="btn btn-outline btn-sm" data-action="reset-chatbot-txt">Restaurar texto base</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="folderInput" webkitdirectory directory multiple class="hidden" />
+  <input type="file" id="filesInput" accept="image/*" multiple class="hidden" />
+  <input type="file" id="logosInput" accept="image/*" multiple class="hidden" />
+  <input type="file" id="galleryInput" accept="image/*" multiple class="hidden" />
+  <input type="file" id="txtInput" accept=".txt,.md,text/plain" class="hidden" />
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Opcionales para Hosting -->
+  <script src="catalogo.js" onerror="void 0"></script>
+  <script src="info-chatbot.js" onerror="void 0"></script>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const ADMIN_PASSWORD = 'zc';
+    const PAGE_SIZE = 12;
+    const $ = (s, c = document) => c.querySelector(s);
+    const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+    const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    const ars = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('es-AR');
+    const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+
+    function toast(msg) {
+      const el = $('#toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    const urlMgr = {
+      map: { catalog: [], categories: [], hero: [], logos: [], gallery: [], adminCatalog: [], adminLogos: [], adminGallery: [], quickview: [] },
+      create(scope, blob) { const u = URL.createObjectURL(blob); (this.map[scope] ||= []).push(u); return u; },
+      revoke(scope) { (this.map[scope] || []).forEach(u => URL.revokeObjectURL(u)); this.map[scope] = []; }
+    };
+
+    const makeStickerSVG = (t1, t2, c1, c2, sym) => 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect x="10" y="10" width="220" height="220" rx="48" fill="#ffffff"/><rect x="22" y="22" width="196" height="196" rx="38" fill="url(#g)"/><circle cx="120" cy="88" r="34" fill="rgba(255,255,255,0.2)"/><text x="120" y="96" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="22" fill="#ffffff">${sym}</text><text x="120" y="154" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="20" fill="#ffffff">${t1}</text><text x="120" y="180" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="rgba(255,255,255,0.9)">${t2}</text></svg>`
+    );
+
+    const makeLogoSVG = (ini, name, col) => 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 84"><rect x="4" y="10" width="62" height="62" rx="14" fill="${col}"/><text x="35" y="49" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="22" fill="#ffffff">${ini}</text><text x="78" y="42" font-family="Arial,sans-serif" font-weight="900" font-size="16" fill="#11131a">${name}</text><text x="78" y="60" font-family="Arial,sans-serif" font-weight="600" font-size="12" fill="#4b5060">Cliente local</text></svg>`
+    );
+
+    const makeGallerySVG = (title, sub, c1, c2) => 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="400" height="300" fill="url(#bg)"/><rect x="30" y="30" width="340" height="240" rx="20" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><text x="200" y="142" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="22" fill="#ffffff">${title}</text><text x="200" y="172" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="14" fill="rgba(255,255,255,0.88)">${sub}</text></svg>`
+    );
+
+    const DEFAULT_CFG = {
+      whatsapp: '5492932550744',
+      freeShippingMin: 35000,
+      basePriceCm2: 18,
+      couponCode: 'ZCVINILOS10',
+      couponPct: 10,
+      packMinQty: 5,
+      packDiscountPct: 15,
+      instagram: '@zcvinilos',
+      hours: 'Lun a vie 9:00 a 19:00, sáb 10:00 a 13:00',
+      geminiKey: ''
+    };
+
+    const DEFAULT_TXT = `# Ubicación, entregas y envíos
+Somos de Punta Alta y Bahía Blanca (Buenos Aires). Coordinamos retiros locales sin cargo y hacemos envíos a todo el país por Correo Argentino o Andreani. La producción de personalizados demora entre 2 y 5 días hábiles según cantidad.
+
+# Materiales, resistencia y cuidados
+Trabajamos vinilo autoadhesivo UV premium (blanco), vinilo holográfico tornasolado y vinilo transparente. Todos resisten agua, sol, roce y lavados diarios. Para máxima duración, limpiar la superficie con alcohol antes de pegar y esperar 24 horas antes del primer lavado.
+
+# Emprendedores, logos y revendedores
+Ofrecemos precios mayoristas y promos especiales para emprendedores que buscan stickers con su logo para packaging, y packs surtidos de alta rotación para revendedores. Descuentos por volumen desde 25, 50 y 100 unidades. Escribinos al 2932-550744 para pedir la lista mayorista.
+
+# Cómo mandar tus archivos o logos
+Podés subir uno o varios diseños (PNG, JPG o WEBP) en la sección Personalizados para ver el presupuesto por volumen y verificar la calidad DPI al instante. Luego, al confirmar por WhatsApp al 2932-550744, nos reenviás los archivos finales sin compresión.`;
+
+    const DEMO_PRODUCTS = [
+      { id: 'd1', name: 'Combo Selección Argentina x10', category: 'Combos', material: 'Holográfico', price: 9500, isCombo: true, src: makeStickerSVG('CAMPEONES','Pack x10','#0284c7','#1d4ed8','ARG') },
+      { id: 'd2', name: 'Mate y termo no se negocia', category: 'Para termo', material: 'Vinilo UV', price: 1400, src: makeStickerSVG('MATE LIFE','Vinilo UV','#15803d','#0f766e','UV') },
+      { id: 'd3', name: 'Rayo holo tornasol', category: 'Holográficos', material: 'Holográfico', price: 1850, src: makeStickerSVG('HOLO RAYO','Tornasol','#143cff','#06b6d4','HOLO') },
+      { id: 'd4', name: 'Pack emprendedor 50 logos', category: 'Emprendedores', material: 'Vinilo UV', price: 14500, isCombo: true, src: makeStickerSVG('TU LOGO','Pack x50','#c2410c','#ea580c','x50') },
+      { id: 'd5', name: 'Gato cósmico galaxia', category: 'Holográficos', material: 'Holográfico', price: 1900, src: makeStickerSVG('ASTRO CAT','Holográfico','#1e3a8a','#0891b2','CAT') },
+      { id: 'd6', name: 'Combo rock nacional x12', category: 'Combos', material: 'Vinilo UV', price: 10200, isCombo: true, src: makeStickerSVG('ROCK ARG','Pack x12','#18181b','#b91c1c','x12') },
+      { id: 'd7', name: 'Fuego neón UV', category: 'Para termo', material: 'Vinilo UV', price: 1600, src: makeStickerSVG('FUEGO UV','Vinilo UV','#be123c','#ea580c','UV') },
+      { id: 'd8', name: 'Frase "Todo vuelve"', category: 'Frases', material: 'Transparente', price: 1550, src: makeStickerSVG('TODO VUELVE','Transparente','#0f766e','#1d4ed8','TXT') }
+    ];
+
+    const DEMO_LOGOS = [
+      { id: 'l1', name: 'Café del Sur', src: makeLogoSVG('CS','Café del Sur','#143cff') },
+      { id: 'l2', name: 'Panadería Local', src: makeLogoSVG('PL','Panadería','#c2410c') },
+      { id: 'l3', name: 'Punta Fit', src: makeLogoSVG('PF','Punta Fit','#0f766e') },
+      { id: 'l4', name: 'Bici Taller', src: makeLogoSVG('BT','Bici Taller','#15803d') },
+      { id: 'l5', name: 'Tu Marca Acá', src: makeLogoSVG('ZC','Tu Negocio','#1e293b') }
+    ];
+
+    const DEMO_GALLERY = [
+      { id: 'g1', title: 'Etiquetas holográficas x100', sub: 'Troquel preciso para packaging de café local', src: makeGallerySVG('HOLO PACKAGING','Troquel 6 cm','#0c1642','#143cff') },
+      { id: 'g2', title: 'Set termo y mate UV', sub: 'Resistentes a agua caliente y lavados diarios', src: makeGallerySVG('TERMO Y MATE','Vinilo UV 7 cm','#064e3b','#0f766e') },
+      { id: 'g3', title: 'Transparentes para frascos', sub: 'Acabado limpio sobre vidrio y botellas', src: makeGallerySVG('FRASCOS VIDRIO','Transparente 8 cm','#1e293b','#0369a1') },
+      { id: 'g4', title: 'Pack revendedores surtido', sub: '50 diseños de alta rotación para exhibidor', src: makeGallerySVG('PACK REVENDEDOR','Medidas 5 a 10 cm','#431407','#b45309') }
+    ];
+
+    /* IndexedDB v3 (Preserves existing products & logos, adds gallery) */
+    const openDB = () => new Promise((res, rej) => {
+      const req = indexedDB.open('zc_vinilos_db', 3);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('products')) db.createObjectStore('products', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('logos')) db.createObjectStore('logos', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('gallery')) db.createObjectStore('gallery', { keyPath: 'id' });
+      };
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    });
+    const idbAll = async (st) => { const db = await openDB(); return new Promise((r, j) => { const q = db.transaction(st,'readonly').objectStore(st).getAll(); q.onsuccess = () => r(q.result || []); q.onerror = () => j(q.error); }); };
+    const idbPutMany = async (st, arr) => { const db = await openDB(); return new Promise((r, j) => { const tx = db.transaction(st,'readwrite'); arr.forEach(x => tx.objectStore(st).put(x)); tx.oncomplete = r; tx.onerror = () => j(tx.error); }); };
+    const idbDel = async (st, id) => { const db = await openDB(); return new Promise((r, j) => { const tx = db.transaction(st,'readwrite'); tx.objectStore(st).delete(id); tx.oncomplete = r; tx.onerror = () => j(tx.error); }); };
+    const idbClear = async (st) => { const db = await openDB(); return new Promise((r, j) => { const tx = db.transaction(st,'readwrite'); tx.objectStore(st).clear(); tx.oncomplete = r; tx.onerror = () => j(tx.error); }); };
+
+    const state = {
+      cfg: { ...DEFAULT_CFG },
+      chatTxt: DEFAULT_TXT,
+      localProducts: [],
+      localLogos: [],
+      localGallery: [],
+      cat: 'Todos',
+      materialFilter: 'Todos',
+      sort: 'featured',
+      search: '',
+      visibleCount: PAGE_SIZE,
+      cardSizes: {},
+      cart: [],
+      delivery: 'envio',
+      couponApplied: false,
+      adminUnlocked: false,
+      lastFocusedEl: null,
+      qv: { productId: null, size: 7, qty: 1, surface: 'dark' },
+      studio: {
+        designs: [],
+        mat: 'blanco',
+        size: 7,
+        defaultQty: 10,
+        scaleRef: 'termo'
+      }
+    };
+
+    const getProducts = () => state.localProducts.length ? state.localProducts : (Array.isArray(window.ZC_CATALOGO) && window.ZC_CATALOGO.length ? window.ZC_CATALOGO : DEMO_PRODUCTS);
+    const getLogos = () => state.localLogos.length ? state.localLogos : (Array.isArray(window.ZC_CLIENT_LOGOS) && window.ZC_CLIENT_LOGOS.length ? window.ZC_CLIENT_LOGOS : DEMO_LOGOS);
+    const getGallery = () => state.localGallery.length ? state.localGallery : (Array.isArray(window.ZC_GALLERY) && window.ZC_GALLERY.length ? window.ZC_GALLERY : DEMO_GALLERY);
+
+    const saveCart = () => localStorage.setItem('zc_cart', JSON.stringify(state.cart));
+    const saveCfg = () => localStorage.setItem('zc_config', JSON.stringify(state.cfg));
+
+    function openWA(text) {
+      const phone = String(state.cfg.whatsapp || '5492932550744').replace(/\D/g, '');
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    }
+
+    function makeThumbDataURL(fileOrBlob, max = 140) {
+      return new Promise((resolve) => {
+        const u = URL.createObjectURL(fileOrBlob);
+        const im = new Image();
+        im.onload = () => {
+          const w = im.naturalWidth || 800;
+          const h = im.naturalHeight || 800;
+          const scale = Math.min(1, max / Math.max(w, h));
+          const cv = document.createElement('canvas');
+          cv.width = Math.max(1, Math.round(w * scale));
+          cv.height = Math.max(1, Math.round(h * scale));
+          cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+          URL.revokeObjectURL(u);
+          resolve({ thumb: cv.toDataURL('image/png'), w, h });
+        };
+        im.onerror = () => {
+          URL.revokeObjectURL(u);
+          resolve({ thumb: '', w: 0, h: 0 });
+        };
+        im.src = u;
+      });
+    }
+
+    function sizePrice(p, sz) {
+      if (p.isCombo) return p.price;
+      const mult = sz === 10 ? 1.85 : sz === 7 ? 1.35 : 1;
+      return Math.round((p.price * mult) / 50) * 50;
+    }
+
+    /* Header scroll surface separation */
+    function updateHeaderScroll() {
+      $('#siteHeader').classList.toggle('scrolled', window.scrollY > 36);
+    }
+    window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+
+    function renderMeta() {
+      $('#chatModeLabel').textContent = state.cfg.geminiKey ? 'Modo IA Gemini (local)' : 'Modo local offline (.txt)';
+      const cleanPhone = String(state.cfg.whatsapp || '5492932550744').replace(/^549/, '');
+      const fmtPhone = cleanPhone.length === 10 ? `${cleanPhone.slice(0,4)}-${cleanPhone.slice(4)}` : cleanPhone;
+      $('#footerPhone').textContent = `WhatsApp: ${fmtPhone}`;
+      $('#footerHours').textContent = state.cfg.hours || DEFAULT_CFG.hours;
+      $('#footerShipping').textContent = `Envío gratis desde ${ars(state.cfg.freeShippingMin)}`;
+      const ig = state.cfg.instagram || '@zcvinilos';
+      $('#footerInstagram').textContent = ig;
+      $('#footerInstagramLink').href = `https://instagram.com/${ig.replace(/^@/, '')}`;
+    }
+
+    function renderHeroShowcase() {
+      urlMgr.revoke('hero');
+      const picks = getProducts().slice(0, 4);
+      $('#heroShowcaseGrid').innerHTML = picks.map(p => {
+        const img = p.blob ? urlMgr.create('hero', p.blob) : (p.src || p.imgPath || '');
+        const pr = sizePrice(p, 7);
+        return `
+          <button class="hero-tile" data-action="open-quickview" data-id="${esc(p.id)}">
+            <img src="${esc(img)}" alt="${esc(p.name)}" />
+            <div>
+              <div class="hero-tile-name">${esc(p.name)}</div>
+              <div class="hero-tile-meta">${esc(p.material)}, ${ars(pr)}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCategoriesSection(list) {
+      urlMgr.revoke('categories');
+      const map = new Map();
+      list.forEach(p => {
+        const c = p.category || 'Catálogo';
+        if (!map.has(c)) map.set(c, { count: 0, sample: p });
+        map.get(c).count += 1;
+      });
+
+      const allTile = `
+        <button class="cat-tile ${state.cat === 'Todos' ? 'active' : ''}" data-action="pick-cat-scroll" data-cat="Todos">
+          <div class="cat-thumb">
+            <svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </div>
+          <strong>Todos</strong>
+          <span>${list.length} ${list.length === 1 ? 'diseño' : 'diseños'}</span>
+        </button>
+      `;
+
+      const catTiles = Array.from(map.entries()).map(([c, info]) => {
+        const p = info.sample;
+        const img = p.blob ? urlMgr.create('categories', p.blob) : (p.src || p.imgPath || '');
+        return `
+          <button class="cat-tile ${state.cat === c ? 'active' : ''}" data-action="pick-cat-scroll" data-cat="${esc(c)}">
+            <div class="cat-thumb"><img src="${esc(img)}" alt="${esc(c)}" loading="lazy" /></div>
+            <strong>${esc(c)}</strong>
+            <span>${info.count} ${info.count === 1 ? 'diseño' : 'diseños'}</span>
+          </button>
+        `;
+      }).join('');
+
+      $('#categoryCardsGrid').innerHTML = allTile + catTiles;
+    }
+
+    function renderMaterialFilterBar() {
+      const filters = ['Todos', 'Holográfico', 'Vinilo UV', 'Transparente', 'Packs'];
+      $('#materialFilterBar').innerHTML = filters.map(f => `
+        <span class="seg-item ${state.materialFilter === f ? 'active' : ''}" role="tab" tabindex="0" data-action="select-mat-filter" data-mat="${esc(f)}">${esc(f)}</span>
+      `).join('');
+    }
+
+    function renderPackProgress() {
+      const minQty = Math.max(2, Number(state.cfg.packMinQty) || 5);
+      const pctDisc = Math.max(0, Number(state.cfg.packDiscountPct) || 0);
+      const looseCount = state.cart.filter(i => i.kind === 'catalog').reduce((a, b) => a + b.qty, 0);
+      const unlocked = pctDisc > 0 && looseCount >= minQty;
+      const pctFill = Math.min(100, (looseCount / minQty) * 100);
+
+      const strip = $('#packBanner');
+      strip.classList.toggle('hidden', pctDisc <= 0);
+      strip.classList.toggle('unlocked', unlocked);
+      $('#packBannerFill').style.width = pctFill + '%';
+
+      if (unlocked) {
+        $('#packBannerText').textContent = `Pack activado: tenés ${pctDisc}% OFF automático en tus ${looseCount} stickers sueltos.`;
+      } else if (looseCount > 0) {
+        const rem = minQty - looseCount;
+        $('#packBannerText').textContent = `Llevás ${looseCount} de ${minQty} stickers sueltos: te ${rem === 1 ? 'falta 1' : 'faltan ' + rem} para activar ${pctDisc}% OFF.`;
+      } else {
+        $('#packBannerText').textContent = `Armá tu pack: llevando ${minQty} stickers sueltos tenés ${pctDisc}% OFF automático en tu carrito.`;
+      }
+    }
+
+    function renderCatalog() {
+      urlMgr.revoke('catalog');
+      const list = getProducts();
+
+      const validCats = new Set(['Todos', ...list.map(p => p.category || 'Catálogo')]);
+      if (!validCats.has(state.cat)) state.cat = 'Todos';
+
+      renderCategoriesSection(list);
+      renderMaterialFilterBar();
+      renderHeroShowcase();
+
+      const q = norm(state.search);
+      let filtered = list.filter(p => {
+        if (state.cat !== 'Todos' && (p.category || 'Catálogo') !== state.cat) return false;
+        if (state.materialFilter === 'Packs' && !p.isCombo) return false;
+        if (state.materialFilter !== 'Todos' && state.materialFilter !== 'Packs' && p.material !== state.materialFilter) return false;
+        if (q && !norm(`${p.name} ${p.category} ${p.material}`).includes(q)) return false;
+        return true;
+      });
+
+      if (state.sort === 'price_asc') {
+        filtered = [...filtered].sort((a, b) => sizePrice(a, state.cardSizes[a.id] || 7) - sizePrice(b, state.cardSizes[b.id] || 7));
+      } else if (state.sort === 'price_desc') {
+        filtered = [...filtered].sort((a, b) => sizePrice(b, state.cardSizes[b.id] || 7) - sizePrice(a, state.cardSizes[a.id] || 7));
+      }
+
+      const hasActiveFilters = state.cat !== 'Todos' || state.materialFilter !== 'Todos' || Boolean(q);
+      $('#clearFiltersBtn').classList.toggle('hidden', !hasActiveFilters);
+      $('#catalogCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'diseño' : 'diseños'}`;
+
+      if (!filtered.length) {
+        $('#catalogGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px 16px;color:var(--muted);">No encontramos diseños con esos filtros. <button class="text-link" data-action="clear-filters" style="margin-left:6px;">Ver todos</button></div>`;
+        $('#catalogLoadMoreWrap').classList.add('hidden');
+        return;
+      }
+
+      const slice = filtered.slice(0, state.visibleCount);
+      $('#catalogGrid').innerHTML = slice.map(p => {
+        const sz = state.cardSizes[p.id] || 7;
+        const pr = sizePrice(p, sz);
+        const img = p.blob ? urlMgr.create('catalog', p.blob) : (p.src || p.imgPath || '');
+        const metaText = p.isCombo ? `${p.material}, pack` : `${p.category || 'Catálogo'}, ${p.material}`;
+
+        return `<article class="product-card">
+          <div class="product-media" data-action="open-quickview" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="Ampliar ${esc(p.name)}">
+            <img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <h3 class="product-title">${esc(p.name)}</h3>
+            <div class="product-meta">${esc(metaText)}</div>
+            ${p.isCombo ? '' : `
+              <div class="seg-group full compact" role="tablist" aria-label="Medida de ${esc(p.name)}">
+                ${[5,7,10].map(s => `<span class="seg-item tnum ${sz === s ? 'active' : ''}" role="tab" tabindex="0" data-action="card-size" data-id="${esc(p.id)}" data-size="${s}">${s} cm</span>`).join('')}
+              </div>
+            `}
+            <div class="card-bottom">
+              <div class="price-list">${ars(pr)}</div>
+              <button class="btn-add-card" data-action="add-catalog-cart" data-id="${esc(p.id)}">+ Sumar</button>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+
+      const remaining = filtered.length - slice.length;
+      $('#catalogLoadMoreWrap').classList.toggle('hidden', remaining <= 0);
+      if (remaining > 0) {
+        $('#catalogLoadMoreInfo').textContent = `Mostrando ${slice.length} de ${filtered.length} diseños`;
+      }
+    }
+
+    function renderLogos() {
+      urlMgr.revoke('logos');
+      $('#clientsGrid').innerHTML = getLogos().map(lg => {
+        const img = lg.blob ? urlMgr.create('logos', lg.blob) : (lg.src || lg.imgPath || '');
+        return `<div class="client-item"><img src="${esc(img)}" alt="${esc(lg.name)}" loading="lazy" /><span>${esc(lg.name)}</span></div>`;
+      }).join('');
+    }
+
+    function renderGallery() {
+      urlMgr.revoke('gallery');
+      $('#galleryGrid').innerHTML = getGallery().map(g => {
+        const img = g.blob ? urlMgr.create('gallery', g.blob) : (g.src || g.imgPath || '');
+        return `
+          <article class="gallery-item">
+            <figure>
+              <div class="gallery-media"><img src="${esc(img)}" alt="${esc(g.title)}" loading="lazy" /></div>
+              <figcaption>
+                <strong>${esc(g.title)}</strong>
+                <span>${esc(g.sub || 'Producción ZC Vinilos')}</span>
+              </figcaption>
+            </figure>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* Quick View Lightbox with 4 Surface Swatches */
+    const SURFACES = {
+      dark: { label: 'Termo negro', bg: '#11131a' },
+      white: { label: 'Blanco puro', bg: '#ffffff' },
+      steel: { label: 'Acero inox', bg: 'linear-gradient(135deg, #cbd5e1 0%, #e2e8f0 50%, #94a3b8 100%)' },
+      glass: { label: 'Vidrio claro', bg: 'linear-gradient(135deg, #dbeafe 0%, #f1f5f9 100%)' }
+    };
+
+    function renderQuickView() {
+      urlMgr.revoke('quickview');
+      const p = getProducts().find(x => x.id === state.qv.productId);
+      if (!p) return;
+
+      const img = p.blob ? urlMgr.create('quickview', p.blob) : (p.src || p.imgPath || '');
+      const pr = sizePrice(p, state.qv.size);
+      const surf = SURFACES[state.qv.surface] || SURFACES.dark;
+
+      $('#qvTitle').textContent = p.name;
+      $('#quickViewContent').innerHTML = `
+        <div>
+          <div class="qv-stage" style="background:${surf.bg};">
+            <img src="${esc(img)}" alt="${esc(p.name)}" />
+          </div>
+          <div class="surface-swatches">
+            <span>Fondo: ${esc(surf.label)}</span>
+            <div class="swatch-list">
+              ${Object.entries(SURFACES).map(([k, v]) => `
+                <button class="swatch-btn ${state.qv.surface === k ? 'active' : ''}" data-action="qv-surface" data-surface="${k}" style="background:${v.bg};" aria-label="Probar sobre ${v.label}" title="${v.label}"></button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <div style="font-size:var(--text-sm);color:var(--muted);margin-bottom:4px;">${esc(p.category || 'Catálogo')}, ${esc(p.material)}</div>
+            <h3 style="font-size:var(--text-heading);line-height:1.1;">${esc(p.name)}</h3>
+            <p style="color:var(--muted);margin-top:8px;">Impresión en vinilo autoadhesivo de alta durabilidad, apto para agua, sol, lavados y roce diario.</p>
+          </div>
+
+          ${p.isCombo ? '' : `
+            <div>
+              <div class="control-label"><span>Medida (lado mayor)</span><span class="tnum">${state.qv.size} cm</span></div>
+              <div class="seg-group full" role="tablist">
+                ${[5,7,10].map(s => `<span class="seg-item tnum ${state.qv.size === s ? 'active' : ''}" role="tab" tabindex="0" data-action="qv-size" data-size="${s}">${s} cm</span>`).join('')}
+              </div>
+            </div>
+          `}
+
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+            <div>
+              <div style="font-size:var(--text-sm);color:var(--muted);">Precio unitario</div>
+              <div class="tnum" style="font-family:var(--font-display);font-size:var(--text-heading);font-weight:800;line-height:1.1;">${ars(pr)}</div>
+            </div>
+            <div class="qty-stepper">
+              <button data-action="qv-qty" data-delta="-1" aria-label="Restar">−</button>
+              <span>${state.qv.qty}</span>
+              <button data-action="qv-qty" data-delta="1" aria-label="Sumar">+</button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;margin-top:auto;" data-action="qv-add-cart">
+            Sumar ${state.qv.qty} al carrito (${ars(pr * state.qv.qty)})
+          </button>
+        </div>
+      `;
+    }
+
+    /* Multi-design Studio: Fixed Longest-Side DPI + Live Scale Comparator */
+    function dpiStatusHTML(w, h, sizeCm) {
+      if (!w || !h) return '<span class="dpi-status dpi-warn">Archivo cargado</span>';
+      const dpi = Math.round(Math.max(w, h) / (sizeCm / 2.54));
+      if (dpi >= 250) return `<span class="dpi-status dpi-ok">${dpi} DPI óptima (${w}×${h} px)</span>`;
+      if (dpi >= 150) return `<span class="dpi-status dpi-warn">${dpi} DPI media (${w}×${h} px)</span>`;
+      return `<span class="dpi-status dpi-bad">${dpi} DPI baja para ${sizeCm} cm</span>`;
+    }
+
+    function renderScaleComparator() {
+      const sz = state.studio.size;
+      const ref = state.studio.scaleRef;
+      $$('[data-action="set-scale-ref"]').forEach(el => el.classList.toggle('active', el.dataset.ref === ref));
+
+      if (ref === 'termo') {
+        const px = Math.min(96, Math.max(20, Math.round(sz * 4.35)));
+        $('#scaleSilhouette').innerHTML = `
+          <div class="ref-thermo">
+            <div class="scale-sticker-rect" style="width:${px}px;height:${px}px;">${sz}</div>
+          </div>
+        `;
+        $('#scaleCaption').innerHTML = `<strong>${sz} × ${sz} cm aprox.</strong>Comparado contra un termo clásico de 1 litro (28 cm de alto).`;
+      } else {
+        const px = Math.min(118, Math.max(24, Math.round(sz * 8.2)));
+        $('#scaleSilhouette').innerHTML = `
+          <div class="ref-card">
+            <div class="scale-sticker-rect" style="width:${px}px;height:${Math.min(108, px)}px;">${sz}</div>
+          </div>
+        `;
+        $('#scaleCaption').innerHTML = `<strong>${sz} × ${sz} cm aprox.</strong>Comparado contra una tarjeta o DNI estándar (8,5 × 5,4 cm).`;
+      }
+    }
+
+    function updateStudio() {
+      const s = state.studio;
+      const hasDesigns = s.designs.length > 0;
+      const totalUnits = hasDesigns ? s.designs.reduce((acc, d) => acc + d.qty, 0) : s.defaultQty;
+
+      const matNotes = { blanco: 'Colores plenos', holografico: 'Tornasol (+30%)', transparente: 'Vidrio y frascos (+15%)' };
+      $('#materialNote').textContent = matNotes[s.mat] || '';
+
+      $$('#materialOptions .seg-item').forEach(el => el.classList.toggle('active', el.dataset.mat === s.mat));
+      $$('#qtyPresets .seg-item').forEach(el => el.classList.toggle('active', Number(el.dataset.qty) === s.defaultQty));
+
+      $('#studioSizeVal').textContent = `${s.size} cm`;
+      $('#studioSizeRange').value = s.size;
+      $('#studioQtyLabel').textContent = hasDesigns ? 'Cantidad base' : 'Cantidad';
+      $('#studioQtyVal').textContent = hasDesigns ? `${totalUnits} u. totales` : `${s.defaultQty} u.`;
+
+      const matM = { blanco: 1, transparente: 1.15, holografico: 1.3 }[s.mat] || 1;
+      const vol = totalUnits >= 100 ? 0.38 : totalUnits >= 50 ? 0.28 : totalUnits >= 25 ? 0.18 : totalUnits >= 10 ? 0.1 : 0;
+      const unit = Math.round((Math.max(450, s.size * s.size * state.cfg.basePriceCm2 * matM) * (1 - vol)) / 50) * 50;
+      const total = unit * totalUnits;
+
+      const prefix = hasDesigns ? `${s.designs.length} ${s.designs.length === 1 ? 'diseño' : 'diseños'}, ` : '';
+      $('#studioUnitText').textContent = `${prefix}${totalUnits} u. × ${ars(unit)} c/u` + (vol ? ` (${Math.round(vol * 100)}% OFF volumen)` : '');
+      $('#studioTotalText').textContent = ars(total);
+
+      renderScaleComparator();
+
+      $('#designsHead').classList.toggle('hidden', !hasDesigns);
+      const needsApplyAll = hasDesigns && s.designs.some(d => d.qty !== s.defaultQty);
+      const applyBtn = $('#applyAllQtyBtn');
+      applyBtn.classList.toggle('hidden', !needsApplyAll);
+      applyBtn.textContent = `Aplicar ${s.defaultQty} u. a todos`;
+
+      if (hasDesigns) {
+        $('#designsCountLabel').textContent = `${s.designs.length} ${s.designs.length === 1 ? 'diseño' : 'diseños'} (${totalUnits} u. totales)`;
+        $('#studioDesignsContainer').innerHTML = `<div class="designs-list">${s.designs.map((d, i) => `
+          <div class="design-row">
+            <img class="design-thumb" src="${esc(d.thumb)}" alt="" />
+            <div class="design-info">
+              <div class="design-name" title="${esc(d.name)}">${esc(d.name)}</div>
+              ${dpiStatusHTML(d.w, d.h, s.size)}
+            </div>
+            <div class="qty-stepper">
+              <button data-action="design-qty" data-idx="${i}" data-delta="-1" aria-label="Restar">−</button>
+              <span>${d.qty}</span>
+              <button data-action="design-qty" data-idx="${i}" data-delta="1" aria-label="Sumar">+</button>
+            </div>
+            <button class="del-icon-btn" data-action="design-rm" data-idx="${i}" aria-label="Eliminar diseño">✕</button>
+          </div>
+        `).join('')}</div>`;
+      } else {
+        $('#studioDesignsContainer').innerHTML = `<div class="designs-empty">Todavía no subiste archivos. Podés cargar uno o varios diseños arriba, o cotizar primero y mandarlos por WhatsApp.</div>`;
+      }
+
+      return { unit, total, totalUnits };
+    }
+
+    async function addStudioFiles(fileList) {
+      const imgs = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+      if (!imgs.length) return toast('Seleccioná archivos de imagen (PNG, JPG o WEBP)');
+      for (const f of imgs) {
+        const { thumb, w, h } = await makeThumbDataURL(f, 140);
+        state.studio.designs.push({
+          id: 'cd_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          name: f.name,
+          thumb,
+          w,
+          h,
+          qty: state.studio.defaultQty
+        });
+      }
+      updateStudio();
+      toast(`${imgs.length === 1 ? 'Diseño cargado' : imgs.length + ' diseños cargados'}`);
+    }
+
+    /* Cart */
+    function renderCart() {
+      const totalItems = state.cart.reduce((a, b) => a + b.qty, 0);
+      $('#cartBadge').textContent = totalItems;
+      renderPackProgress();
+
+      const subtotal = state.cart.reduce((a, b) => a + b.price * b.qty, 0);
+      const minShip = state.cfg.freeShippingMin;
+      const pct = minShip > 0 ? Math.min(100, (subtotal / minShip) * 100) : 100;
+      $('#shippingFill').style.width = pct + '%';
+      $('#shippingBarText').textContent = state.delivery === 'retiro'
+        ? 'Retiro coordinado sin cargo en Punta Alta y Bahía Blanca'
+        : (subtotal >= minShip ? 'Tenés envío gratis desbloqueado' : `Te faltan ${ars(minShip - subtotal)} para envío gratis`);
+
+      const minPack = Math.max(2, Number(state.cfg.packMinQty) || 5);
+      const packPct = Math.max(0, Number(state.cfg.packDiscountPct) || 0);
+      const looseItems = state.cart.filter(i => i.kind === 'catalog');
+      const looseQty = looseItems.reduce((a, b) => a + b.qty, 0);
+      const looseSubtotal = looseItems.reduce((a, b) => a + b.price * b.qty, 0);
+      const packDisc = (packPct > 0 && looseQty >= minPack) ? Math.round(looseSubtotal * (packPct / 100)) : 0;
+
+      const note = $('#cartPackPill');
+      note.classList.toggle('hidden', packPct <= 0);
+      note.classList.toggle('unlocked', packDisc > 0);
+      note.textContent = packDisc > 0
+        ? `Descuento pack activado: ${packPct}% OFF en ${looseQty} stickers sueltos.`
+        : (looseQty > 0
+            ? `Te faltan ${minPack - looseQty} stickers sueltos para activar ${packPct}% OFF.`
+            : `Llevando ${minPack} o más stickers sueltos tenés ${packPct}% OFF automático.`);
+
+      if (!state.cart.length) {
+        $('#cartItemsList').innerHTML = `<div style="text-align:center;padding:36px 10px;color:var(--muted);">Tu carrito está vacío. Sumá calcos del catálogo o cargá tus diseños personalizados.</div>`;
+      } else {
+        $('#cartItemsList').innerHTML = state.cart.map((it, i) => `
+          <div class="cart-item">
+            <img class="cart-thumb" src="${esc(it.thumb || '')}" alt="" />
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:700;font-size:var(--text-sm);">${esc(it.name)}</div>
+              <div style="font-size:var(--text-sm);color:var(--muted);">${esc(it.meta)}</div>
+              <div class="qty-stepper" style="margin-top:6px;">
+                <button data-action="cart-qty" data-idx="${i}" data-delta="-1" aria-label="Restar">−</button>
+                <span>${it.qty}</span>
+                <button data-action="cart-qty" data-idx="${i}" data-delta="1" aria-label="Sumar">+</button>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <strong class="tnum" style="font-size:var(--text-sm);">${ars(it.price * it.qty)}</strong>
+              <div><button style="color:var(--err);font-size:var(--text-sm);font-weight:700;" data-action="cart-rm" data-idx="${i}">Quitar</button></div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const afterPack = Math.max(0, subtotal - packDisc);
+      const couponDisc = state.couponApplied ? Math.round(afterPack * (state.cfg.couponPct / 100)) : 0;
+      const grand = Math.max(0, afterPack - couponDisc);
+
+      $('#cartSubtotal').textContent = ars(subtotal);
+      $('#cartPackDiscRow').classList.toggle('hidden', !packDisc);
+      $('#cartPackDiscVal').textContent = '-' + ars(packDisc);
+      $('#cartCouponRow').classList.toggle('hidden', !couponDisc);
+      $('#cartCouponVal').textContent = '-' + ars(couponDisc);
+      $('#cartTotal').textContent = ars(grand);
+
+      $$('[data-action="set-delivery"]').forEach(el => el.classList.toggle('active', el.dataset.delivery === state.delivery));
+    }
+
+    function popBadge() {
+      const b = $('#cartBadge');
+      b.classList.remove('pop');
+      void b.offsetWidth;
+      b.classList.add('pop');
+    }
+
+    function addToCart(item, silent = false) {
+      const ex = state.cart.find(c => c.key === item.key);
+      if (ex) { ex.qty += item.qty; ex.price = item.price; if (item.thumb) ex.thumb = item.thumb; }
+      else state.cart.push(item);
+      saveCart();
+      renderCart();
+      popBadge();
+      if (!silent) toast('Sumado al carrito');
+    }
+
+    async function addCatalogProductToCart(p, sz, qty = 1, sourceBtn = null) {
+      const price = sizePrice(p, sz);
+      let thumb = p.src || p.imgPath || '';
+      if (p.blob) {
+        const res = await makeThumbDataURL(p.blob, 110);
+        thumb = res.thumb;
+      }
+      addToCart({
+        key: `${p.id}_${p.isCombo ? 'combo' : sz}`,
+        productId: p.id,
+        kind: p.isCombo ? 'combo' : 'catalog',
+        name: p.name,
+        meta: p.isCombo ? `${p.material}, pack` : `${p.material}, ${sz} cm`,
+        price,
+        qty,
+        thumb
+      });
+
+      if (sourceBtn) {
+        const orig = sourceBtn.textContent;
+        sourceBtn.classList.add('added');
+        sourceBtn.textContent = '✓ Sumado';
+        setTimeout(() => {
+          sourceBtn.classList.remove('added');
+          sourceBtn.textContent = orig;
+        }, 1200);
+      }
+    }
+
+    /* Chatbot (.txt Offline + Optional Gemini) */
+    const SYNONYMS = {
+      ubicacion: ['donde','estan','punta','alta','bahia','blanca','retiro','envio','envios','correo','andreani','demora','tarda','entrega'],
+      precio: ['costo','valor','sale','salen','cuanto','plata','mayorista','lista','pack','descuento'],
+      emprendedores: ['emprendedor','revendedor','revendedores','mayorista','reventa','negocio','local','packaging','logo'],
+      material: ['materiales','vinilo','holografico','holo','transparente','agua','sol','termo','mate','resisten','lavan','cuidados'],
+      archivo: ['logo','diseno','disenos','varios','imagen','png','pdf','dpi','mandar','subir','formato']
+    };
+
+    function answerOffline(question) {
+      const qNorm = norm(question);
+      const tokens = qNorm.split(' ').filter(w => w.length > 2);
+      const expanded = new Set(tokens);
+      for (const [k, list] of Object.entries(SYNONYMS)) {
+        if (tokens.some(t => t === k || list.includes(t))) { expanded.add(k); list.forEach(x => expanded.add(x)); }
+      }
+
+      const blocks = state.chatTxt.split(/\n\s*\n+/).map(b => b.trim()).filter(Boolean);
+      let best = { score: 0, text: '' };
+      for (const b of blocks) {
+        const bNorm = norm(b);
+        let score = 0;
+        expanded.forEach(tok => { if (bNorm.includes(tok)) score += tokens.includes(tok) ? 3 : 1; });
+        if (score > best.score) best = { score, text: b };
+      }
+
+      if (best.score >= 2) return best.text.replace(/^#+\s*/gm, '');
+      return `No encontré ese dato exacto en la info cargada, pero te puedo ayudar con materiales, promos para emprendedores y revendedores, envíos desde Punta Alta y Bahía Blanca o cómo mandar tus diseños.\n\nPara atención directa escribinos por WhatsApp al 2932-550744.`;
+    }
+
+    async function handleChatSubmit(text) {
+      const msg = text.trim();
+      if (!msg) return;
+      appendMsg('user', msg);
+      if (state.cfg.geminiKey) {
+        appendMsg('bot', 'Pensando...');
+        const last = $('#chatMessages').lastElementChild;
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(state.cfg.geminiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: `Sos el asistente comercial de ZC Vinilos (Punta Alta y Bahía Blanca, Argentina). Respondé breve y amable en español argentino usando SOLO esta info:\n${state.chatTxt}\nDatos vivos: envío gratis desde ${ars(state.cfg.freeShippingMin)}, Armá tu pack ${state.cfg.packMinQty}+ sueltos = ${state.cfg.packDiscountPct}% OFF, WhatsApp 2932-550744.\nPregunta: ${msg}` }] }] })
+          });
+          const data = await res.json();
+          last.textContent = data?.candidates?.[0]?.content?.parts?.[0]?.text || answerOffline(msg);
+        } catch {
+          last.textContent = answerOffline(msg);
+        }
+      } else {
+        appendMsg('bot', answerOffline(msg));
+      }
+    }
+
+    function appendMsg(role, text) {
+      const box = $('#chatMessages');
+      const d = document.createElement('div');
+      d.className = `msg ${role}`;
+      d.textContent = text;
+      box.appendChild(d);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    /* Admin: Multi-Folder Parsing & Recursive Drag-and-Drop */
+    function formatCategoryName(raw) {
+      const clean = String(raw || '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!clean) return 'Catálogo';
+      return clean.charAt(0).toUpperCase() + clean.slice(1);
+    }
+
+    function parseImageToProduct(file, explicitRelPath) {
+      const rel = (explicitRelPath || file.webkitRelativePath || file.name).replace(/^\/+/, '');
+      const parts = rel.split('/').filter(Boolean);
+      const raw = parts[parts.length - 1];
+      const folderName = parts.length >= 2 ? parts[parts.length - 2] : 'Catálogo';
+      const category = formatCategoryName(folderName);
+
+      const base = raw.replace(/\.[^.]+$/, '');
+      const pm = base.match(/(?:_|-|\s)\$?(\d{3,6})(?:\b|$)/);
+      const price = pm ? parseInt(pm[1], 10) : 1500;
+      const low = base.toLowerCase();
+      const material = low.includes('holo') ? 'Holográfico' : low.includes('transp') ? 'Transparente' : 'Vinilo UV';
+      const name = base.replace(/(?:_|-|\s)\$?\d{3,6}(?:\b|$)/g, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim() || 'Sticker ZC';
+
+      return {
+        id: 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        name: name.charAt(0).toUpperCase() + name.slice(1),
+        category,
+        material,
+        price,
+        isCombo: low.includes('combo') || low.includes('pack'),
+        imgPath: rel,
+        blob: file
+      };
+    }
+
+  function isImageFile(file) {
+      return file && (file.type.startsWith('image/') || /\.(png|jpe?g|webp|gif|svg)$/i.test(file.name));
+    }
+
+    async function readEntryRecursively(entry, basePath = '') {
+      const results = [];
+      if (entry.isFile) {
+        const file = await new Promise((res, rej) => entry.file(res, rej));
+        if (isImageFile(file)) {
+          const relPath = basePath ? `${basePath}/${file.name}` : file.name;
+          results.push({ file, relPath });
+        }
+      } else if (entry.isDirectory) {
+        const reader = entry.createReader();
+        const nextBase = basePath ? `${basePath}/${entry.name}` : entry.name;
+        while (true) {
+          const batch = await new Promise((res, rej) => reader.readEntries(res, rej));
+          if (!batch || !batch.length) break;
+          for (const child of batch) {
+            const sub = await readEntryRecursively(child, nextBase);
+            results.push(...sub);
+          }
+        }
+      }
+      return results;
+    }
+
+    async function mergeImportedProducts(entries) {
+      if (!entries.length) return toast('No se encontraron imágenes válidas en las carpetas');
+      const existingByPath = new Map(state.localProducts.map(p => [p.imgPath, p]));
+      const toPut = [];
+      const newCats = new Set();
+
+      for (const { file, relPath } of entries) {
+        const parsed = parseImageToProduct(file, relPath);
+        newCats.add(parsed.category);
+        const prev = existingByPath.get(parsed.imgPath);
+        if (prev) {
+          const updated = { ...prev, blob: file, category: parsed.category };
+          existingByPath.set(parsed.imgPath, updated);
+          toPut.push(updated);
+        } else {
+          existingByPath.set(parsed.imgPath, parsed);
+          toPut.push(parsed);
+        }
+      }
+
+      state.localProducts = Array.from(existingByPath.values());
+      await idbPutMany('products', toPut);
+      renderCatalog();
+      renderAdminCatalog();
+      toast(`${entries.length} diseños sumados en ${newCats.size} ${newCats.size === 1 ? 'categoría' : 'categorías'}`);
+    }
+
+    function renderAdminCatalog() {
+      urlMgr.revoke('adminCatalog');
+      const list = state.localProducts;
+
+      const catMap = {};
+      list.forEach(p => { const c = p.category || 'Catálogo'; catMap[c] = (catMap[c] || 0) + 1; });
+      $('#adminCatChips').innerHTML = Object.entries(catMap).map(([c, n]) => `
+        <span class="admin-cat-item">
+          ${esc(c)} (${n})
+          <button data-action="del-local-cat" data-cat="${esc(c)}" title="Eliminar esta categoría">✕</button>
+        </span>
+      `).join('');
+
+      if (!list.length) {
+        $('#adminCatalogTable').innerHTML = `<p style="margin-top:12px;font-size:var(--text-sm);color:var(--muted);">Todavía no cargaste carpetas locales. Arrastrá varias carpetas arriba o usá "Sumar carpeta".</p>`;
+        return;
+      }
+
+      $('#adminCatalogTable').innerHTML = `<table class="admin-table">
+        <thead><tr><th>Img</th><th>Nombre</th><th>Categoría</th><th>Material</th><th>Precio 5 cm</th><th>Pack</th><th></th></tr></thead>
+        <tbody>${list.map((p, i) => `<tr>
+          <td><img src="${esc(p.blob ? urlMgr.create('adminCatalog', p.blob) : '')}" style="width:38px;height:38px;object-fit:contain;border-radius:6px;background:var(--bg);" /></td>
+          <td><input data-edit-prod="${i}" data-field="name" value="${esc(p.name)}" /></td>
+          <td><input data-edit-prod="${i}" data-field="category" value="${esc(p.category)}" /></td>
+          <td><select data-edit-prod="${i}" data-field="material">${['Vinilo UV','Holográfico','Transparente'].map(m => `<option ${p.material === m ? 'selected' : ''}>${m}</option>`).join('')}</select></td>
+          <td><input type="number" data-edit-prod="${i}" data-field="price" value="${p.price}" style="width:86px;" /></td>
+          <td><input type="checkbox" data-edit-prod="${i}" data-field="isCombo" ${p.isCombo ? 'checked' : ''} style="width:auto;" /></td>
+          <td><button style="color:var(--err);font-weight:800;" data-action="del-local-prod" data-id="${esc(p.id)}">✕</button></td>
+        </tr>`).join('')}</tbody>
+      </table>`;
+    }
+
+    function renderAdminLogos() {
+      urlMgr.revoke('adminLogos');
+      const list = state.localLogos;
+      if (!list.length) {
+        $('#adminLogosGrid').innerHTML = `<p style="grid-column:1/-1;font-size:var(--text-sm);color:var(--muted);">Aún no subiste logos propios (se muestran los demos). Tocá "Subir logos de negocios".</p>`;
+        return;
+      }
+      $('#adminLogosGrid').innerHTML = list.map((lg, i) => `
+        <div class="admin-media-item">
+          <img src="${esc(lg.blob ? urlMgr.create('adminLogos', lg.blob) : '')}" alt="" />
+          <input data-edit-logo="${i}" value="${esc(lg.name)}" placeholder="Nombre del negocio" />
+          <button class="btn btn-outline btn-sm" style="color:var(--err);width:100%;" data-action="del-local-logo" data-id="${esc(lg.id)}">Eliminar</button>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminGallery() {
+      urlMgr.revoke('adminGallery');
+      const list = state.localGallery;
+      if (!list.length) {
+        $('#adminGalleryGrid').innerHTML = `<p style="grid-column:1/-1;font-size:var(--text-sm);color:var(--muted);">Aún no subiste fotos reales (se muestran placas demo). Tocá "Subir fotos de trabajos".</p>`;
+        return;
+      }
+      $('#adminGalleryGrid').innerHTML = list.map((g, i) => `
+        <div class="admin-media-item">
+          <img src="${esc(g.blob ? urlMgr.create('adminGallery', g.blob) : '')}" alt="" />
+          <input data-edit-gallery="${i}" data-field="title" value="${esc(g.title)}" placeholder="Título" />
+          <input data-edit-gallery="${i}" data-field="sub" value="${esc(g.sub || '')}" placeholder="Descripción breve" />
+          <button class="btn btn-outline btn-sm" style="color:var(--err);width:100%;" data-action="del-local-gallery" data-id="${esc(g.id)}">Eliminar</button>
+        </div>
+      `).join('');
+    }
+
+    function populateAdminFields() {
+      $('#cfgWhatsapp').value = state.cfg.whatsapp;
+      $('#cfgFreeShip').value = state.cfg.freeShippingMin;
+      $('#cfgBaseCm2').value = state.cfg.basePriceCm2;
+      $('#cfgInstagram').value = state.cfg.instagram || '@zcvinilos';
+      $('#cfgHours').value = state.cfg.hours || DEFAULT_CFG.hours;
+      $('#cfgCouponCode').value = state.cfg.couponCode;
+      $('#cfgCouponPct').value = state.cfg.couponPct;
+      $('#cfgPackMin').value = state.cfg.packMinQty;
+      $('#cfgPackPct').value = state.cfg.packDiscountPct;
+      $('#cfgChatTxt').value = state.chatTxt;
+      $('#cfgGeminiKey').value = state.cfg.geminiKey || '';
+      renderAdminCatalog();
+      renderAdminLogos();
+      renderAdminGallery();
+    }
+
+    function downloadFile(filename, content, mime = 'text/plain;charset=utf-8') {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    /* Accessible Overlay Control with Focus Restoration */
+    function closeOverlays() {
+      const wasOpen = $$('.overlay.open').length > 0;
+      $$('.overlay').forEach(o => o.classList.remove('open'));
+      document.body.classList.remove('overlay-open');
+      if (wasOpen && state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+        state.lastFocusedEl.focus();
+        state.lastFocusedEl = null;
+      }
+    }
+    function openOverlay(id) {
+      if (!$$('.overlay.open').length) state.lastFocusedEl = document.activeElement;
+      $$('.overlay').forEach(o => o.classList.remove('open'));
+      const el = $(id);
+      el.classList.add('open');
+      document.body.classList.add('overlay-open');
+      const focusable = el.querySelector('input, button, [tabindex="0"]');
+      if (focusable) setTimeout(() => focusable.focus(), 40);
+    }
+    function switchAdminTab(tab) {
+      $$('.admin-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      ['general','catalogo','logos','galeria','chatbot'].forEach(t => $('#tab-' + t).classList.toggle('hidden', t !== tab));
+    }
+    function openAdminPanel() {
+      populateAdminFields();
+      switchAdminTab('general');
+      openOverlay('#adminOverlay');
+    }
+
+    /* Auth Form */
+    $('#authForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = $('#adminPwdInput').value.trim().toLowerCase();
+      if (val === ADMIN_PASSWORD) {
+        state.adminUnlocked = true;
+        $('#authError').classList.add('hidden');
+        $('#adminPwdInput').value = '';
+        openAdminPanel();
+      } else {
+        $('#authError').classList.remove('hidden');
+        $('#adminPwdInput').select();
+      }
+    });
+
+    /* Drag & Drop: Admin Folders */
+    const folderDrop = $('#folderDropZone');
+    ['dragenter', 'dragover'].forEach(ev => folderDrop.addEventListener(ev, e => { e.preventDefault(); folderDrop.classList.add('dragover'); }));
+    ['dragleave', 'drop'].forEach(ev => folderDrop.addEventListener(ev, e => { e.preventDefault(); folderDrop.classList.remove('dragover'); }));
+    folderDrop.addEventListener('drop', async (e) => {
+      const items = Array.from(e.dataTransfer?.items || []);
+      const entries = [];
+      for (const item of items) {
+        const entry = item.webkitGetAsEntry ? item.webkitGetAsEntry() : null;
+        if (entry) entries.push(...(await readEntryRecursively(entry, '')));
+        else if (item.kind === 'file') {
+          const f = item.getAsFile();
+          if (isImageFile(f)) entries.push({ file: f, relPath: f.name });
+        }
+      }
+      await mergeImportedProducts(entries);
+    });
+
+    /* Drag & Drop: Custom Orders */
+    const studioDrop = $('#studioDropZone');
+    ['dragenter', 'dragover'].forEach(ev => studioDrop.addEventListener(ev, e => { e.preventDefault(); studioDrop.classList.add('dragover'); }));
+    ['dragleave', 'drop'].forEach(ev => studioDrop.addEventListener(ev, e => { e.preventDefault(); studioDrop.classList.remove('dragover'); }));
+    studioDrop.addEventListener('drop', e => {
+      if (e.dataTransfer?.files?.length) addStudioFiles(e.dataTransfer.files);
+    });
+
+    /* Global Delegated Events */
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) {
+        if (e.target.classList.contains('overlay')) closeOverlays();
+        return;
+      }
+      const act = btn.dataset.action;
+
+      if (act === 'close-overlays') closeOverlays();
+      else if (act === 'open-mobile-nav') openOverlay('#mobileNavOverlay');
+      else if (act === 'toggle-mobile-search') { $('#mobileSearchBar').classList.toggle('open'); $('#searchMobile').focus(); }
+      else if (act === 'open-cart') { renderCart(); openOverlay('#cartOverlay'); }
+      else if (act === 'open-chat') { openOverlay('#chatOverlay'); $('#chatInput').focus(); }
+      else if (act === 'request-admin') {
+        if (state.adminUnlocked) openAdminPanel();
+        else {
+          $('#authError').classList.add('hidden');
+          $('#adminPwdInput').value = '';
+          openOverlay('#authOverlay');
+        }
+      }
+      else if (act === 'switch-tab') switchAdminTab(btn.dataset.tab);
+
+      /* Catalog & Filters */
+      else if (act === 'pick-cat-scroll') {
+        state.cat = btn.dataset.cat;
+        state.visibleCount = PAGE_SIZE;
+        renderCatalog();
+        $('#catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      else if (act === 'select-mat-filter') {
+        state.materialFilter = btn.dataset.mat;
+        state.visibleCount = PAGE_SIZE;
+        renderCatalog();
+      }
+      else if (act === 'clear-filters') {
+        state.cat = 'Todos';
+        state.materialFilter = 'Todos';
+        state.search = '';
+        state.visibleCount = PAGE_SIZE;
+        $('#searchDesktop').value = '';
+        $('#searchMobile').value = '';
+        renderCatalog();
+      }
+      else if (act === 'load-more') {
+        state.visibleCount += PAGE_SIZE;
+        renderCatalog();
+      }
+      else if (act === 'card-size') {
+        state.cardSizes[btn.dataset.id] = Number(btn.dataset.size);
+        renderCatalog();
+      }
+      else if (act === 'add-catalog-cart') {
+        const p = getProducts().find(x => x.id === btn.dataset.id);
+        if (!p) return;
+        await addCatalogProductToCart(p, state.cardSizes[p.id] || 7, 1, btn);
+      }
+
+      /* Quick View */
+      else if (act === 'open-quickview') {
+        const p = getProducts().find(x => x.id === btn.dataset.id);
+        if (!p) return;
+        state.qv = { productId: p.id, size: state.cardSizes[p.id] || 7, qty: 1, surface: 'dark' };
+        renderQuickView();
+        openOverlay('#quickViewOverlay');
+      }
+      else if (act === 'qv-surface') { state.qv.surface = btn.dataset.surface; renderQuickView(); }
+      else if (act === 'qv-size') { state.qv.size = Number(btn.dataset.size); state.cardSizes[state.qv.productId] = state.qv.size; renderQuickView(); renderCatalog(); }
+      else if (act === 'qv-qty') { state.qv.qty = Math.max(1, state.qv.qty + Number(btn.dataset.delta)); renderQuickView(); }
+      else if (act === 'qv-add-cart') {
+        const p = getProducts().find(x => x.id === state.qv.productId);
+        if (!p) return;
+        await addCatalogProductToCart(p, state.qv.size, state.qv.qty);
+        closeOverlays();
+      }
+
+      /* Custom Multi-Design Controls */
+      else if (act === 'set-mat') { state.studio.mat = btn.dataset.mat; updateStudio(); }
+      else if (act === 'set-scale-ref') { state.studio.scaleRef = btn.dataset.ref; renderScaleComparator(); }
+      else if (act === 'set-qty') { state.studio.defaultQty = Number(btn.dataset.qty); updateStudio(); }
+      else if (act === 'apply-all-qty') {
+        state.studio.designs.forEach(d => { d.qty = state.studio.defaultQty; });
+        updateStudio();
+        toast(`Cantidad actualizada a ${state.studio.defaultQty} u. en todos los diseños`);
+      }
+      else if (act === 'design-qty') {
+        const d = state.studio.designs[Number(btn.dataset.idx)];
+        if (!d) return;
+        d.qty = Math.max(1, d.qty + Number(btn.dataset.delta));
+        updateStudio();
+      }
+      else if (act === 'design-rm') { state.studio.designs.splice(Number(btn.dataset.idx), 1); updateStudio(); }
+      else if (act === 'clear-studio-designs') { state.studio.designs = []; updateStudio(); }
+      else if (act === 'add-custom-cart') {
+        const { unit } = updateStudio();
+        const s = state.studio;
+        const matLabel = { blanco: 'Vinilo blanco UV', holografico: 'Holográfico', transparente: 'Transparente' }[s.mat] || s.mat;
+        if (s.designs.length > 0) {
+          s.designs.forEach(d => {
+            addToCart({
+              key: `custom_${d.id}_${s.mat}_${s.size}`,
+              kind: 'custom',
+              name: `Personalizado: ${d.name}`,
+              meta: `${matLabel}, ${s.size} cm`,
+              price: unit,
+              qty: d.qty,
+              thumb: d.thumb
+            }, true);
+          });
+          toast(`${s.designs.length} ${s.designs.length === 1 ? 'diseño sumado' : 'diseños sumados'} al carrito`);
+        } else {
+          addToCart({
+            key: `custom_wa_${s.mat}_${s.size}`,
+            kind: 'custom',
+            name: 'Personalizado (diseño por WhatsApp)',
+            meta: `${matLabel}, ${s.size} cm`,
+            price: unit,
+            qty: s.defaultQty,
+            thumb: makeStickerSVG('TU DISEÑO', `${s.size} cm`, '#143cff', '#06b6d4', 'ZC')
+          });
+        }
+      }
+
+      /* Cart */
+      else if (act === 'set-delivery') { state.delivery = btn.dataset.delivery; renderCart(); }
+      else if (act === 'cart-qty') {
+        const i = Number(btn.dataset.idx);
+        state.cart[i].qty += Number(btn.dataset.delta);
+        if (state.cart[i].qty <= 0) state.cart.splice(i, 1);
+        saveCart(); renderCart();
+      }
+      else if (act === 'cart-rm') { state.cart.splice(Number(btn.dataset.idx), 1); saveCart(); renderCart(); }
+      else if (act === 'apply-coupon') {
+        const code = $('#couponInput').value.trim().toUpperCase();
+        if (code && code === String(state.cfg.couponCode).toUpperCase()) {
+          state.couponApplied = true; renderCart(); toast(`Cupón ${code} aplicado (-${state.cfg.couponPct}%)`);
+        } else toast('Cupón no válido');
+      }
+      else if (act === 'checkout-wa') {
+        if (!state.cart.length) return toast('Agregá al menos un producto al carrito');
+        const lines = state.cart.map(c => `- ${c.qty}x ${c.name} (${c.meta}): ${ars(c.price * c.qty)}`);
+        const delTxt = state.delivery === 'retiro' ? 'Retiro en Punta Alta / Bahía Blanca' : 'Envío a domicilio';
+        const packLine = !$('#cartPackDiscRow').classList.contains('hidden') ? `\nDescuento pack: ${$('#cartPackDiscVal').textContent}` : '';
+        const msg = `¡Hola ZC Vinilos! Quiero confirmar este pedido:\n\n${lines.join('\n')}${packLine}\n\nEntrega: ${delTxt}\nTotal estimado: ${$('#cartTotal').textContent}\n\n(Si sumé personalizados, ahora te envío los archivos finales por acá).`;
+        openWA(msg);
+      }
+
+      /* WA & Chat */
+      else if (act === 'wa-direct') { e.preventDefault(); openWA('¡Hola ZC Vinilos! Tengo una consulta sobre stickers y calcos.'); }
+      else if (act === 'wa-entrepreneurs') openWA('¡Hola ZC Vinilos! Soy emprendedor/a o revendedor/a y quiero consultar la lista mayorista y precios por cantidad.');
+      else if (act === 'wa-gallery') openWA('¡Hola ZC Vinilos! Vi la galería de trabajos y quiero cotizar stickers personalizados para mi marca.');
+      else if (act === 'quick-chat') handleChatSubmit(btn.dataset.q);
+
+      /* Admin Actions */
+      else if (act === 'trigger-folder-import') $('#folderInput').click();
+      else if (act === 'trigger-files-import') $('#filesInput').click();
+      else if (act === 'trigger-logos-import') $('#logosInput').click();
+      else if (act === 'trigger-gallery-import') $('#galleryInput').click();
+      else if (act === 'trigger-txt-import') $('#txtInput').click();
+
+      else if (act === 'save-config') {
+        state.cfg.whatsapp = $('#cfgWhatsapp').value.trim() || DEFAULT_CFG.whatsapp;
+        state.cfg.freeShippingMin = Math.max(0, Number($('#cfgFreeShip').value) || 0);
+        state.cfg.basePriceCm2 = Math.max(5, Number($('#cfgBaseCm2').value) || 18);
+        state.cfg.instagram = $('#cfgInstagram').value.trim() || '@zcvinilos';
+        state.cfg.hours = $('#cfgHours').value.trim() || DEFAULT_CFG.hours;
+        state.cfg.couponCode = $('#cfgCouponCode').value.trim().toUpperCase() || 'ZCVINILOS10';
+        state.cfg.couponPct = Math.max(0, Number($('#cfgCouponPct').value) || 0);
+        state.cfg.packMinQty = Math.max(2, Number($('#cfgPackMin').value) || 5);
+        state.cfg.packDiscountPct = Math.max(0, Number($('#cfgPackPct').value) || 0);
+        saveCfg(); renderMeta(); renderCatalog(); updateStudio(); renderCart();
+        toast('Configuración guardada');
+      }
+      else if (act === 'reset-config') {
+        state.cfg = { ...DEFAULT_CFG };
+        saveCfg(); populateAdminFields(); renderMeta(); renderCatalog(); updateStudio(); renderCart();
+        toast('Valores restaurados');
+      }
+      else if (act === 'save-chatbot') {
+        state.chatTxt = $('#cfgChatTxt').value.trim() || DEFAULT_TXT;
+        state.cfg.geminiKey = $('#cfgGeminiKey').value.trim();
+        localStorage.setItem('zc_chat_txt_v2', state.chatTxt);
+        saveCfg(); renderMeta();
+        toast('Info del Chatbot guardada');
+      }
+      else if (act === 'reset-chatbot-txt') {
+        state.chatTxt = DEFAULT_TXT;
+        $('#cfgChatTxt').value = DEFAULT_TXT;
+        localStorage.setItem('zc_chat_txt_v2', DEFAULT_TXT);
+        toast('Texto base restaurado');
+      }
+      else if (act === 'download-txt') downloadFile('info-zc-vinilos.txt', state.chatTxt);
+      else if (act === 'download-chatbot-js') downloadFile('info-chatbot.js', `window.ZC_CHATBOT_INFO = ${JSON.stringify(state.chatTxt)};\n`, 'application/javascript');
+      else if (act === 'export-catalogo-js') {
+        const expProds = state.localProducts.map(({ blob, ...rest }) => rest);
+        const expLogos = state.localLogos.map(({ blob, ...rest }) => rest);
+        const expGallery = state.localGallery.map(({ blob, ...rest }) => rest);
+        const content = `// Archivo generado por ZC Vinilos para Hosting\nwindow.ZC_CATALOGO = ${JSON.stringify(expProds, null, 2)};\n\nwindow.ZC_CLIENT_LOGOS = ${JSON.stringify(expLogos, null, 2)};\n\nwindow.ZC_GALLERY = ${JSON.stringify(expGallery, null, 2)};\n`;
+        downloadFile('catalogo.js', content, 'application/javascript');
+        toast('catalogo.js descargado (modelos + logos + galería)');
+      }
+      else if (act === 'del-local-cat') {
+        const targetCat = btn.dataset.cat;
+        const toDelete = state.localProducts.filter(p => (p.category || 'Catálogo') === targetCat);
+        for (const p of toDelete) await idbDel('products', p.id);
+        state.localProducts = state.localProducts.filter(p => (p.category || 'Catálogo') !== targetCat);
+        renderCatalog(); renderAdminCatalog();
+        toast(`Categoría "${targetCat}" eliminada`);
+      }
+      else if (act === 'del-local-prod') {
+        await idbDel('products', btn.dataset.id);
+        state.localProducts = state.localProducts.filter(p => p.id !== btn.dataset.id);
+        renderCatalog(); renderAdminCatalog();
+      }
+      else if (act === 'clear-local-products') {
+        await idbClear('products');
+        state.localProducts = [];
+        renderCatalog(); renderAdminCatalog();
+        toast('Modelos locales eliminados');
+      }
+      else if (act === 'del-local-logo') {
+        await idbDel('logos', btn.dataset.id);
+        state.localLogos = state.localLogos.filter(l => l.id !== btn.dataset.id);
+        renderLogos(); renderAdminLogos();
+      }
+      else if (act === 'clear-local-logos') {
+        await idbClear('logos');
+        state.localLogos = [];
+        renderLogos(); renderAdminLogos();
+        toast('Logos eliminados');
+      }
+      else if (act === 'del-local-gallery') {
+        await idbDel('gallery', btn.dataset.id);
+        state.localGallery = state.localGallery.filter(g => g.id !== btn.dataset.id);
+        renderGallery(); renderAdminGallery();
+      }
+      else if (act === 'clear-local-gallery') {
+        await idbClear('gallery');
+        state.localGallery = [];
+        renderGallery(); renderAdminGallery();
+        toast('Galería eliminada');
+      }
+    });
+
+    /* Keyboard support for segmented tabs, quick view & Escape */
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeOverlays();
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="tab"], .product-media[data-action="open-quickview"]')) {
+        e.preventDefault();
+        e.target.click();
+      }
+    });
+
+    /* Search with auto-scroll to catalog */
+    let searchScrollTimer;
+    ['#searchDesktop', '#searchMobile'].forEach(sel => $(sel).addEventListener('input', e => {
+      state.search = e.target.value;
+      state.visibleCount = PAGE_SIZE;
+      $('#searchDesktop').value = state.search;
+      $('#searchMobile').value = state.search;
+      renderCatalog();
+      clearTimeout(searchScrollTimer);
+      if (state.search.trim().length >= 2) {
+        searchScrollTimer = setTimeout(() => {
+          const rect = $('#catalogo').getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.65 || rect.bottom < 120) {
+            $('#catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 320);
+      }
+    }));
+
+    $('#catalogSort').addEventListener('change', e => { state.sort = e.target.value; renderCatalog(); });
+    $('#studioSizeRange').addEventListener('input', e => { state.studio.size = Number(e.target.value); updateStudio(); });
+    $('#chatForm').addEventListener('submit', e => { e.preventDefault(); const v = $('#chatInput').value; $('#chatInput').value = ''; handleChatSubmit(v); });
+    $('#studioFileInput').addEventListener('change', e => { addStudioFiles(e.target.files); e.target.value = ''; });
+
+    $('#folderInput').addEventListener('change', async e => {
+      const files = Array.from(e.target.files || []).filter(isImageFile);
+      await mergeImportedProducts(files.map(f => ({ file: f, relPath: f.webkitRelativePath || f.name })));
+      e.target.value = '';
+    });
+
+    $('#filesInput').addEventListener('change', async e => {
+      const files = Array.from(e.target.files || []).filter(isImageFile);
+      await mergeImportedProducts(files.map(f => ({ file: f, relPath: f.name })));
+      e.target.value = '';
+    });
+
+    $('#logosInput').addEventListener('change', async e => {
+      const imgs = Array.from(e.target.files || []).filter(isImageFile);
+      if (!imgs.length) return toast('Seleccioná archivos de imagen (PNG, SVG, JPG, WEBP)');
+      const items = imgs.map(f => ({
+        id: 'lg_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        name: f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim() || 'Cliente',
+        imgPath: 'logos/' + f.name,
+        blob: f
+      }));
+      await idbPutMany('logos', items);
+      state.localLogos = [...state.localLogos, ...items];
+      renderLogos(); renderAdminLogos();
+      toast(`${items.length} logos agregados`);
+      e.target.value = '';
+    });
+
+    $('#galleryInput').addEventListener('change', async e => {
+      const imgs = Array.from(e.target.files || []).filter(isImageFile);
+      if (!imgs.length) return toast('Seleccioná archivos de imagen');
+      const items = imgs.map(f => ({
+        id: 'gal_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        title: f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim() || 'Trabajo ZC',
+        sub: 'Impresión y troquel ZC Vinilos',
+        imgPath: 'galeria/' + f.name,
+        blob: f
+      }));
+      await idbPutMany('gallery', items);
+      state.localGallery = [...state.localGallery, ...items];
+      renderGallery(); renderAdminGallery();
+      toast(`${items.length} fotos agregadas a la galería`);
+      e.target.value = '';
+    });
+
+    $('#txtInput').addEventListener('change', async e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      state.chatTxt = await f.text();
+      $('#cfgChatTxt').value = state.chatTxt;
+      localStorage.setItem('zc_chat_txt_v2', state.chatTxt);
+      toast(`Archivo "${f.name}" cargado en el Chatbot`);
+      e.target.value = '';
+    });
+
+    document.addEventListener('change', async e => {
+      if (e.target.dataset.editProd !== undefined) {
+        const i = Number(e.target.dataset.editProd), f = e.target.dataset.field;
+        const p = state.localProducts[i];
+        if (!p) return;
+        p[f] = f === 'price' ? (Number(e.target.value) || 0) : (f === 'isCombo' ? e.target.checked : e.target.value);
+        await idbPutMany('products', [p]);
+        renderCatalog();
+        if (f === 'category') renderAdminCatalog();
+      } else if (e.target.dataset.editLogo !== undefined) {
+        const lg = state.localLogos[Number(e.target.dataset.editLogo)];
+        if (!lg) return;
+        lg.name = e.target.value.trim() || 'Marca';
+        await idbPutMany('logos', [lg]);
+        renderLogos();
+      } else if (e.target.dataset.editGallery !== undefined) {
+        const g = state.localGallery[Number(e.target.dataset.editGallery)];
+        if (!g) return;
+        g[e.target.dataset.field] = e.target.value.trim();
+        await idbPutMany('gallery', [g]);
+        renderGallery();
+      }
+    });
+
+    /* Init */
+    async function init() {
+      try {
+        const c = JSON.parse(localStorage.getItem('zc_config') || 'null');
+        if (c) {
+          state.cfg = { ...DEFAULT_CFG, ...c };
+          if (state.cfg.whatsapp === '5492932000000') {
+            state.cfg.whatsapp = DEFAULT_CFG.whatsapp;
+            saveCfg();
+          }
+        }
+        const ct = JSON.parse(localStorage.getItem('zc_cart') || 'null');
+        if (Array.isArray(ct)) {
+          state.cart = ct.map(item => ({
+            ...item,
+            kind: item.kind || (String(item.key).startsWith('custom_') ? 'custom' : (String(item.key).endsWith('_combo') ? 'combo' : 'catalog')),
+            thumb: String(item.thumb || '').startsWith('blob:') ? '' : item.thumb
+          }));
+        }
+        const txt = localStorage.getItem('zc_chat_txt_v2');
+        if (txt) state.chatTxt = txt;
+        else if (typeof window.ZC_CHATBOT_INFO === 'string' && window.ZC_CHATBOT_INFO.trim()) state.chatTxt = window.ZC_CHATBOT_INFO;
+
+        state.localProducts = await idbAll('products');
+        state.localLogos = await idbAll('logos');
+        state.localGallery = await idbAll('gallery');
+      } catch { /* ignore */ }
+
+      updateHeaderScroll();
+      renderMeta();
+      renderCatalog();
+      renderLogos();
+      renderGallery();
+      updateStudio();
+      renderCart();
+      appendMsg('bot', '¡Hola! Soy el asistente de ZC Vinilos (Punta Alta y Bahía Blanca). Preguntame por materiales, envíos, promos para emprendedores o cómo mandar tus diseños.');
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>
