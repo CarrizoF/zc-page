@@ -2330,6 +2330,392 @@
       margin-top: 3px;
     }
 
+
+    /* =====================================================================
+       MULTI-TAB ARCHITECTURE (Inicio vs. Personalizados)
+       ===================================================================== */
+    .view-panel { display: block; }
+    .view-panel.is-view-hidden { display: none !important; }
+
+    body.view-custom {
+      padding-top: var(--header-h, 96px);
+    }
+    body.view-custom .ml-cat-tabs-wrap {
+      display: none;
+    }
+
+    .header-desktop-links a.is-nav-active,
+    .header-desktop-links button.is-nav-active {
+      color: var(--color-brand-pop);
+      position: relative;
+    }
+    .header-desktop-links a.is-nav-active::after,
+    .header-desktop-links button.is-nav-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--color-brand-pop);
+    }
+    .header-desktop-links button {
+      color: var(--color-brand-text-muted);
+      font-weight: 700;
+      font-size: var(--text-sm);
+      transition: color 160ms var(--ease-snap);
+    }
+    .header-desktop-links button:hover {
+      color: var(--color-brand-pop);
+    }
+
+    /* Hero corner highlight button for Personalizados */
+    .hero-corner-btn--pop {
+      background: var(--color-brand-pop);
+      border-color: var(--color-brand-pop);
+      color: var(--color-brand-pop-text);
+    }
+    .hero-corner-btn--pop:hover {
+      background: var(--color-brand-pop-hover);
+      border-color: var(--color-brand-pop-hover);
+      color: var(--color-brand-pop-text);
+    }
+
+    /* Compact Home Entry Banner to Personalizados Tab */
+    .home-custom-cta {
+      margin-top: 10px;
+      background: linear-gradient(128deg, var(--color-brand-header) 0%, var(--color-brand-header-deep) 68%, var(--color-bg-inverted) 100%);
+      background: linear-gradient(128deg in oklab, var(--color-brand-header) 0%, var(--color-brand-header-deep) 68%, var(--color-bg-inverted) 100%);
+      color: var(--color-brand-text);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .home-custom-cta-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+    .home-custom-cta-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(254, 218, 69, 0.16);
+      border: 1px solid rgba(254, 218, 69, 0.42);
+      color: var(--color-brand-pop);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .home-custom-cta-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--color-brand-text);
+    }
+    .home-custom-cta-sub {
+      font-size: var(--text-sm);
+      color: var(--color-brand-text-muted);
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       DEDICATED PERSONALIZADOS PAGE (Tienda de Calcos /personalizados/ style)
+       ===================================================================== */
+    .custom-hero {
+      position: relative;
+      background:
+        radial-gradient(56% 62% at 88% 20%, rgba(179, 21, 124, 0.36) 0%, transparent 72%),
+        radial-gradient(48% 58% at 10% 88%, rgba(254, 218, 69, 0.16) 0%, transparent 70%),
+        linear-gradient(156deg, var(--color-brand-header) 0%, var(--color-brand-header-hover) 56%, var(--color-brand-header-deep) 100%);
+      background:
+        radial-gradient(56% 62% at 88% 20%, rgba(179, 21, 124, 0.36) 0%, transparent 72%),
+        radial-gradient(48% 58% at 10% 88%, rgba(254, 218, 69, 0.16) 0%, transparent 70%),
+        linear-gradient(156deg in oklab, var(--color-brand-header) 0%, var(--color-brand-header-hover) 56%, var(--color-brand-header-deep) 100%);
+      color: var(--color-brand-text);
+      padding: clamp(22px, 3.8vh, 42px) 0 clamp(26px, 4.2vh, 44px);
+      overflow: hidden;
+    }
+    .custom-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.08) 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.08) 100%);
+      pointer-events: none;
+    }
+    .custom-hero-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+    .custom-back-link {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(11, 22, 45, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--color-brand-text);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      transition: background-color 160ms var(--ease-snap), border-color 160ms var(--ease-snap);
+    }
+    .custom-back-link:hover {
+      background: rgba(11, 22, 45, 0.56);
+      border-color: var(--color-brand-pop);
+    }
+    .custom-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      color: var(--color-brand-text);
+      max-width: 18ch;
+      text-wrap: balance;
+    }
+    .custom-hero-sub {
+      font-size: clamp(0.95rem, 1.35vw, 1.06rem);
+      color: var(--color-brand-text-muted);
+      max-width: 56ch;
+      line-height: 1.45;
+    }
+
+    /* Visual Custom Sticker Type Picker Grid (4 Cards) */
+    .custom-types-section {
+      padding: 26px 0 8px;
+    }
+    .custom-types-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .custom-type-card {
+      position: relative;
+      background: var(--color-bg-surface);
+      border: 2px solid var(--color-border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms var(--ease-snap), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms var(--ease-snap);
+    }
+    .custom-type-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-accent-border);
+      box-shadow: var(--shadow-hover);
+    }
+    .custom-type-card:active {
+      transform: scale(0.98);
+    }
+    .custom-type-card.is-selected {
+      border-color: var(--color-accent-solid);
+      box-shadow: 0 0 0 3px rgba(8, 82, 219, 0.16), var(--shadow-hover);
+    }
+    .custom-type-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--color-bg-surface-alt);
+      border-bottom: 1px solid var(--color-border-subtle);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+    .custom-type-media svg {
+      width: 88%;
+      height: 88%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 18px rgba(11, 22, 45, 0.16));
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .custom-type-card:hover .custom-type-media svg {
+      transform: scale(1.05) rotate(1.5deg);
+    }
+    .custom-type-check {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--color-bg-surface);
+      border: 1.5px solid var(--color-border-strong);
+      color: transparent;
+      display: grid;
+      place-items: center;
+      transition: background-color 160ms var(--ease-snap), border-color 160ms var(--ease-snap), color 160ms var(--ease-snap);
+    }
+    .custom-type-card.is-selected .custom-type-check {
+      background: var(--color-accent-solid);
+      border-color: var(--color-accent-solid);
+      color: var(--color-text-on-accent);
+    }
+    .custom-type-body {
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .custom-type-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--color-text-primary);
+      line-height: 1.2;
+    }
+    .custom-type-desc {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      line-height: 1.38;
+    }
+    .custom-type-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--color-border-subtle);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: var(--text-sm);
+      font-variant-numeric: tabular-nums;
+    }
+    .custom-type-price {
+      font-weight: 800;
+      color: var(--color-accent-text-strong);
+    }
+    .custom-type-action {
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+    .custom-type-card.is-selected .custom-type-action {
+      color: var(--color-accent-text);
+    }
+
+    /* Active Type Context Bar inside Studio */
+    .studio-mode-banner {
+      background: var(--color-accent-subtle);
+      border: 1px solid var(--color-accent-border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+    }
+    .studio-mode-banner strong {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      color: var(--color-accent-text-strong);
+    }
+    .studio-mode-banner span {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+    }
+
+    /* Interactive Volume Pricing Table inside Studio */
+    .volume-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: var(--text-sm);
+      font-variant-numeric: tabular-nums;
+      border: 1px solid var(--color-border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .volume-table th, .volume-table td {
+      padding: 7px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+    .volume-table th {
+      background: var(--color-bg-page);
+      color: var(--color-text-secondary);
+      font-weight: 700;
+    }
+    .volume-table tr:last-child td { border-bottom: none; }
+    .volume-table tbody tr {
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-snap);
+    }
+    .volume-table tbody tr:hover {
+      background: var(--color-bg-surface-alt);
+    }
+    .volume-table tbody tr.is-active-tier {
+      background: var(--color-accent-subtle);
+      font-weight: 700;
+      color: var(--color-accent-text-strong);
+    }
+    .volume-save {
+      font-weight: 800;
+      color: var(--color-success-text);
+    }
+
+    .studio-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* 3-Step How It Works Strip on Personalizados Tab */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .step-card {
+      background: var(--color-bg-surface);
+      border-radius: 14px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .step-card-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--color-accent-soft);
+      color: var(--color-accent-text-strong);
+      display: grid;
+      place-items: center;
+    }
+    .step-card p {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      line-height: 1.42;
+    }
+
     @media (min-width: 960px) {
       .bottom-nav {
         left: 50%;
@@ -2349,6 +2735,8 @@
     }
 
     @media (max-width: 959px) {
+      .custom-types-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps-grid { grid-template-columns: 1fr; }
       .header-desktop-links { display: none; }
       .b2b-card, .studio-card, .quickview-grid { grid-template-columns: minmax(0, 1fr); }
       .studio-col + .studio-col { border-left: none; border-top: 1px solid var(--color-border-subtle); }
@@ -2412,6 +2800,15 @@
       }
       .hero-cd-unit { min-width: 48px; padding: 5px 6px; }
       .hero-cta-btn { width: 100%; }
+      .custom-types-grid { grid-template-columns: 1fr; gap: 12px; }
+      .custom-type-card { flex-direction: row; align-items: stretch; }
+      .custom-type-media { width: 118px; aspect-ratio: auto; border-bottom: none; border-right: 1px solid var(--color-border-subtle); padding: 10px; flex-shrink: 0; }
+      .custom-type-check { top: 7px; right: 7px; width: 24px; height: 24px; }
+      .custom-type-body { padding: 11px 12px; }
+      .home-custom-cta { padding: 13px 14px; }
+      .home-custom-cta .btn { width: 100%; }
+      .studio-cta-group { width: 100%; flex-direction: column; align-items: stretch; }
+      .studio-cta-group .btn { width: 100%; }
       .cat-tile { min-width: 132px; padding: 7px 10px 7px 7px; }
       .cat-tile-thumb { width: 38px; height: 38px; }
       .h-card { flex: 0 0 176px; }
@@ -2464,7 +2861,7 @@
   <header class="ml-header is-cover-hidden" id="top">
     <div class="container">
       <div class="ml-header-top">
-        <a href="#top" class="brand-pill" aria-label="ZC Vinilos inicio">
+        <a href="#/" class="brand-pill" data-action="go-home" aria-label="ZC Vinilos inicio">
           <span class="brand-circle">ZC</span>
           <span class="brand-name">ZC Vinilos</span>
         </a>
@@ -2478,11 +2875,12 @@
 
         <div class="header-right">
           <nav class="header-desktop-links" aria-label="Secciones">
-            <a href="#vitrina">Vitrina</a>
-            <a href="#catalogo">Catálogo</a>
-            <a href="#emprendedores">Emprendedores</a>
-            <a href="#estudio">Personalizados</a>
-            <a href="#faq">Dudas</a>
+            <button type="button" class="is-nav-active" data-action="go-home" data-nav-view="home">Inicio</button>
+            <a href="#vitrina" data-action="go-home-section" data-target="vitrina">Vitrina</a>
+            <a href="#catalogo" data-action="go-home-section" data-target="catalogo">Catálogo</a>
+            <button type="button" data-action="go-custom" data-nav-view="custom">Personalizados</button>
+            <a href="#emprendedores" data-action="go-home-section" data-target="emprendedores">Emprendedores</a>
+            <a href="#faq" data-action="go-home-section" data-target="faq">Dudas</a>
           </nav>
           <button class="header-icon-btn" data-action="wa-direct" aria-label="Escribir por WhatsApp" title="WhatsApp directo">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -2504,6 +2902,9 @@
       </div>
     </div>
   </header>
+
+  <!-- ==================== PESTAÑA 1: INICIO / TIENDA ==================== -->
+  <div class="view-panel" id="viewHome">
 
   <!-- Full-Viewport 2.5D Multi-Plane Parallax Opening Cover -->
   <section class="hero-full" id="hero" aria-label="Portada ZC Vinilos">
@@ -2528,11 +2929,15 @@
     <!-- Minimal bar-free corner anchors at p = 0 -->
     <div class="hero-corner-bar" id="heroCornerBar">
       <div class="container hero-corner-inner">
-        <a href="#top" class="brand-pill" aria-label="ZC Vinilos inicio">
+        <a href="#/" class="brand-pill" data-action="go-home" aria-label="ZC Vinilos inicio">
           <span class="brand-circle">ZC</span>
           <span class="brand-name">ZC Vinilos</span>
         </a>
         <div class="hero-corner-actions">
+          <button type="button" class="hero-corner-btn hero-corner-btn--pop" data-action="go-custom" aria-label="Ir a stickers personalizados">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span>Personalizados</span>
+          </button>
           <button type="button" class="hero-corner-btn" data-action="focus-search" aria-label="Buscar stickers">
             <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <span>Buscar</span>
@@ -2657,6 +3062,22 @@
             <span>Si tu sticker se despega o destiñe con el agua o el sol, te lo reimprimimos sin cargo.</span>
           </div>
         </div>
+      </div>
+      <!-- Entry Banner to Dedicated Personalizados Tab -->
+      <div class="home-custom-cta" data-reveal>
+        <div class="home-custom-cta-main">
+          <span class="home-custom-cta-ico">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </span>
+          <div>
+            <div class="home-custom-cta-title">¿Querés hacer stickers con tus propios diseños o logo?</div>
+            <div class="home-custom-cta-sub">Elegí si los hacés clásicos, holográficos, para tu emprendimiento o en pack mix.</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-brand-pop btn-sm" data-action="go-custom">
+          <span>Ir a Personalizados</span>
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
       </div>
     </div>
   </div>
@@ -2805,14 +3226,70 @@
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section class="section" id="faq" style="padding-top:4px;">
+    <div class="container">
+      <div class="section-head"><h2>Preguntas frecuentes</h2></div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>¿Cómo funciona la Garantía ZC de 6 meses?<span class="faq-plus">+</span></summary>
+          <div class="faq-answer">Si un sticker se despega, se destiñe por sol/agua o tiene un detalle de corte dentro de los primeros 6 meses, nos mandás una foto por WhatsApp y te lo reimprimimos sin cargo.</div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cuánto demora un pedido personalizado?<span class="faq-plus">+</span></summary>
+          <div class="faq-answer">Entre 2 y 5 días hábiles según la cantidad. Los modelos de catálogo en stock se coordinan en el día o en 24 a 48 hs.</div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo son los retiros y envíos?<span class="faq-plus">+</span></summary>
+          <div class="faq-answer">Retiro sin cargo en Punta Alta y Bahía Blanca, y envíos a todo el país por Correo Argentino o Andreani.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  </div><!-- /#viewHome -->
+
+  <!-- ==================== PESTAÑA 2: PERSONALIZADOS ==================== -->
+  <div class="view-panel is-view-hidden" id="viewCustom" aria-label="Stickers personalizados">
+    <section class="custom-hero">
+      <div class="container custom-hero-inner">
+        <button type="button" class="custom-back-link" data-action="go-home">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Volver a la tienda</span>
+        </button>
+        <h1 class="custom-hero-title">Stickers personalizados con tu diseño</h1>
+        <p class="custom-hero-sub">Elegí qué tipo de sticker querés hacer, subí tus imágenes o logo y calculá tu precio por cantidad al instante. Garantía ZC de 6 meses.</p>
+      </div>
+    </section>
+
+    <!-- Visual Product Type Selector (Tienda de Calcos /personalizados/ format) -->
+    <section class="custom-types-section" id="customTypesSection">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>¿Qué querés personalizar hoy?</h2>
+            <p class="section-sub">Tocá una opción para elegirla y configurá tamaño, cantidad y archivos abajo.</p>
+          </div>
+        </div>
+        <div class="custom-types-grid" id="customTypesGrid" role="radiogroup" aria-label="Tipo de sticker personalizado"></div>
+      </div>
+    </section>
+
   <!-- Multi-Design Custom Stickers Studio (Mobile-Optimized + Custom Typed Measure) -->
   <section class="section" id="estudio" style="padding-top:6px;">
     <div class="container">
       <div class="section-head">
         <div>
-          <h2>Personalizá tus stickers en 3 pasos simples</h2>
-          <p class="section-sub">Subí tus diseños: verificamos al instante que salgan nítidos y te mostramos el tamaño real en un termo o tarjeta.</p>
+          <h2 id="studioSectionTitle">Configurá y cotizá al instante</h2>
+          <p class="section-sub">Subí tus diseños para chequear nitidez, probá el tamaño real y calculá tu descuento por volumen.</p>
         </div>
+      </div>
+      <div class="studio-mode-banner" id="studioModeBanner">
+        <div>
+          <strong id="studioModeTitle">Seleccionado: Stickers Clásicos</strong>
+          <span id="studioModeDesc" style="display:block;">Colores plenos resistentes al agua y sol.</span>
+        </div>
+        <button type="button" class="text-link" data-action="scroll-custom-types">Cambiar opción arriba</button>
       </div>
 
       <div class="studio-card" data-reveal>
@@ -2899,6 +3376,10 @@
               <span class="seg-item" role="tab" tabindex="0" data-action="set-qty" data-qty="50">50 u.</span>
               <span class="seg-item" role="tab" tabindex="0" data-action="set-qty" data-qty="100">100 u.</span>
             </div>
+            <table class="volume-table" aria-label="Tabla de precios por volumen">
+              <thead><tr><th>Cantidad</th><th>Precio c/u</th><th>Ahorro</th></tr></thead>
+              <tbody id="studioVolumeTiers"></tbody>
+            </table>
           </div>
 
           <div class="studio-summary">
@@ -2906,33 +3387,73 @@
               <div class="control-note tnum" style="font-size:0.8rem;" id="studioUnitText">10 u. × $850 c/u</div>
               <div class="studio-total" id="studioTotalText">$ 8.500</div>
             </div>
-            <button class="btn btn-primary" data-action="add-custom-cart">Sumar al carrito</button>
+            <div class="studio-cta-group">
+              <button class="btn btn-primary" data-action="add-custom-cart">Sumar al carrito</button>
+              <button class="btn btn-outline btn-sm" data-action="wa-custom-quote">Mandar por WhatsApp</button>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section" id="faq" style="padding-top:4px;">
-    <div class="container">
-      <div class="section-head"><h2>Preguntas frecuentes</h2></div>
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>¿Cómo funciona la Garantía ZC de 6 meses?<span class="faq-plus">+</span></summary>
-          <div class="faq-answer">Si un sticker se despega, se destiñe por sol/agua o tiene un detalle de corte dentro de los primeros 6 meses, nos mandás una foto por WhatsApp y te lo reimprimimos sin cargo.</div>
-        </details>
-        <details class="faq-item">
-          <summary>¿Cuánto demora un pedido personalizado?<span class="faq-plus">+</span></summary>
-          <div class="faq-answer">Entre 2 y 5 días hábiles según la cantidad. Los modelos de catálogo en stock se coordinan en el día o en 24 a 48 hs.</div>
-        </details>
-        <details class="faq-item">
-          <summary>¿Cómo son los retiros y envíos?<span class="faq-plus">+</span></summary>
-          <div class="faq-answer">Retiro sin cargo en Punta Alta y Bahía Blanca, y envíos a todo el país por Correo Argentino o Andreani.</div>
-        </details>
+
+    <!-- 3-Step Process -->
+    <section class="section" style="padding-top:4px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Cómo funciona tu pedido personalizado</h2>
+            <p class="section-sub">Simple, rápido y con revisión gratuita de tus archivos antes de imprimir.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-card-ico">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            </span>
+            <h3>Elegís formato y medida</h3>
+            <p>Seleccioná clásico, holográfico, logos o pack mix, y probá la referencia de tamaño en termo o tarjeta.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card-ico">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </span>
+            <h3>Subís tus archivos</h3>
+            <p>Cargá uno o varios diseños en PNG, JPG o WEBP. Verificamos que no salgan pixelados y revisamos tu logo gratis.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card-ico">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </span>
+            <h3>Producción y entrega</h3>
+            <p>En 2 a 5 días hábiles retirás sin cargo en Punta Alta o Bahía Blanca, o te enviamos a todo el país con garantía de 6 meses.</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Custom Orders FAQ -->
+    <section class="section" style="padding-top:4px;">
+      <div class="container">
+        <div class="section-head"><h2>Dudas sobre personalizados</h2></div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿Qué formato de archivo necesito para personalizar?<span class="faq-plus">+</span></summary>
+            <div class="faq-answer">Podés subir PNG, JPG o WEBP directo en esta pestaña para probar la nitidez. Al confirmar por WhatsApp también podés mandarnos PDF, Illustrator o Corel si ya lo tenés armado.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Puedo combinar varios diseños en un mismo pedido?<span class="faq-plus">+</span></summary>
+            <div class="faq-answer">Sí. Elegí la opción Pack Mix o subí todos tus archivos juntos: el descuento por volumen (15%, 25% o 35% OFF) se calcula sobre la suma total de stickers.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Los personalizados tienen la misma garantía de 6 meses?<span class="faq-plus">+</span></summary>
+            <div class="faq-answer">Sí, todos nuestros stickers personalizados clásicos y holográficos cuentan con Garantía ZC de 6 meses frente a agua, sol y despegue.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div><!-- /#viewCustom -->
 
   <!-- Footer -->
   <footer class="footer">
@@ -2996,12 +3517,13 @@
       </div>
       <div class="drawer-body">
         <div class="more-list">
-          <a class="more-item" href="#vitrina" data-action="close-overlays"><span>Vitrina horizontal rápida</span><span>→</span></a>
-          <a class="more-item" href="#catalogo" data-action="close-overlays"><span>Catálogo completo</span><span>→</span></a>
-          <a class="more-item" href="#estudio" data-action="close-overlays"><span>Cotizar stickers personalizados</span><span>→</span></a>
-          <a class="more-item" href="#emprendedores" data-action="close-overlays"><span>Emprendedores y revendedores</span><span>→</span></a>
-          <a class="more-item" href="#clientes" data-action="close-overlays"><span>Negocios que confían</span><span>→</span></a>
-          <a class="more-item" href="#faq" data-action="close-overlays"><span>Garantía y dudas</span><span>→</span></a>
+          <button class="more-item" data-action="go-home"><span>Inicio y portada</span><span>→</span></button>
+          <button class="more-item" data-action="go-custom"><span>Stickers personalizados</span><span>→</span></button>
+          <a class="more-item" href="#vitrina" data-action="go-home-section" data-target="vitrina"><span>Vitrina horizontal rápida</span><span>→</span></a>
+          <a class="more-item" href="#catalogo" data-action="go-home-section" data-target="catalogo"><span>Catálogo completo</span><span>→</span></a>
+          <a class="more-item" href="#emprendedores" data-action="go-home-section" data-target="emprendedores"><span>Emprendedores y revendedores</span><span>→</span></a>
+          <a class="more-item" href="#clientes" data-action="go-home-section" data-target="clientes"><span>Negocios que confían</span><span>→</span></a>
+          <a class="more-item" href="#faq" data-action="go-home-section" data-target="faq"><span>Garantía y dudas</span><span>→</span></a>
           <button class="more-item more-item--wa" data-action="wa-direct"><span>Escribir por WhatsApp</span><span>→</span></button>
           <button class="more-item more-item--muted" data-action="request-admin"><span>Panel dueño</span><span>⚙</span></button>
         </div>
@@ -3341,7 +3863,8 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       adminUnlocked: false,
       lastFocusedEl: null,
       qv: { productId: null, size: 7 },
-      studio: { designs: [], mat: 'clasico', size: 7, defaultQty: 10, scaleRef: 'termo', showFineSize: false }
+      activeView: 'home',
+      studio: { presetType: 'clasico', designs: [], mat: 'clasico', size: 7, defaultQty: 10, scaleRef: 'termo', showFineSize: false }
     };
 
     function normalizeProduct(p) {
@@ -3565,13 +4088,54 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       const hdr = $('#top');
       const cornerBar = $('#heroCornerBar');
       const heroEl = $('#hero');
+      const isCustomView = state.activeView === 'custom';
       const hasSearch = Boolean(norm(state.search)) || document.activeElement === $('#searchInput');
       const heroHidden = !heroEl || heroEl.classList.contains('hidden');
-      const showFullHeader = heroHidden || hasSearch || window.scrollY > 44;
+      const showFullHeader = isCustomView || heroHidden || hasSearch || window.scrollY > 44;
 
       if (hdr) hdr.classList.toggle('is-cover-hidden', !showFullHeader);
       if (cornerBar) cornerBar.classList.toggle('is-faded', showFullHeader);
-      document.body.classList.toggle('search-active', heroHidden);
+      document.body.classList.toggle('search-active', !isCustomView && heroHidden);
+      syncHeaderHeight();
+    }
+
+    /* Multi-Tab View Router (Inicio <-> Personalizados with hash history) */
+    function switchView(view, opts = {}) {
+      const targetView = view === 'custom' ? 'custom' : 'home';
+      const changed = state.activeView !== targetView;
+      state.activeView = targetView;
+
+      const vHome = $('#viewHome');
+      const vCustom = $('#viewCustom');
+      if (vHome) vHome.classList.toggle('is-view-hidden', targetView !== 'home');
+      if (vCustom) vCustom.classList.toggle('is-view-hidden', targetView !== 'custom');
+      document.body.classList.toggle('view-custom', targetView === 'custom');
+
+      $$('[data-nav-view]').forEach(el => el.classList.toggle('is-nav-active', el.dataset.navView === targetView));
+      setBottomActive(targetView === 'custom' ? 'bnav-custom' : 'bnav-home');
+
+      if (!opts.skipHash) {
+        const desiredHash = targetView === 'custom' ? '#/personalizados' : '#/';
+        if (window.location.hash !== desiredHash) {
+          history.replaceState(null, '', desiredHash);
+        }
+      }
+
+      syncHeaderScrollState();
+
+      if (targetView === 'custom') {
+        renderCustomTypeCards();
+        updateStudio();
+        if (!opts.noScroll) window.scrollTo({ top: 0, behavior: changed ? 'auto' : 'smooth' });
+      } else {
+        if (opts.scrollTarget) {
+          const el = document.getElementById(opts.scrollTarget);
+          if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+        } else if (!opts.noScroll) {
+          window.scrollTo({ top: 0, behavior: changed ? 'auto' : 'smooth' });
+        }
+        if (typeof parallax !== 'undefined') parallax.schedule();
+      }
     }
 
     function getCountdownTargetMs() {
@@ -4152,6 +4716,130 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       }
     }
 
+
+    /* Dedicated Personalizados Product Type Catalog (Tienda de Calcos style) */
+    const CUSTOM_TYPES = [
+      {
+        id: 'clasico',
+        title: 'Stickers Clásicos',
+        desc: 'Troquelados con colores plenos que bancan agua, sol y lavados diarios.',
+        mat: 'clasico',
+        recQty: 10,
+        recSize: 7,
+        svg: `<svg viewBox="0 0 220 165" fill="none">
+          <g transform="rotate(-8 84 86)">
+            <rect x="28" y="28" width="106" height="106" rx="26" fill="#ffffff"/>
+            <rect x="37" y="37" width="88" height="88" rx="19" fill="#0852db"/>
+            <circle cx="81" cy="74" r="20" fill="#feda45"/>
+            <rect x="55" y="102" width="52" height="10" rx="5" fill="#ffffff"/>
+          </g>
+          <g transform="rotate(7 146 84)">
+            <rect x="92" y="24" width="104" height="104" rx="26" fill="#ffffff"/>
+            <rect x="101" y="33" width="86" height="86" rx="19" fill="#157b41"/>
+            <path d="M144 50 L152 68 L171 70 L157 83 L161 102 L144 92 L127 102 L131 83 L117 70 L136 68 Z" fill="#feda45"/>
+          </g>
+        </svg>`
+      },
+      {
+        id: 'holografico',
+        title: 'Stickers Holográficos',
+        desc: 'Efecto arcoíris tornasolado que brilla y cambia de color con la luz.',
+        mat: 'holografico',
+        recQty: 10,
+        recSize: 7,
+        svg: `<svg viewBox="0 0 220 165" fill="none">
+          <defs>
+            <linearGradient id="ctHolo" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0852db"/>
+              <stop offset="50%" stop-color="#b3157c"/>
+              <stop offset="100%" stop-color="#197276"/>
+            </linearGradient>
+          </defs>
+          <g transform="rotate(-4 110 82)">
+            <rect x="48" y="18" width="124" height="124" rx="32" fill="#ffffff"/>
+            <rect x="58" y="28" width="104" height="104" rx="24" fill="url(#ctHolo)"/>
+            <path d="M116 46 L90 88 H113 L103 118 L134 74 H111 Z" fill="#feda45"/>
+            <path d="M58 58 L162 110" stroke="rgba(255,255,255,0.34)" stroke-width="14" stroke-linecap="round"/>
+          </g>
+        </svg>`
+      },
+      {
+        id: 'emprendedores',
+        title: 'Logos Emprendedores',
+        desc: 'Ideales para packaging, bolsas, frascos y cajas con precios mayoristas.',
+        mat: 'clasico',
+        recQty: 50,
+        recSize: 5,
+        svg: `<svg viewBox="0 0 220 165" fill="none">
+          <rect x="34" y="34" width="152" height="104" rx="18" fill="#fbece4" stroke="#aa4f13" stroke-width="3"/>
+          <circle cx="80" cy="86" r="30" fill="#ffffff"/>
+          <circle cx="80" cy="86" r="24" fill="#aa4f13"/>
+          <text x="80" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="14" fill="#ffffff">LOGO</text>
+          <circle cx="144" cy="70" r="24" fill="#ffffff"/>
+          <circle cx="144" cy="70" r="19" fill="#0b162d"/>
+          <text x="144" y="75" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="12" fill="#feda45">x50</text>
+          <rect x="120" y="106" width="48" height="12" rx="6" fill="#0852db"/>
+        </svg>`
+      },
+      {
+        id: 'mix',
+        title: 'Pack Mix Varios Diseños',
+        desc: 'Subí varios diseños distintos y sumá descuento por la cantidad total.',
+        mat: 'clasico',
+        recQty: 25,
+        recSize: 7,
+        svg: `<svg viewBox="0 0 220 165" fill="none">
+          <g transform="rotate(-14 68 92)">
+            <rect x="26" y="42" width="76" height="76" rx="18" fill="#ffffff"/>
+            <rect x="33" y="49" width="62" height="62" rx="13" fill="#bc1d3c"/>
+          </g>
+          <g transform="rotate(12 152 90)">
+            <rect x="116" y="42" width="76" height="76" rx="18" fill="#ffffff"/>
+            <rect x="123" y="49" width="62" height="62" rx="13" fill="#197276"/>
+          </g>
+          <g transform="rotate(-2 110 78)">
+            <rect x="66" y="26" width="88" height="88" rx="22" fill="#ffffff"/>
+            <rect x="74" y="34" width="72" height="72" rx="16" fill="#feda45"/>
+            <text x="110" y="77" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="18" fill="#0b162d">MIX</text>
+          </g>
+        </svg>`
+      }
+    ];
+
+    function calcCustomUnitPrice(sizeCm, mat, totalUnits) {
+      const matAdd = mat === 'holografico' ? 200 : 0;
+      const vol = totalUnits >= 100 ? 0.35 : totalUnits >= 50 ? 0.25 : totalUnits >= 25 ? 0.15 : 0;
+      const baseUnit = Math.round((Math.max(500, sizeCm * sizeCm * state.cfg.basePriceCm2) * (1 - vol)) / 50) * 50;
+      return { unit: baseUnit + matAdd, volPct: Math.round(vol * 100) };
+    }
+
+    function renderCustomTypeCards() {
+      const grid = $('#customTypesGrid');
+      if (!grid) return;
+      grid.innerHTML = CUSTOM_TYPES.map(ct => {
+        const selected = state.studio.presetType === ct.id;
+        const { unit } = calcCustomUnitPrice(ct.recSize, ct.mat, ct.recQty);
+        return `
+          <button type="button" class="custom-type-card ${selected ? 'is-selected' : ''}" role="radio" aria-checked="${selected}" data-action="select-custom-type" data-type="${ct.id}">
+            <div class="custom-type-media">
+              ${ct.svg}
+              <span class="custom-type-check" aria-hidden="true">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </div>
+            <div class="custom-type-body">
+              <div class="custom-type-title">${esc(ct.title)}</div>
+              <div class="custom-type-desc">${esc(ct.desc)}</div>
+              <div class="custom-type-foot">
+                <span class="custom-type-price">Desde ${ars(unit)} c/u</span>
+                <span class="custom-type-action">${selected ? 'Elegido' : 'Elegir →'}</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
     /* Studio (Custom Written Size + Mobile Responsive) */
     function dpiStatusHTML(w, h, sizeCm) {
       if (!w || !h) return '<span class="dpi-status dpi-warn">Archivo cargado</span>';
@@ -4198,13 +4886,28 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       $('#studioQtyLabel').textContent = has ? 'Cant. por diseño' : 'Cantidad';
       $('#studioQtyVal').textContent = has ? `${totalUnits} u. totales` : `${s.defaultQty} u.`;
 
-      const matAdd = s.mat === 'holografico' ? 200 : 0;
-      const vol = totalUnits >= 100 ? 0.35 : totalUnits >= 50 ? 0.25 : totalUnits >= 25 ? 0.15 : 0;
-      const baseUnit = Math.round((Math.max(500, s.size * s.size * state.cfg.basePriceCm2) * (1 - vol)) / 50) * 50;
-      const unit = baseUnit + matAdd;
+      const activeType = CUSTOM_TYPES.find(t => t.id === s.presetType) || CUSTOM_TYPES[0];
+      if ($('#studioModeTitle')) $('#studioModeTitle').textContent = `Seleccionado: ${activeType.title}`;
+      if ($('#studioModeDesc')) $('#studioModeDesc').textContent = activeType.desc;
+
+      const { unit, volPct } = calcCustomUnitPrice(s.size, s.mat, totalUnits);
       const total = unit * totalUnits;
 
-      $('#studioUnitText').textContent = `${has ? s.designs.length + ' diseños · ' : ''}${totalUnits} u. × ${ars(unit)} c/u` + (vol ? ` (${Math.round(vol * 100)}% OFF vol.)` : '');
+      const tiersEl = $('#studioVolumeTiers');
+      if (tiersEl) {
+        const tierQtys = [10, 25, 50, 100];
+        tiersEl.innerHTML = tierQtys.map(q => {
+          const r = calcCustomUnitPrice(s.size, s.mat, q);
+          const isCur = (!has && s.defaultQty === q) || (has && ((q === 10 && totalUnits < 25) || (q === 25 && totalUnits >= 25 && totalUnits < 50) || (q === 50 && totalUnits >= 50 && totalUnits < 100) || (q === 100 && totalUnits >= 100)));
+          return `<tr class="${isCur ? 'is-active-tier' : ''}" data-action="set-qty" data-qty="${q}">
+            <td>${q} unidades</td>
+            <td>${ars(r.unit)}</td>
+            <td class="${r.volPct ? 'volume-save' : ''}">${r.volPct ? `-${r.volPct}% OFF` : 'Base'}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      $('#studioUnitText').textContent = `${has ? s.designs.length + ' diseños · ' : ''}${totalUnits} u. × ${ars(unit)} c/u` + (volPct ? ` (${volPct}% OFF vol.)` : '');
       $('#studioTotalText').textContent = ars(total);
       renderScaleComparator();
 
@@ -4655,10 +5358,59 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       const act = btn.dataset.action;
 
       if (act === 'close-overlays') closeOverlays();
-      else if (act === 'bnav-home') { closeOverlays(); setBottomActive('bnav-home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      else if (act === 'bnav-home' || act === 'go-home') {
+        e.preventDefault();
+        closeOverlays();
+        switchView('home');
+      }
+      else if (act === 'bnav-custom' || act === 'go-custom') {
+        e.preventDefault();
+        closeOverlays();
+        switchView('custom');
+      }
+      else if (act === 'go-home-section') {
+        e.preventDefault();
+        closeOverlays();
+        switchView('home', { scrollTarget: btn.dataset.target });
+      }
       else if (act === 'scroll-vitrina') {
         const target = $('#vitrina') && !$('#vitrina').classList.contains('hidden') ? $('#vitrina') : $('#catalogo');
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      else if (act === 'scroll-custom-types') {
+        const el = $('#customTypesSection');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      else if (act === 'select-custom-type') {
+        const chosen = CUSTOM_TYPES.find(t => t.id === btn.dataset.type);
+        if (chosen) {
+          state.studio.presetType = chosen.id;
+          state.studio.mat = chosen.mat;
+          state.studio.defaultQty = chosen.recQty;
+          state.studio.size = chosen.recSize;
+          renderCustomTypeCards();
+          updateStudio();
+          const st = $('#estudio');
+          if (st) st.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          toast(`Elegiste: ${chosen.title}`);
+        }
+      }
+      else if (act === 'wa-custom-quote') {
+        const { unit, total, totalUnits } = updateStudio();
+        const s = state.studio;
+        const tObj = CUSTOM_TYPES.find(t => t.id === s.presetType) || CUSTOM_TYPES[0];
+        const ml = s.mat === 'holografico' ? 'Holográfico' : 'Sticker clásico';
+        const dLine = s.designs.length ? `
+Diseños cargados: ${s.designs.length} (${s.designs.map(d => `${d.name} x${d.qty}`).join(', ')})` : '';
+        openWA(`¡Hola ZC Vinilos! Quiero pedir stickers personalizados:
+
+Opción: ${tObj.title}
+Acabado: ${ml}
+Medida: ${fmtCm(s.size)} cm
+Cantidad total: ${totalUnits} u. (${ars(unit)} c/u)
+Total estimado: ${ars(total)}${dLine}
+
+¡Ahora te paso mis archivos por acá!`);
       }
       else if (act === 'focus-search') {
         const hdr = $('#top');
@@ -4667,7 +5419,6 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         if (cornerBar) cornerBar.classList.add('is-faded');
         setTimeout(() => { const inp = $('#searchInput'); if (inp) inp.focus(); }, 60);
       }
-      else if (act === 'bnav-custom') { closeOverlays(); setBottomActive('bnav-custom'); $('#estudio').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       else if (act === 'open-cart') { setBottomActive('open-cart'); renderCart(); openOverlay('#cartOverlay'); }
       else if (act === 'open-chat') { setBottomActive('open-chat'); openOverlay('#chatOverlay'); $('#chatInput').focus(); }
       else if (act === 'open-more') { setBottomActive('open-more'); openOverlay('#moreOverlay'); }
@@ -4748,7 +5499,13 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       else if (act === 'wa-restock') openWA(`¡Hola ZC Vinilos! Vi que "${btn.dataset.name}" figura agotado. ¿Me avisan cuando vuelva a entrar?`);
 
       /* Studio */
-      else if (act === 'set-mat') { state.studio.mat = btn.dataset.mat; updateStudio(); }
+      else if (act === 'set-mat') {
+        state.studio.mat = btn.dataset.mat;
+        if (btn.dataset.mat === 'holografico') state.studio.presetType = 'holografico';
+        else if (state.studio.presetType === 'holografico') state.studio.presetType = 'clasico';
+        renderCustomTypeCards();
+        updateStudio();
+      }
       else if (act === 'set-size-preset') { state.studio.size = Number(btn.dataset.size); updateStudio(); }
       else if (act === 'toggle-fine-size') {
         state.studio.showFineSize = !state.studio.showFineSize;
@@ -4824,9 +5581,9 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         state.cfg.heroSub = $('#cfgHeroSub').value.trim() || DEFAULT_CFG.heroSub;
         state.cfg.countdownLabel = $('#cfgCountdownLabel').value.trim() || DEFAULT_CFG.countdownLabel;
         state.cfg.countdownEnd = $('#cfgCountdownEnd').value.trim();
-        saveCfg(); renderMeta(); renderCatalog(); startHeroCountdown(); updateStudio(); renderCart(); toast('Configuración guardada');
+        saveCfg(); renderMeta(); renderCatalog(); startHeroCountdown(); renderCustomTypeCards(); updateStudio(); renderCart(); toast('Configuración guardada');
       }
-      else if (act === 'reset-config') { state.cfg = { ...DEFAULT_CFG }; saveCfg(); populateAdminFields(); renderMeta(); renderCatalog(); startHeroCountdown(); updateStudio(); renderCart(); toast('Restaurado'); }
+      else if (act === 'reset-config') { state.cfg = { ...DEFAULT_CFG }; saveCfg(); populateAdminFields(); renderMeta(); renderCatalog(); startHeroCountdown(); renderCustomTypeCards(); updateStudio(); renderCart(); toast('Restaurado'); }
       else if (act === 'save-chatbot') { state.chatTxt = $('#cfgChatTxt').value.trim() || DEFAULT_TXT; state.cfg.geminiKey = $('#cfgGeminiKey').value.trim(); localStorage.setItem('zc_chat_txt_v3', state.chatTxt); saveCfg(); renderMeta(); toast('Chatbot guardado'); }
       else if (act === 'reset-chatbot-txt') { state.chatTxt = DEFAULT_TXT; $('#cfgChatTxt').value = DEFAULT_TXT; localStorage.setItem('zc_chat_txt_v3', DEFAULT_TXT); toast('Texto restaurado'); }
       else if (act === 'download-txt') downloadFile('info-zc-vinilos.txt', state.chatTxt);
@@ -4861,6 +5618,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
     $('#searchInput').addEventListener('input', e => {
       state.search = e.target.value;
       state.visibleCount = PAGE_SIZE;
+      if (state.activeView !== 'home' && norm(state.search)) switchView('home', { noScroll: true });
       renderCatalog();
       clearTimeout(searchT);
       if (state.search.trim().length >= 2) {
@@ -5237,14 +5995,22 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
 
       setupHorizontalRails();
       syncHeaderHeight();
-      syncHeaderScrollState();
       startHeroCountdown();
       renderMeta();
       renderCatalog();
-      parallax.init();
+      renderCustomTypeCards();
       renderLogos();
       updateStudio();
       renderCart();
+
+      const resolveHashView = () => {
+        const h = (window.location.hash || '').toLowerCase();
+        if (h.includes('personalizados') || h === '#estudio') switchView('custom', { skipHash: true });
+        else switchView('home', { skipHash: true, noScroll: true });
+      };
+      window.addEventListener('hashchange', resolveHashView);
+      resolveHashView();
+      parallax.init();
       appendMsg('bot', '¡Hola! Soy el asistente de ZC Vinilos (Punta Alta y Bahía Blanca). Preguntame por nuestra garantía de 6 meses, stickers, envíos o promos para emprendedores.');
     }
 
