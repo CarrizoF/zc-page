@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ZC Vinilos | Stickers UV y Holográficos en Punta Alta y Bahía Blanca</title>
-  <meta name="description" content="Stickers y calcos en vinilo UV, holográfico y transparente resistentes al agua y sol. Catálogo, personalizados por volumen y venta mayorista en Punta Alta, Bahía Blanca y envíos a todo el país." />
+  <meta name="description" content="Stickers y calcos en vinilo UV, holográfico y transparente resistentes al agua y sol. Taller propio en Punta Alta y Bahía Blanca con garantía 12 meses y envíos a todo el país." />
   <meta name="theme-color" content="#ffe01b" />
 
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_AR" />
   <meta property="og:site_name" content="ZC Vinilos" />
   <meta property="og:title" content="ZC Vinilos | Stickers UV y Holográficos" />
-  <meta property="og:description" content="Stickers que bancan agua, sol y mate. Elegí del catálogo o cotizá tus diseños personalizados al instante." />
+  <meta property="og:description" content="Stickers que bancan agua, sol y mate. Taller propio en Punta Alta y Bahía Blanca con garantía 12 meses." />
   <meta property="og:image" content="og-zc-vinilos.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffe01b'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='26' fill='%2311131a'%3EZC%3C/text%3E%3C/svg%3E" />
@@ -22,7 +22,7 @@
 
   <style>
     :root {
-      /* ZC Vinilos Marketplace Palette: Yellow + Ink Black + Violet */
+      /* ZC Vinilos Palette: Yellow + Ink Black + Violet */
       --brand-yellow: #ffe01b;
       --brand-yellow-soft: #fff27a;
       --bg: #f1f2f5;
@@ -36,21 +36,21 @@
       --accent-hover: #5b21b6;
       --accent-soft: rgba(109, 40, 217, 0.1);
 
-      /* Semantic Marketplace Colors */
+      /* Semantic Colors */
       --green: #00a650;
       --green-soft: #e6f7ee;
       --orange: #ff7733;
       --amber: #d97706;
       --err: #d92d20;
 
-      /* Typography: 2 Families + Tabular Nums */
+      /* Typography */
       --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --text-heading: clamp(1.4rem, 2.6vw, 2rem);
       --text-body: 0.96rem;
       --text-sm: 0.84rem;
 
-      /* Motion Identity */
+      /* Motion */
       --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
       --ease-exit: cubic-bezier(0.3, 0, 1, 1);
       --ease-snap: cubic-bezier(0.2, 0, 0, 1);
@@ -78,6 +78,7 @@
     img { max-width: 100%; display: block; }
     button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: none; }
+    button:disabled { cursor: not-allowed; }
     a { color: inherit; text-decoration: none; }
     .container { width: min(1200px, 100% - 24px); margin-inline: auto; }
     .hidden { display: none !important; }
@@ -85,6 +86,7 @@
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .ico { width: 20px; height: 20px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
     .ico-sm { width: 16px; height: 16px; }
+    .ico-xs { width: 13px; height: 13px; }
 
     h2 {
       font-family: var(--font-display);
@@ -100,7 +102,7 @@
       letter-spacing: -0.015em;
     }
 
-    /* MercadoLibre-Inspired Sticky Header */
+    /* Sticky Yellow Header */
     .ml-header {
       position: sticky;
       top: 0;
@@ -115,12 +117,7 @@
       gap: 10px;
       padding: 10px 0 8px;
     }
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .brand-pill { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .brand-circle {
       width: 38px;
       height: 38px;
@@ -141,11 +138,7 @@
       letter-spacing: -0.03em;
       white-space: nowrap;
     }
-    .ml-search {
-      flex: 1;
-      position: relative;
-      max-width: 640px;
-    }
+    .ml-search { flex: 1; position: relative; max-width: 640px; }
     .ml-search input {
       width: 100%;
       height: 40px;
@@ -169,13 +162,7 @@
       color: var(--muted);
       pointer-events: none;
     }
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-left: auto;
-      flex-shrink: 0;
-    }
+    .header-right { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-shrink: 0; }
     .header-desktop-links {
       display: flex;
       align-items: center;
@@ -198,7 +185,6 @@
     .header-icon-btn:hover { background: rgba(17, 19, 26, 0.14); }
     .header-icon-btn:active { transform: scale(0.93); }
 
-    /* Location & Shipping Sub-row */
     .ml-location-row {
       display: flex;
       align-items: center;
@@ -212,19 +198,10 @@
     .ml-loc-left { display: inline-flex; align-items: center; gap: 5px; }
     .ml-loc-ship { font-weight: 700; }
 
-    /* Horizontal Category Tab Strip (ML Signature) */
-    .ml-cat-tabs-wrap {
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
+    /* Horizontal Category Tabs */
+    .ml-cat-tabs-wrap { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .ml-cat-tabs-wrap::-webkit-scrollbar { display: none; }
-    .ml-cat-tabs {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      min-width: max-content;
-    }
+    .ml-cat-tabs { display: flex; align-items: center; gap: 4px; min-width: max-content; }
     .ml-cat-tab {
       position: relative;
       padding: 9px 13px 11px;
@@ -235,10 +212,7 @@
       transition: color 160ms var(--ease-snap);
     }
     .ml-cat-tab:hover { color: var(--ink); }
-    .ml-cat-tab.active {
-      color: var(--ink);
-      font-weight: 800;
-    }
+    .ml-cat-tab.active { color: var(--ink); font-weight: 800; }
     .ml-cat-tab.active::after {
       content: '';
       position: absolute;
@@ -250,13 +224,11 @@
       background: var(--ink);
     }
 
-    /* Subtle Yellow Fade into Marketplace Canvas (Just like ML App) */
+    /* Top Wash + Pack Banner + Small Business & Guarantee Trust Bar */
     .ml-top-wash {
       background: linear-gradient(180deg, var(--brand-yellow) 0%, #fff3a1 28%, var(--bg) 100%);
       padding: 12px 0 6px;
     }
-
-    /* Compact Promo / Pack Progress Banner */
     .promo-strip {
       background: var(--surface);
       border-radius: 14px;
@@ -269,13 +241,7 @@
       gap: 10px 16px;
     }
     .promo-strip.unlocked { background: var(--green-soft); }
-    .promo-strip-main {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      min-width: 220px;
-    }
+    .promo-strip-main { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 220px; }
     .promo-dot {
       width: 34px;
       height: 34px;
@@ -298,6 +264,37 @@
       transition: width 260ms var(--ease-enter), background-color 220ms var(--ease-snap);
     }
     .promo-strip.unlocked .promo-fill { background: var(--green); }
+
+    /* Small Business + Extraordinary Warranty Trust Strip */
+    .trust-strip {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .trust-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      line-height: 1.3;
+    }
+    .trust-pill strong { display: block; font-size: 0.82rem; color: var(--ink); }
+    .trust-pill span { color: var(--muted); }
+    .trust-ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .trust-ico.local { background: #fff5cc; color: #92400e; }
+    .trust-ico.warranty { background: var(--green-soft); color: var(--green); }
 
     /* Filter Toolbar */
     .feed-toolbar {
@@ -337,13 +334,29 @@
       user-select: none;
       transition: color 160ms var(--ease-snap), background-color 160ms var(--ease-snap);
     }
-    .seg-item.active {
-      background: var(--ink);
-      color: #ffffff;
-    }
+    .seg-item.active { background: var(--ink); color: #ffffff; }
     .seg-group.soft { background: var(--surface-2); border-color: transparent; }
     .seg-group.soft .seg-item.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(17,19,26,0.1); }
-    .seg-group.compact .seg-item { padding: 4px 5px; font-size: 0.74rem; }
+    .seg-group.compact .seg-item { padding: 4px 5px; font-size: 0.73rem; }
+
+    /* Sold-out variant chip (visible & marked, quality signal) */
+    .seg-item.is-soldout {
+      color: #9ca3af;
+      text-decoration: line-through;
+      opacity: 0.72;
+      cursor: not-allowed;
+      background: transparent;
+    }
+    .seg-item .soldout-mini {
+      display: block;
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--err);
+      line-height: 1;
+      margin-top: 1px;
+    }
 
     .toolbar-right { display: flex; align-items: center; gap: 10px; }
     .results-count { font-size: 0.8rem; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -356,27 +369,11 @@
       font-weight: 700;
       outline: none;
     }
-    .text-link {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-decoration: underline;
-    }
+    .text-link { font-size: 0.8rem; font-weight: 700; color: var(--accent); text-decoration: underline; }
 
-    /* STAGGERED MASONRY PRODUCT FEED (Mercado Libre Mobile Look) */
-    .masonry-feed {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .masonry-col {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    /* Subtle Stagger Offset on Alternating Columns */
+    /* STAGGERED MASONRY PRODUCT FEED (Generous spacing between items) */
+    .masonry-feed { display: flex; align-items: flex-start; gap: 12px; }
+    .masonry-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
     .masonry-col--offset { padding-top: 18px; }
 
     .ml-card {
@@ -393,38 +390,78 @@
       from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.98); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
-    .ml-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-hover);
-    }
+    .ml-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+    .ml-card.is-card-soldout .ml-card-media img { filter: grayscale(0.45) opacity(0.75); }
+
     .ml-card-media {
       position: relative;
       background: #fafafa;
-      padding: 14px;
+      padding: 18px;
       display: grid;
       place-items: center;
       cursor: zoom-in;
+      overflow: hidden;
       border-bottom: 1px solid rgba(17, 19, 26, 0.04);
     }
     .ml-card-media.ratio-sq { aspect-ratio: 1 / 1; }
-    .ml-card-media.ratio-tall { aspect-ratio: 1 / 1.09; }
-    .ml-card-media.ratio-wide { aspect-ratio: 1 / 0.92; }
-    .ml-card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 8px 14px rgba(17, 19, 26, 0.13));
-      transition: transform 220ms var(--ease-enter);
-    }
-    .ml-card:hover .ml-card-media img { transform: scale(1.05); }
+    .ml-card-media.ratio-tall { aspect-ratio: 1 / 1.07; }
+    .ml-card-media.ratio-wide { aspect-ratio: 1 / 0.93; }
 
-    /* Floating Circular Quick-Add Cart Button on Image (ML Signature) */
+    /* Subtle rightward tilt + drop shadow for tactile graspable feel */
+    .ml-card-media img {
+      width: 92%;
+      height: 92%;
+      object-fit: contain;
+      transform: rotate(1.8deg);
+      filter: drop-shadow(0 8px 14px rgba(17, 19, 26, 0.14));
+      transition: transform 240ms var(--ease-enter);
+    }
+    .ml-card:hover .ml-card-media img { transform: rotate(3.2deg) scale(1.05); }
+
+    /* Hedonic glossy / holographic sheen sweep */
+    .ml-card-media::after {
+      content: '';
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(115deg, transparent 36%, rgba(255,255,255,0.48) 49%, transparent 62%);
+      transform: translateX(-85%);
+      transition: transform 600ms var(--ease-enter);
+      pointer-events: none;
+    }
+    .ml-card-media.is-holo::after {
+      background: linear-gradient(115deg, transparent 30%, rgba(167,139,250,0.28) 43%, rgba(255,255,255,0.62) 50%, rgba(56,189,248,0.28) 57%, transparent 70%);
+      animation: holoIdleShine 5.5s ease-in-out infinite;
+    }
+    .ml-card:hover .ml-card-media::after { transform: translateX(85%); }
+    @keyframes holoIdleShine {
+      0%, 68% { transform: translateX(-90%); }
+      100% { transform: translateX(90%); }
+    }
+
+    /* Sold out corner pill on image */
+    .ml-soldout-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(17, 19, 26, 0.86);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Floating Quick-Add Cart Button */
     .ml-quick-cart {
       position: absolute;
       right: 9px;
       bottom: 9px;
-      width: 38px;
-      height: 38px;
+      z-index: 2;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: #ffffff;
       color: var(--accent);
@@ -436,11 +473,7 @@
     }
     .ml-quick-cart:hover { background: var(--accent); color: #ffffff; transform: scale(1.08); }
     .ml-quick-cart:active { transform: scale(0.92); }
-    .ml-quick-cart.added {
-      background: var(--green);
-      color: #ffffff;
-      animation: popSuccess 320ms var(--ease-pop);
-    }
+    .ml-quick-cart.added { background: var(--green); color: #ffffff; animation: popSuccess 320ms var(--ease-pop); }
     @keyframes popSuccess {
       0% { transform: scale(0.9); }
       55% { transform: scale(1.16); }
@@ -454,13 +487,12 @@
       gap: 6px;
     }
 
-    /* Status Labels (MÁS VENDIDO / NUEVO / PACK / HOLO) */
     .ml-badges { display: flex; flex-wrap: wrap; gap: 5px; }
     .ml-badge {
       display: inline-block;
       padding: 3px 7px;
       border-radius: 5px;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -470,6 +502,7 @@
     .badge-new { background: var(--accent); color: #ffffff; }
     .badge-pack { background: var(--ink); color: var(--brand-yellow); }
     .badge-holo { background: linear-gradient(120deg, #6d28d9, #db2777, #0891b2); color: #ffffff; }
+    .badge-soldout { background: #fee2e2; color: var(--err); }
 
     .ml-card-title {
       font-size: 0.88rem;
@@ -481,12 +514,26 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+
+    /* Social Proof Counter (Views / Purchases) */
+    .ml-social-proof {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .ml-social-proof.is-hot { color: #b45309; }
+
+    /* Price strictly BELOW product image */
     .ml-price-row {
       display: flex;
       align-items: baseline;
       flex-wrap: wrap;
       gap: 4px 8px;
-      margin-top: 2px;
+      margin-top: 1px;
     }
     .ml-price {
       font-size: 1.24rem;
@@ -495,31 +542,104 @@
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
     }
-    .ml-mat-note {
-      font-size: 0.74rem;
-      color: var(--muted);
-      font-weight: 600;
+    .ml-mat-note { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+
+    /* Multi-unit Quantity CTAs on Card (Buy 1 / 3 / 5) */
+    .qty-cta-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-top: 3px;
     }
-    .ml-benefit {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      width: fit-content;
-      padding: 3px 7px;
-      border-radius: 5px;
-      background: var(--green-soft);
-      color: var(--green);
-      font-size: 0.73rem;
+    .qty-cta-btn {
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 150ms var(--ease-snap), border-color 150ms var(--ease-snap), color 150ms var(--ease-snap), transform 140ms var(--ease-pop);
+    }
+    .qty-cta-btn:hover { border-color: var(--accent); color: var(--accent); background: #f8f5ff; }
+    .qty-cta-btn:active { transform: scale(0.95); }
+    .qty-cta-btn.highlight {
+      background: var(--accent-soft);
+      border-color: rgba(109, 40, 217, 0.35);
+      color: var(--accent);
+    }
+    .qty-cta-btn.highlight:hover { background: var(--accent); color: #ffffff; }
+    .qty-cta-btn.added { background: var(--green); border-color: var(--green); color: #ffffff; }
+    .qty-cta-btn span { display: block; font-size: 0.62rem; font-weight: 700; opacity: 0.88; }
+    .qty-cta-soldout {
+      margin-top: 3px;
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.74rem;
       font-weight: 700;
+      text-align: center;
     }
 
-    .feed-more {
-      margin: 22px 0 8px;
+    /* Quick View Prominent Quantity CTAs */
+    .qv-qty-ctas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .qv-qty-btn {
+      position: relative;
+      padding: 11px 8px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 7px;
+      gap: 2px;
+      transition: border-color 160ms var(--ease-snap), background-color 160ms var(--ease-snap), transform 140ms var(--ease-pop);
     }
+    .qv-qty-btn:hover { border-color: var(--accent); background: #faf8ff; }
+    .qv-qty-btn:active { transform: scale(0.96); }
+    .qv-qty-btn.best {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .qv-qty-btn.best:hover { background: var(--accent-hover); }
+    .qv-qty-btn strong { font-size: 0.9rem; font-weight: 800; }
+    .qv-qty-btn .qv-subprice { font-size: 0.76rem; font-weight: 700; opacity: 0.9; font-variant-numeric: tabular-nums; }
+    .qv-qty-tag {
+      position: absolute;
+      top: -9px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--brand-yellow);
+      color: var(--ink);
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* 3-claim max list in Quick View */
+    .qv-claims {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+    .qv-claims li { display: flex; align-items: flex-start; gap: 7px; }
+    .qv-claims .chk { color: var(--green); font-weight: 800; flex-shrink: 0; }
+
+    .feed-more { margin: 22px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
 
     /* Buttons */
     .btn {
@@ -604,7 +724,7 @@
     .client-item img { max-height: 48px; max-width: 118px; object-fit: contain; }
     .client-item span { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
 
-    /* Custom Multi-Design Studio + Scale Comparator */
+    /* Custom Multi-Design Studio + Partitioned Steps (2-5 choices per step) */
     .studio-card {
       background: var(--surface);
       border-radius: 18px;
@@ -646,7 +766,7 @@
     .design-thumb { width: 48px; height: 48px; border-radius: 8px; background: var(--bg); object-fit: contain; padding: 3px; flex-shrink: 0; }
     .design-info { flex: 1; min-width: 0; }
     .design-name { font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .dpi-status { font-size: 0.76rem; font-weight: 700; font-variant-numeric: tabular-nums; display: block; margin-top: 2px; }
+    .dpi-status { font-size: 0.76rem; font-weight: 700; display: block; margin-top: 2px; }
     .dpi-ok { color: var(--green); }
     .dpi-warn { color: var(--amber); }
     .dpi-bad { color: var(--err); }
@@ -713,8 +833,21 @@
     .scale-caption strong { display: block; color: var(--ink); font-size: 0.84rem; }
 
     .studio-controls { display: flex; flex-direction: column; gap: 18px; }
+    .step-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--brand-yellow);
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-right: 6px;
+    }
     .control-label { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.84rem; font-weight: 700; margin-bottom: 7px; }
     .range-input { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .fine-size-wrap { margin-top: 8px; padding: 10px 12px; background: var(--bg); border-radius: 10px; }
     .studio-summary {
       margin-top: auto;
       padding-top: 16px;
@@ -727,15 +860,29 @@
     }
     .studio-total { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.05; }
 
-    /* Plotter Gallery & FAQ */
-    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    /* Plotter Gallery & Hedonic Video/Reel Card */
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .gallery-card { background: var(--surface); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-card); }
-    .gallery-media { aspect-ratio: 4 / 3; background: var(--surface-2); overflow: hidden; }
+    .gallery-media { position: relative; aspect-ratio: 4 / 3; background: var(--surface-2); overflow: hidden; }
     .gallery-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 220ms var(--ease-enter); }
     .gallery-card:hover .gallery-media img { transform: scale(1.04); }
     .gallery-body { padding: 11px 12px; }
     .gallery-body strong { display: block; font-size: 0.88rem; }
     .gallery-body span { font-size: 0.78rem; color: var(--muted); }
+    .reel-pill {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(17, 19, 26, 0.82);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
 
     .faq-list { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-card); overflow: hidden; }
     .faq-item { border-bottom: 1px solid var(--border); padding: 0 18px; }
@@ -757,18 +904,13 @@
     .faq-answer { padding-bottom: 16px; font-size: 0.86rem; color: var(--muted); max-width: 64ch; }
 
     /* Footer */
-    .footer {
-      background: var(--ink);
-      color: #c7cde0;
-      padding: 36px 0 28px;
-      margin-top: 24px;
-    }
+    .footer { background: var(--ink); color: #c7cde0; padding: 36px 0 28px; margin-top: 24px; }
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: center; }
     .footer-meta { font-size: 0.82rem; color: #9ea5bc; margin-top: 4px; }
     .admin-stealth { color: rgba(255,255,255,0.34); font-size: 0.78rem; padding: 6px 8px; }
     .admin-stealth:hover { color: rgba(255,255,255,0.85); }
 
-    /* BOTTOM NAVIGATION BAR (Mercado Libre Ergonomic App Bar) */
+    /* BOTTOM NAVIGATION BAR */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -836,7 +978,7 @@
     .bnav-badge.empty { display: none; }
     .bnav-badge.pop { animation: popSuccess 320ms var(--ease-pop); }
 
-    /* Overlays, Drawers & Modals (Enter > Exit Motion) */
+    /* Overlays, Drawers & Modals */
     .overlay {
       position: fixed;
       inset: 0;
@@ -886,8 +1028,8 @@
       transform: translate3d(0, 0, 0) scale(1);
       transition: transform 330ms var(--ease-enter), opacity 280ms var(--ease-enter);
     }
-    .modal-box { width: min(920px, 100%); max-height: 90dvh; }
-    .quickview-box { width: min(760px, 100%); max-height: 90dvh; }
+    .modal-box { width: min(980px, 100%); max-height: 90dvh; }
+    .quickview-box { width: min(790px, 100%); max-height: 92dvh; }
     .auth-box { width: min(350px, 100%); }
     .chat-box { width: min(410px, 100vw); height: min(580px, 86dvh); margin: auto 16px 16px auto; }
 
@@ -896,7 +1038,7 @@
     .drawer-foot { padding: 14px 18px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: #fafbfd; }
     .close-btn { width: 34px; height: 34px; border-radius: 10px; background: var(--surface-2); display: grid; place-items: center; }
 
-    /* More Menu Drawer List */
+    /* More Menu */
     .more-list { display: flex; flex-direction: column; gap: 6px; }
     .more-item {
       display: flex;
@@ -911,17 +1053,52 @@
     }
     .more-item:hover { background: var(--surface-2); }
 
-    /* Quick View Internals */
-    .quickview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px; overflow-y: auto; }
-    .qv-stage { border-radius: 16px; aspect-ratio: 1 / 1; display: grid; place-items: center; padding: 24px; border: 1px solid var(--border); transition: background 200ms var(--ease-snap); }
-    .qv-stage img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 12px 20px rgba(0,0,0,0.22)); }
+    /* Quick View Internals (Interactive Gloss / Shine Preview) */
+    .quickview-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 22px; padding: 20px; overflow-y: auto; }
+    .qv-stage {
+      position: relative;
+      border-radius: 16px;
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      padding: 26px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: background 200ms var(--ease-snap);
+    }
+    .qv-stage img {
+      width: 92%;
+      height: 92%;
+      object-fit: contain;
+      transform: rotate(2deg);
+      filter: drop-shadow(0 14px 22px rgba(0,0,0,0.26));
+      transition: transform 220ms var(--ease-enter);
+    }
+    .qv-stage::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--gx, 32%) var(--gy, 28%), rgba(255,255,255,0.42), transparent 55%);
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+    .qv-price-below {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: var(--bg);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
     .surface-swatches { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
-    .surface-swatches span { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    .surface-swatches span { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
     .swatch-list { display: flex; gap: 7px; }
     .swatch-btn { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border-strong); }
     .swatch-btn.active { border-color: var(--accent); transform: scale(1.16); }
 
-    /* Cart & Chat Internals */
+    /* Cart & Chat */
     .shipping-bar { padding-bottom: 12px; margin-bottom: 10px; border-bottom: 1px solid var(--border); font-size: 0.82rem; font-weight: 700; }
     .shipping-track { height: 6px; background: var(--surface-2); border-radius: 999px; margin-top: 6px; overflow: hidden; }
     .shipping-fill { height: 100%; background: var(--green); width: 0%; transition: width 240ms var(--ease-enter); }
@@ -955,9 +1132,10 @@
     .admin-cat-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 4px; }
     .admin-cat-item { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 8px; background: var(--surface-2); font-size: 0.8rem; font-weight: 700; }
     .admin-cat-item button { color: var(--err); font-weight: 800; }
-    .admin-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 12px; }
-    .admin-table th, .admin-table td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; }
-    .admin-table input, .admin-table select { width: 100%; padding: 5px 6px; border-radius: 7px; border: 1px solid var(--border-strong); font-size: 0.8rem; }
+    .admin-warn-box { margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: #fef3c7; color: #92400e; font-size: 0.78rem; font-weight: 700; }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin-top: 12px; }
+    .admin-table th, .admin-table td { padding: 7px 5px; border-bottom: 1px solid var(--border); text-align: left; }
+    .admin-table input, .admin-table select { width: 100%; padding: 5px 6px; border-radius: 7px; border: 1px solid var(--border-strong); font-size: 0.78rem; }
     .admin-media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; }
     .admin-media-item { border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 7px; align-items: center; }
     .admin-media-item img { max-height: 54px; object-fit: contain; }
@@ -993,7 +1171,6 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (min-width: 960px) {
-      /* Sleek floating bottom dock on desktop */
       .bottom-nav {
         left: 50%;
         right: auto;
@@ -1006,8 +1183,8 @@
         padding: 6px 8px;
       }
       body.overlay-open .bottom-nav { transform: translate(-50%, 140%); }
-      .masonry-feed { gap: 16px; }
-      .masonry-col { gap: 16px; }
+      .masonry-feed { gap: 18px; }
+      .masonry-col { gap: 18px; }
       .masonry-col--offset { padding-top: 24px; }
     }
 
@@ -1022,6 +1199,7 @@
       .container { width: calc(100% - 18px); }
       .brand-name { display: none; }
       .ml-loc-ship { display: none; }
+      .trust-strip { grid-template-columns: 1fr; }
       .studio-col { padding: 18px 14px; }
       .form-grid { grid-template-columns: 1fr; }
       .b2b-card { padding: 22px 16px; }
@@ -1038,7 +1216,7 @@
 </head>
 <body>
 
-  <!-- MercadoLibre-Style Sticky Yellow Header -->
+  <!-- Sticky Yellow Header -->
   <header class="ml-header" id="top">
     <div class="container">
       <div class="ml-header-top">
@@ -1070,7 +1248,7 @@
       <div class="ml-location-row">
         <span class="ml-loc-left">
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-          Punta Alta y Bahía Blanca · Envíos a todo el país
+          Taller local en Punta Alta y Bahía Blanca · Envíos a todo el país
         </span>
         <span class="ml-loc-ship" id="headerShippingText">Envío gratis desde $35.000</span>
       </div>
@@ -1082,7 +1260,7 @@
     </div>
   </header>
 
-  <!-- Subtle Yellow-to-Canvas Wash + Pack Banner -->
+  <!-- Yellow-to-Canvas Wash + Pack Progress + Small Business & Warranty Trust Strip -->
   <div class="ml-top-wash">
     <div class="container">
       <div class="promo-strip" id="packBanner">
@@ -1092,11 +1270,33 @@
           </span>
           <div>
             <div class="promo-title" id="packBannerTitle">Armá tu Pack: llevando 5 stickers sueltos tenés 15% OFF</div>
-            <div class="promo-sub" id="packBannerSub">Vinilo UV, holográfico y transparente aptos agua y sol. Tocá cualquier diseño para ampliar.</div>
+            <div class="promo-sub" id="packBannerSub">Elegí 1, 3 o 5 unidades directo en cada diseño. Tocá la foto para probar cómo queda en tu termo.</div>
           </div>
         </div>
         <div class="promo-bar">
           <div class="promo-track"><div class="promo-fill" id="packBannerFill"></div></div>
+        </div>
+      </div>
+
+      <!-- Small Business Identity & Extraordinary Warranty -->
+      <div class="trust-strip" aria-label="Garantía y taller local">
+        <div class="trust-pill">
+          <span class="trust-ico local">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </span>
+          <div>
+            <strong>Taller independiente de Punta Alta y Bahía Blanca</strong>
+            <span>Atendido por sus dueños: imprimimos, revisamos y troquelamos cada pedido a mano.</span>
+          </div>
+        </div>
+        <div class="trust-pill">
+          <span class="trust-ico warranty">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </span>
+          <div>
+            <strong>Garantía ZC 12 meses sin vueltas</strong>
+            <span>Si tu sticker se despega o destiñe con el agua o el sol, te lo reimprimimos sin cargo.</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1117,7 +1317,6 @@
       </div>
     </div>
 
-    <!-- Staggered Masonry Columns -->
     <div class="masonry-feed" id="catalogGrid"></div>
 
     <div class="feed-more hidden" id="catalogLoadMoreWrap">
@@ -1132,14 +1331,14 @@
       <div class="b2b-card">
         <div>
           <h2>Stickers con tu logo y packs para revender</h2>
-          <p>Potenciá el packaging de tu marca con vinilo UV o holográfico resistente al agua, o sumá surtidos mayoristas de alta rotación desde 25 unidades.</p>
+          <p>Sumá etiquetas resistentes al agua para tu packaging o llevá surtidos mayoristas listos para vender desde 25 unidades.</p>
           <button class="btn btn-yellow" data-action="wa-entrepreneurs">Consultar lista mayorista</button>
         </div>
         <ul class="b2b-list">
           <li><strong>Descuentos por volumen</strong><span>Desde 25, 50 y 100 u.</span></li>
           <li><strong>Varios diseños</strong><span>Combinables en un pedido</span></li>
           <li><strong>Revisión gratis</strong><span>Chequeamos tu logo</span></li>
-          <li><strong>Retiro o envío</strong><span>Punta Alta, BB y país</span></li>
+          <li><strong>Garantía 12 meses</strong><span>Reimpresión ante fallas</span></li>
         </ul>
       </div>
     </div>
@@ -1158,13 +1357,13 @@
     </div>
   </section>
 
-  <!-- Multi-Design Custom Stickers Studio -->
+  <!-- Multi-Design Custom Stickers Studio (Choice Partitioning: 3 Steps of 3-4 options) -->
   <section class="section" id="estudio" style="padding-top:6px;">
     <div class="container">
       <div class="section-head">
         <div>
-          <h2>Personalizá tus stickers y cotizá al instante</h2>
-          <p class="section-sub">Subí uno o varios diseños, verificá la calidad DPI y comprobá la medida real antes de sumar al carrito.</p>
+          <h2>Personalizá tus stickers en 3 pasos simples</h2>
+          <p class="section-sub">Subí tus diseños: verificamos al instante que salgan nítidos y te mostramos el tamaño real en un termo o tarjeta.</p>
         </div>
       </div>
 
@@ -1173,7 +1372,7 @@
           <label class="upload-drop" id="studioDropZone" for="studioFileInput">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             <strong style="font-size:0.92rem;">Subí 1 o varios diseños (PNG, JPG o WEBP)</strong>
-            <div class="upload-note">Calculamos precio por volumen y calidad DPI en el momento. Al confirmar por WhatsApp nos reenviás los archivos finales sin compresión.</div>
+            <div class="upload-note">Revisamos que tu imagen no salga pixelada y calculamos tu descuento por cantidad al toque.</div>
             <input type="file" id="studioFileInput" accept="image/*" multiple class="hidden" />
           </label>
 
@@ -1202,45 +1401,60 @@
           </div>
         </div>
 
+        <!-- Partitioned Controls: Big/Technical Decisions First (3-4 options per step) -->
         <div class="studio-col studio-controls">
           <div>
             <div class="control-label">
-              <span>1. Material</span>
-              <span id="materialNote" style="color:var(--muted);font-weight:600;">Colores plenos</span>
+              <span><span class="step-badge">1</span>Material</span>
+              <span id="materialNote" style="color:var(--muted);font-weight:600;">Precio base</span>
             </div>
             <div class="seg-group soft full" id="materialOptions" role="tablist">
               <span class="seg-item active" role="tab" tabindex="0" data-action="set-mat" data-mat="blanco">Blanco UV</span>
-              <span class="seg-item" role="tab" tabindex="0" data-action="set-mat" data-mat="holografico">Holográfico</span>
               <span class="seg-item" role="tab" tabindex="0" data-action="set-mat" data-mat="transparente">Transparente</span>
+              <span class="seg-item" role="tab" tabindex="0" data-action="set-mat" data-mat="holografico">Holográfico</span>
             </div>
           </div>
 
           <div>
             <div class="control-label">
-              <span>2. Medida (lado mayor)</span>
+              <span><span class="step-badge">2</span>Tamaño (lado mayor)</span>
               <span class="tnum" id="studioSizeVal">7 cm</span>
             </div>
-            <input type="range" class="range-input" id="studioSizeRange" min="3" max="15" value="7" step="1" aria-label="Medida en centímetros" />
+            <div class="seg-group soft full" id="sizePresets" role="tablist">
+              <span class="seg-item tnum" role="tab" tabindex="0" data-action="set-size-preset" data-size="5">Chico 5 cm</span>
+              <span class="seg-item tnum active" role="tab" tabindex="0" data-action="set-size-preset" data-size="7">Termo 7 cm</span>
+              <span class="seg-item tnum" role="tab" tabindex="0" data-action="set-size-preset" data-size="10">Grande 10 cm</span>
+              <span class="seg-item tnum" role="tab" tabindex="0" data-action="set-size-preset" data-size="13">XL 13 cm</span>
+            </div>
+            <div style="margin-top:6px;text-align:right;">
+              <button class="text-link" id="toggleFineSizeBtn" data-action="toggle-fine-size" style="font-size:0.75rem;">¿Necesitás otra medida exacta?</button>
+            </div>
+            <div class="fine-size-wrap hidden" id="fineSizeWrap">
+              <div style="display:flex;justify-content:space-between;font-size:0.76rem;font-weight:700;margin-bottom:4px;">
+                <span>Ajuste exacto (3 a 15 cm)</span>
+                <span class="tnum" id="fineSizeLabel">7 cm</span>
+              </div>
+              <input type="range" class="range-input" id="studioSizeRange" min="3" max="15" value="7" step="1" aria-label="Medida exacta en centímetros" />
+            </div>
           </div>
 
           <div>
             <div class="control-label">
-              <span id="studioQtyLabel">3. Cantidad</span>
+              <span><span class="step-badge">3</span><span id="studioQtyLabel">Cantidad</span></span>
               <span class="tnum" id="studioQtyVal">10 u.</span>
             </div>
             <div class="seg-group soft full" id="qtyPresets" role="tablist">
-              <span class="seg-item" role="tab" tabindex="0" data-action="set-qty" data-qty="5">5</span>
-              <span class="seg-item active" role="tab" tabindex="0" data-action="set-qty" data-qty="10">10</span>
-              <span class="seg-item" role="tab" tabindex="0" data-action="set-qty" data-qty="25">25</span>
-              <span class="seg-item" role="tab" tabindex="0" data-action="set-qty" data-qty="50">50</span>
-              <span class="seg-item" role="tab" tabindex="0" data-action="set-qty" data-qty="100">100</span>
+              <span class="seg-item active" role="tab" tabindex="0" data-action="set-qty" data-qty="10">10 u.</span>
+              <span class="seg-item" role="tab" tabindex="0" data-action="set-qty" data-qty="25">25 u.</span>
+              <span class="seg-item" role="tab" tabindex="0" data-action="set-qty" data-qty="50">50 u.</span>
+              <span class="seg-item" role="tab" tabindex="0" data-action="set-qty" data-qty="100">100 u.</span>
             </div>
           </div>
 
           <div class="studio-summary">
             <div>
               <div style="font-size:0.8rem;color:var(--muted);" class="tnum" id="studioUnitText">10 u. × $850 c/u</div>
-              <div class="studio-total" id="studioTotalText">$8.500</div>
+              <div class="studio-total" id="studioTotalText">$ 8.500</div>
             </div>
             <button class="btn btn-primary" data-action="add-custom-cart">Sumar al carrito</button>
           </div>
@@ -1249,15 +1463,18 @@
     </div>
   </section>
 
-  <!-- Plotter Gallery -->
+  <!-- Plotter Gallery + Video/Reel Hedonic Cue -->
   <section class="section" id="galeria" style="padding-top:4px;">
     <div class="container">
       <div class="section-head">
         <div>
           <h2>Recién salidos del plotter</h2>
-          <p class="section-sub">Pedidos terminados en vinilo UV, holográfico y etiquetas para marcas locales.</p>
+          <p class="section-sub">Pedidos terminados en nuestro taller. Mirá el brillo real en mano en nuestros Reels.</p>
         </div>
-        <button class="btn btn-outline btn-sm" data-action="wa-gallery">Quiero algo así</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-outline btn-sm" id="galleryReelLink" href="https://instagram.com/zcvinilos" target="_blank" rel="noopener">▶ Ver brillo en video</a>
+          <button class="btn btn-dark btn-sm" data-action="wa-gallery">Quiero algo así</button>
+        </div>
       </div>
       <div class="gallery-grid" id="galleryGrid"></div>
     </div>
@@ -1269,16 +1486,16 @@
       <div class="section-head"><h2>Preguntas frecuentes</h2></div>
       <div class="faq-list">
         <details class="faq-item">
+          <summary>¿Cómo funciona la Garantía ZC de 12 meses?<span class="faq-plus">+</span></summary>
+          <div class="faq-answer">Si un sticker se despega, se destiñe por sol/agua o tiene un detalle de corte dentro del primer año, nos mandás una foto por WhatsApp y te lo reimprimimos sin cargo.</div>
+        </details>
+        <details class="faq-item">
           <summary>¿Cuánto demora un pedido personalizado?<span class="faq-plus">+</span></summary>
           <div class="faq-answer">Entre 2 y 5 días hábiles según la cantidad. Los modelos de catálogo en stock se coordinan en el día o en 24 a 48 hs.</div>
         </details>
         <details class="faq-item">
           <summary>¿Cómo son los retiros y envíos?<span class="faq-plus">+</span></summary>
           <div class="faq-answer">Retiro sin cargo en Punta Alta y Bahía Blanca, y envíos a todo el país por Correo Argentino o Andreani.</div>
-        </details>
-        <details class="faq-item">
-          <summary>¿Resisten agua, sol y lavados?<span class="faq-plus">+</span></summary>
-          <div class="faq-answer">Sí, todos los materiales son aptos exterior y lavados diarios. Para máxima adherencia limpiá la superficie con alcohol antes de pegar y esperá 24 hs antes de lavar.</div>
         </details>
       </div>
     </div>
@@ -1289,14 +1506,14 @@
     <div class="container footer-inner">
       <div>
         <strong style="color:#ffffff;font-family:var(--font-display);font-size:1.1rem;">ZC Vinilos</strong>
-        <div class="footer-meta">Punta Alta y Bahía Blanca · <span id="footerHours">Lun a vie 9:00 a 19:00</span></div>
+        <div class="footer-meta">Taller independiente · Punta Alta y Bahía Blanca · <span id="footerHours">Lun a vie 9:00 a 19:00</span></div>
         <div class="footer-meta"><a href="#" data-action="wa-direct" id="footerPhone">WhatsApp: 2932-550744</a> · <a id="footerInstagramLink" href="https://instagram.com/zcvinilos" target="_blank" rel="noopener"><span id="footerInstagram">@zcvinilos</span></a></div>
       </div>
       <button class="admin-stealth" data-action="request-admin" title="Administración">• Acceso</button>
     </div>
   </footer>
 
-  <!-- FIXED ERGONOMIC BOTTOM BAR (Inicio · Personalizar · Carrito · Asistente · Más) -->
+  <!-- FIXED ERGONOMIC BOTTOM BAR -->
   <nav class="bottom-nav" aria-label="Barra inferior rápida">
     <div class="bottom-nav-inner">
       <button class="bnav-item active" data-action="bnav-home">
@@ -1351,7 +1568,7 @@
           <a class="more-item" href="#emprendedores" data-action="close-overlays"><span>Emprendedores y revendedores</span><span>→</span></a>
           <a class="more-item" href="#clientes" data-action="close-overlays"><span>Negocios que confían</span><span>→</span></a>
           <a class="more-item" href="#galeria" data-action="close-overlays"><span>Recién salidos del plotter</span><span>→</span></a>
-          <a class="more-item" href="#faq" data-action="close-overlays"><span>Preguntas frecuentes</span><span>→</span></a>
+          <a class="more-item" href="#faq" data-action="close-overlays"><span>Garantía y dudas</span><span>→</span></a>
           <button class="more-item" style="background:var(--green-soft);color:var(--green);" data-action="wa-direct"><span>Escribir por WhatsApp</span><span>→</span></button>
           <button class="more-item" style="color:var(--muted);font-weight:600;margin-top:8px;" data-action="request-admin"><span>Panel dueño</span><span>⚙</span></button>
         </div>
@@ -1359,7 +1576,7 @@
     </div>
   </div>
 
-  <!-- Quick View Modal (Zoom + 4 Surfaces) -->
+  <!-- Quick View Modal (Zoom + Gloss Shine + 4 Surfaces + Quantity CTAs + 3 Claims) -->
   <div class="overlay center" id="quickViewOverlay" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
     <div class="quickview-box">
       <div class="drawer-head">
@@ -1416,8 +1633,8 @@
       <div class="chat-messages" id="chatMessages"></div>
       <div class="chat-suggestions">
         <button class="chat-sug-btn" data-action="quick-chat" data-q="¿Dónde están ubicados y cómo son los envíos?">Ubicación y envíos</button>
+        <button class="chat-sug-btn" data-action="quick-chat" data-q="¿Cómo funciona la garantía de 12 meses?">Garantía</button>
         <button class="chat-sug-btn" data-action="quick-chat" data-q="¿Qué promos tienen para emprendedores y revendedores?">Emprendedores</button>
-        <button class="chat-sug-btn" data-action="quick-chat" data-q="¿Qué materiales trabajan y si resisten agua?">Materiales</button>
         <button class="chat-sug-btn" data-action="quick-chat" data-q="¿Cómo envío mi logo o archivo?">Enviar logo</button>
       </div>
       <form class="chat-form" id="chatForm">
@@ -1471,6 +1688,8 @@
             <div class="form-group"><label>Descuento cupón (%)</label><input type="number" id="cfgCouponPct" min="0" max="50" /></div>
             <div class="form-group"><label>Pack: mínimo stickers sueltos</label><input type="number" id="cfgPackMin" min="2" max="50" /></div>
             <div class="form-group"><label>Pack: descuento (%)</label><input type="number" id="cfgPackPct" min="0" max="50" /></div>
+            <div class="form-group"><label>Upgrade 7 cm (+$ fijo)</label><input type="number" id="cfgAdd7" min="0" step="100" /></div>
+            <div class="form-group"><label>Upgrade 10 cm (+$ fijo)</label><input type="number" id="cfgAdd10" min="0" step="100" /></div>
           </div>
           <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-primary btn-sm" data-action="save-config">Guardar configuración</button>
@@ -1481,7 +1700,7 @@
         <div id="tab-catalogo" class="hidden">
           <div class="folder-dropzone" id="folderDropZone">
             <strong>Arrastrá y soltá varias carpetas juntas acá</strong>
-            <div style="font-size:0.8rem;color:var(--muted);margin-top:3px;">Cada carpeta se agrega como categoría y podés elegir qué diseños llevan la etiqueta Más vendido o Nuevo.</div>
+            <div style="font-size:0.8rem;color:var(--muted);margin-top:3px;">Cada carpeta se agrega como categoría. Podés editar vistas, ventas y marcar medidas o diseños agotados (mantener entre 10% y 30% agotado).</div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:7px;">
             <button class="btn btn-primary btn-sm" data-action="trigger-folder-import">Sumar carpeta</button>
@@ -1489,6 +1708,7 @@
             <button class="btn btn-dark btn-sm" data-action="export-catalogo-js">Descargar catalogo.js</button>
             <button class="btn btn-outline btn-sm" style="color:var(--err);" data-action="clear-local-products">Vaciar todo</button>
           </div>
+          <div id="adminSoldOutWarn" class="admin-warn-box hidden"></div>
           <div class="admin-cat-list" id="adminCatChips"></div>
           <div style="overflow-x:auto;" id="adminCatalogTable"></div>
         </div>
@@ -1593,6 +1813,8 @@
       whatsapp: '5492932550744',
       freeShippingMin: 35000,
       basePriceCm2: 18,
+      add7cm: 500,
+      add10cm: 1000,
       couponCode: 'ZCVINILOS10',
       couponPct: 10,
       packMinQty: 5,
@@ -1603,26 +1825,29 @@
     };
 
     const DEFAULT_TXT = `# Ubicación, entregas y envíos
-Somos de Punta Alta y Bahía Blanca (Buenos Aires). Coordinamos retiros sin cargo y hacemos envíos a todo el país por Correo Argentino o Andreani. Los personalizados demoran entre 2 y 5 días hábiles.
+Somos un taller independiente de Punta Alta y Bahía Blanca (Buenos Aires). Coordinamos retiros sin cargo y hacemos envíos a todo el país por Correo Argentino o Andreani. Los personalizados demoran entre 2 y 5 días hábiles.
+
+# Garantía ZC 12 meses
+Si tu sticker se despega, destiñe con agua o sol, o tiene cualquier detalle de corte dentro de los 12 meses, nos mandás una foto y te lo reimprimimos sin cargo.
 
 # Materiales y resistencia
-Trabajamos vinilo autoadhesivo UV premium (blanco), vinilo holográfico tornasolado y vinilo transparente. Todos resisten agua, sol, roce y lavados diarios.
+Trabajamos vinilo autoadhesivo UV premium (blanco), vinilo holográfico tornasolado y vinilo transparente. Todos resisten agua caliente, sol y lavados diarios.
 
 # Emprendedores, logos y revendedores
 Ofrecemos precios mayoristas y promos para emprendedores que buscan stickers con su logo para packaging, y packs surtidos para revendedores desde 25, 50 y 100 unidades. Escribinos al 2932-550744.
 
 # Cómo mandar tus archivos o logos
-Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presupuesto por volumen y calidad DPI al instante. Al confirmar por WhatsApp al 2932-550744 nos pasás los originales.`;
+Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presupuesto por volumen y verificar que salga nítido al instante. Al confirmar por WhatsApp al 2932-550744 nos pasás los originales.`;
 
-    const DEMO_PRODUCTS = [
-      { id: 'd1', name: 'Combo Selección Argentina x10', category: 'Combos', material: 'Holográfico', price: 9500, isCombo: true, badge: 'bestseller', src: makeStickerSVG('CAMPEONES','Pack x10','#0284c7','#1d4ed8','ARG') },
-      { id: 'd2', name: 'Mate y termo no se negocia', category: 'Para termo', material: 'Vinilo UV', price: 1400, badge: 'new', src: makeStickerSVG('MATE LIFE','Vinilo UV','#15803d','#0f766e','UV') },
-      { id: 'd3', name: 'Rayo holo tornasol', category: 'Holográficos', material: 'Holográfico', price: 1850, badge: 'bestseller', src: makeStickerSVG('HOLO RAYO','Tornasol','#6d28d9','#db2777','HOLO') },
-      { id: 'd4', name: 'Pack emprendedor 50 logos', category: 'Emprendedores', material: 'Vinilo UV', price: 14500, isCombo: true, badge: 'bestseller', src: makeStickerSVG('TU LOGO','Pack x50','#c2410c','#ea580c','x50') },
-      { id: 'd5', name: 'Gato cósmico galaxia', category: 'Holográficos', material: 'Holográfico', price: 1900, badge: 'new', src: makeStickerSVG('ASTRO CAT','Holográfico','#1e3a8a','#0891b2','CAT') },
-      { id: 'd6', name: 'Combo rock nacional x12', category: 'Combos', material: 'Vinilo UV', price: 10200, isCombo: true, badge: '', src: makeStickerSVG('ROCK ARG','Pack x12','#18181b','#b91c1c','x12') },
-      { id: 'd7', name: 'Fuego neón UV', category: 'Para termo', material: 'Vinilo UV', price: 1600, badge: '', src: makeStickerSVG('FUEGO UV','Vinilo UV','#be123c','#ea580c','UV') },
-      { id: 'd8', name: 'Frase "Todo vuelve"', category: 'Frases', material: 'Transparente', price: 1550, badge: 'new', src: makeStickerSVG('TODO VUELVE','Transparente','#0f766e','#1d4ed8','TXT') }
+  const DEMO_PRODUCTS = [
+      { id: 'd1', name: 'Combo Selección Argentina x10', category: 'Combos', material: 'Holográfico', price: 9500, isCombo: true, badge: 'bestseller', views: 1240, sold: 86, soldOut: false, soldOutSizes: [], src: makeStickerSVG('CAMPEONES','Pack x10','#0284c7','#1d4ed8','ARG') },
+      { id: 'd2', name: 'Mate y termo no se negocia', category: 'Para termo', material: 'Vinilo UV', price: 1400, badge: 'new', views: 420, sold: 14, soldOut: false, soldOutSizes: [10], src: makeStickerSVG('MATE LIFE','Vinilo UV','#15803d','#0f766e','UV') },
+      { id: 'd3', name: 'Rayo holo tornasol', category: 'Holográficos', material: 'Holográfico', price: 1800, badge: 'bestseller', views: 1680, sold: 112, soldOut: false, soldOutSizes: [5], src: makeStickerSVG('HOLO RAYO','Tornasol','#6d28d9','#db2777','HOLO') },
+      { id: 'd4', name: 'Pack emprendedor 50 logos', category: 'Emprendedores', material: 'Vinilo UV', price: 14500, isCombo: true, badge: 'bestseller', views: 890, sold: 54, soldOut: false, soldOutSizes: [], src: makeStickerSVG('TU LOGO','Pack x50','#c2410c','#ea580c','x50') },
+      { id: 'd5', name: 'Gato cósmico galaxia', category: 'Holográficos', material: 'Holográfico', price: 1900, badge: 'new', views: 310, sold: 21, soldOut: false, soldOutSizes: [10], src: makeStickerSVG('ASTRO CAT','Holográfico','#1e3a8a','#0891b2','CAT') },
+      { id: 'd6', name: 'Combo rock nacional x12', category: 'Combos', material: 'Vinilo UV', price: 10200, isCombo: true, badge: '', views: 1120, sold: 41, soldOut: true, soldOutSizes: [], src: makeStickerSVG('ROCK ARG','Pack x12','#18181b','#b91c1c','x12') },
+      { id: 'd7', name: 'Fuego neón UV', category: 'Para termo', material: 'Vinilo UV', price: 1600, badge: '', views: 275, sold: 9, soldOut: false, soldOutSizes: [], src: makeStickerSVG('FUEGO UV','Vinilo UV','#be123c','#ea580c','UV') },
+      { id: 'd8', name: 'Frase "Todo vuelve"', category: 'Frases', material: 'Transparente', price: 1500, badge: 'new', views: 540, sold: 32, soldOut: false, soldOutSizes: [5], src: makeStickerSVG('TODO VUELVE','Transparente','#0f766e','#1d4ed8','TXT') }
     ];
 
     const DEMO_LOGOS = [
@@ -1634,10 +1859,10 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
     ];
 
     const DEMO_GALLERY = [
-      { id: 'g1', title: 'Etiquetas holográficas x100', sub: 'Troquel preciso para packaging de marca local', src: makeGallerySVG('HOLO PACKAGING','Troquel 6 cm','#11131a','#6d28d9') },
+      { id: 'g1', title: 'Etiquetas holográficas x100', sub: 'Troquel preciso para packaging de marca local', hasReel: true, src: makeGallerySVG('HOLO PACKAGING','Troquel 6 cm','#11131a','#6d28d9') },
       { id: 'g2', title: 'Set termo y mate UV', sub: 'Resistentes a agua caliente y lavados diarios', src: makeGallerySVG('TERMO Y MATE','Vinilo UV 7 cm','#064e3b','#0f766e') },
       { id: 'g3', title: 'Transparentes para frascos', sub: 'Acabado limpio sobre vidrio y botellas', src: makeGallerySVG('FRASCOS VIDRIO','Transparente 8 cm','#1e293b','#0369a1') },
-      { id: 'g4', title: 'Pack revendedores surtido', sub: '50 diseños de alta rotación para exhibidor', src: makeGallerySVG('PACK REVENDEDOR','Medidas 5 a 10 cm','#431407','#b45309') }
+      { id: 'g4', title: 'Pack revendedores surtido', sub: '50 diseños de alta rotación para exhibidor', hasReel: true, src: makeGallerySVG('PACK REVENDEDOR','Medidas 5 a 10 cm','#431407','#b45309') }
     ];
 
     /* IndexedDB v3 */
@@ -1675,8 +1900,8 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       couponApplied: false,
       adminUnlocked: false,
       lastFocusedEl: null,
-      qv: { productId: null, size: 7, qty: 1, surface: 'dark' },
-      studio: { designs: [], mat: 'blanco', size: 7, defaultQty: 10, scaleRef: 'termo' }
+      qv: { productId: null, size: 7, surface: 'dark' },
+      studio: { designs: [], mat: 'blanco', size: 7, defaultQty: 10, scaleRef: 'termo', showFineSize: false }
     };
 
     const getProducts = () => state.localProducts.length ? state.localProducts : (Array.isArray(window.ZC_CATALOGO) && window.ZC_CATALOGO.length ? window.ZC_CATALOGO : DEMO_PRODUCTS);
@@ -1709,10 +1934,59 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       });
     }
 
+    /* Rounded flat add-on pricing preserving base price ending ($1.400 -> $1.900 -> $2.400) */
     function sizePrice(p, sz) {
-      if (p.isCombo) return p.price;
-      const mult = sz === 10 ? 1.85 : sz === 7 ? 1.35 : 1;
-      return Math.round((p.price * mult) / 50) * 50;
+      const base = Number(p.price) || 0;
+      if (p.isCombo) return base;
+      const add7 = Number(state.cfg.add7cm) || 500;
+      const add10 = Number(state.cfg.add10cm) || 1000;
+      if (sz === 10) return base + add10;
+      if (sz === 7) return base + add7;
+      return base;
+    }
+
+    function isSizeSoldOut(p, sz) {
+      if (p.soldOut) return true;
+      return Array.isArray(p.soldOutSizes) && p.soldOutSizes.includes(Number(sz));
+    }
+
+    function isProductFullySoldOut(p) {
+      if (p.soldOut) return true;
+      if (p.isCombo) return false;
+      return [5, 7, 10].every(s => isSizeSoldOut(p, s));
+    }
+
+    function getAvailableSize(p, preferred = 7) {
+      if (p.isCombo) return 7;
+      if (!isSizeSoldOut(p, preferred)) return preferred;
+      return [7, 5, 10].find(s => !isSizeSoldOut(p, s)) || preferred;
+    }
+
+    /* Social proof logic:
+       - Small views (< 1.000): show views
+       - Large views (>= 1.000): switch to purchases (sold)
+       - High conversion (sold/views >= 5%): show both */
+    function formatSocialProof(p) {
+      const views = Math.max(0, Number(p.views) || 0);
+      const sold = Math.max(0, Number(p.sold) || 0);
+      if (!views && !sold) return '';
+      const conv = views > 0 ? sold / views : 0;
+      const highConv = views > 0 && sold > 0 && conv >= 0.05;
+      let text = '';
+      if (views >= 1000) {
+        if (highConv) text = `${sold.toLocaleString('es-AR')} vendidos · ${views.toLocaleString('es-AR')} vistas`;
+        else if (sold > 0) text = `${sold.toLocaleString('es-AR')} vendidos`;
+        else text = `${views.toLocaleString('es-AR')} vistas`;
+      } else {
+        if (highConv) text = `${views.toLocaleString('es-AR')} vistas · ${sold.toLocaleString('es-AR')} vendidos`;
+        else if (views > 0) text = `${views.toLocaleString('es-AR')} personas lo vieron`;
+        else text = `${sold.toLocaleString('es-AR')} vendidos`;
+      }
+      const hotClass = (highConv || sold >= 30) ? 'is-hot' : '';
+      const icon = sold > 0 && (views >= 1000 || highConv)
+        ? `<svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`
+        : `<svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+      return `<div class="ml-social-proof ${hotClass}">${icon}<span>${text}</span></div>`;
     }
 
     function getMasonryColCount() {
@@ -1729,8 +2003,10 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       $('#footerPhone').textContent = `WhatsApp: ${fmt}`;
       $('#footerHours').textContent = state.cfg.hours || DEFAULT_CFG.hours;
       const ig = state.cfg.instagram || '@zcvinilos';
+      const igUrl = `https://instagram.com/${ig.replace(/^@/, '')}`;
       $('#footerInstagram').textContent = ig;
-      $('#footerInstagramLink').href = `https://instagram.com/${ig.replace(/^@/, '')}`;
+      $('#footerInstagramLink').href = igUrl;
+      if ($('#galleryReelLink')) $('#galleryReelLink').href = igUrl;
     }
 
     function renderPackProgress() {
@@ -1749,49 +2025,71 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       } else if (loose > 0) {
         const rem = minQty - loose;
         $('#packBannerTitle').textContent = `Llevás ${loose} de ${minQty} stickers sueltos: te ${rem === 1 ? 'falta 1' : 'faltan ' + rem} para ${pctDisc}% OFF`;
-        $('#packBannerSub').textContent = 'Sumá desde el botón de carrito de cada foto para desbloquearlo.';
+        $('#packBannerSub').textContent = 'Usá los botones x1, x3 o x5 en cualquier diseño para completarlo.';
       } else {
         $('#packBannerTitle').textContent = `Armá tu Pack: llevando ${minQty} stickers sueltos tenés ${pctDisc}% OFF`;
-        $('#packBannerSub').textContent = 'Vinilo UV, holográfico y transparente aptos agua y sol. Tocá cualquier foto para ampliar.';
+        $('#packBannerSub').textContent = 'Elegí 1, 3 o 5 unidades directo en cada diseño. Tocá la foto para probar cómo queda en tu termo.';
       }
     }
 
     function buildCardHTML(p, idx) {
-      const sz = state.cardSizes[p.id] || 7;
+      const fullySoldOut = isProductFullySoldOut(p);
+      const sz = getAvailableSize(p, state.cardSizes[p.id] || 7);
+      state.cardSizes[p.id] = sz;
       const pr = sizePrice(p, sz);
       const img = p.blob ? urlMgr.create('catalog', p.blob) : (p.src || p.imgPath || '');
       const ratioClass = idx % 4 === 1 ? 'ratio-wide' : (idx % 4 === 2 ? 'ratio-tall' : 'ratio-sq');
+      const packPct = Math.max(0, Number(state.cfg.packDiscountPct) || 0);
 
-      // Badges: Más vendido, Nuevo, Pack, Holo
       const badges = [];
-      if (p.badge === 'bestseller') badges.push('<span class="ml-badge badge-bestseller">Más vendido</span>');
+      if (fullySoldOut) badges.push('<span class="ml-badge badge-soldout">Agotado</span>');
+      else if (p.badge === 'bestseller') badges.push('<span class="ml-badge badge-bestseller">Más vendido</span>');
       else if (p.badge === 'new') badges.push('<span class="ml-badge badge-new">Nuevo</span>');
       if (p.isCombo) badges.push('<span class="ml-badge badge-pack">Pack</span>');
       else if (p.material === 'Holográfico') badges.push('<span class="ml-badge badge-holo">Holo</span>');
 
-      const benefitText = p.isCombo ? 'Listo para entregar' : 'Apto agua y sol';
+      const socialHTML = formatSocialProof(p);
+      const qtyOptions = p.isCombo
+        ? [{ q: 1, sub: 'Pack' }, { q: 2, sub: 'x2' }, { q: 3, sub: 'x3', hi: true }]
+        : [{ q: 1, sub: '1 u.' }, { q: 3, sub: '3 u.' }, { q: 5, sub: packPct ? `-${packPct}%` : '5 u.', hi: true }];
 
       return `
-        <article class="ml-card" style="--stagger:${idx % 8}">
-          <div class="ml-card-media ${ratioClass}" data-action="open-quickview" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="Ampliar ${esc(p.name)}">
+        <article class="ml-card ${fullySoldOut ? 'is-card-soldout' : ''}" style="--stagger:${idx % 8}">
+          <div class="ml-card-media ${ratioClass} ${p.material === 'Holográfico' ? 'is-holo' : ''}" data-action="open-quickview" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="Ampliar ${esc(p.name)}">
+            ${fullySoldOut ? '<span class="ml-soldout-pill">Agotado</span>' : ''}
             <img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" />
-            <button class="ml-quick-cart" data-action="add-catalog-cart" data-id="${esc(p.id)}" aria-label="Sumar ${esc(p.name)} al carrito" title="Sumar al carrito">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/><line x1="12" y1="7" x2="12" y2="11"/><line x1="10" y1="9" x2="14" y2="9"/></svg>
-            </button>
+            ${fullySoldOut ? '' : `
+              <button class="ml-quick-cart" data-action="add-catalog-cart" data-id="${esc(p.id)}" data-qty="1" aria-label="Sumar 1 ${esc(p.name)} al carrito" title="Sumar 1 al carrito">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/><line x1="12" y1="7" x2="12" y2="11"/><line x1="10" y1="9" x2="14" y2="9"/></svg>
+              </button>
+            `}
           </div>
           <div class="ml-card-body">
             ${badges.length ? `<div class="ml-badges">${badges.join('')}</div>` : ''}
             <div class="ml-card-title" data-action="open-quickview" data-id="${esc(p.id)}" style="cursor:pointer;">${esc(p.name)}</div>
+            ${socialHTML}
             ${p.isCombo ? '' : `
               <div class="seg-group soft full compact" role="tablist" aria-label="Medida">
-                ${[5,7,10].map(s => `<span class="seg-item tnum ${sz === s ? 'active' : ''}" role="tab" tabindex="0" data-action="card-size" data-id="${esc(p.id)}" data-size="${s}">${s} cm</span>`).join('')}
+                ${[5,7,10].map(s => {
+                  const out = isSizeSoldOut(p, s);
+                  return `<span class="seg-item tnum ${sz === s && !out ? 'active' : ''} ${out ? 'is-soldout' : ''}" role="tab" tabindex="${out ? '-1' : '0'}" aria-disabled="${out}" data-action="${out ? 'size-soldout' : 'card-size'}" data-id="${esc(p.id)}" data-size="${s}">${s} cm${out ? '<span class="soldout-mini">Agotado</span>' : ''}</span>`;
+                }).join('')}
               </div>
             `}
             <div class="ml-price-row">
               <span class="ml-price">${ars(pr)}</span>
               <span class="ml-mat-note">${esc(p.material)}</span>
             </div>
-            <div class="ml-benefit">${benefitText}</div>
+            ${fullySoldOut
+              ? `<div class="qty-cta-soldout">Sin stock · Reponemos pronto</div>`
+              : `<div class="qty-cta-row">
+                  ${qtyOptions.map(opt => `
+                    <button class="qty-cta-btn ${opt.hi ? 'highlight' : ''}" data-action="add-catalog-cart" data-id="${esc(p.id)}" data-qty="${opt.q}">
+                      +${opt.q}<span>${opt.sub}</span>
+                    </button>
+                  `).join('')}
+                </div>`
+            }
           </div>
         </article>
       `;
@@ -1801,14 +2099,12 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       urlMgr.revoke('catalog');
       const list = getProducts();
 
-      // Dynamic Horizontal Category Tabs in Yellow Header
       const cats = ['Todo', ...new Set(list.map(p => p.category || 'Catálogo'))];
       if (!cats.includes(state.cat)) state.cat = 'Todo';
       $('#categoryTabs').innerHTML = cats.map(c => `
         <button class="ml-cat-tab ${c === state.cat ? 'active' : ''}" role="tab" data-action="select-cat" data-cat="${esc(c)}">${esc(c)}</button>
       `).join('');
 
-      // Material filter pills
       const mats = ['Todos', 'Holográfico', 'Vinilo UV', 'Transparente', 'Packs'];
       $('#materialFilterBar').innerHTML = mats.map(m => `
         <span class="seg-item ${state.materialFilter === m ? 'active' : ''}" role="tab" tabindex="0" data-action="select-mat-filter" data-mat="${esc(m)}">${esc(m)}</span>
@@ -1823,8 +2119,8 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         return true;
       });
 
-      if (state.sort === 'price_asc') filtered = [...filtered].sort((a, b) => sizePrice(a, state.cardSizes[a.id] || 7) - sizePrice(b, state.cardSizes[b.id] || 7));
-      else if (state.sort === 'price_desc') filtered = [...filtered].sort((a, b) => sizePrice(b, state.cardSizes[b.id] || 7) - sizePrice(a, state.cardSizes[a.id] || 7));
+      if (state.sort === 'price_asc') filtered = [...filtered].sort((a, b) => sizePrice(a, getAvailableSize(a, state.cardSizes[a.id] || 7)) - sizePrice(b, getAvailableSize(b, state.cardSizes[b.id] || 7)));
+      else if (state.sort === 'price_desc') filtered = [...filtered].sort((a, b) => sizePrice(b, getAvailableSize(b, state.cardSizes[b.id] || 7)) - sizePrice(a, getAvailableSize(a, state.cardSizes[a.id] || 7)));
 
       const hasFilters = state.cat !== 'Todo' || state.materialFilter !== 'Todos' || Boolean(q);
       $('#clearFiltersBtn').classList.toggle('hidden', !hasFilters);
@@ -1836,7 +2132,6 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         return;
       }
 
-      // Distribute across staggered masonry columns (left-to-right reading order)
       const slice = filtered.slice(0, state.visibleCount);
       const colCount = getMasonryColCount();
       state.lastColCount = colCount;
@@ -1862,13 +2157,26 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
 
     function renderGallery() {
       urlMgr.revoke('gallery');
-      $('#galleryGrid').innerHTML = getGallery().map(g => {
+      const igUrl = `https://instagram.com/${(state.cfg.instagram || '@zcvinilos').replace(/^@/, '')}`;
+      $('#galleryGrid').innerHTML = getGallery().map((g, i) => {
         const img = g.blob ? urlMgr.create('gallery', g.blob) : (g.src || g.imgPath || '');
-        return `<article class="gallery-card"><div class="gallery-media"><img src="${esc(img)}" alt="${esc(g.title)}" loading="lazy" /></div><div class="gallery-body"><strong>${esc(g.title)}</strong><span>${esc(g.sub || 'Producción ZC Vinilos')}</span></div></article>`;
+        const showReel = g.hasReel || i === 0;
+        return `
+          <article class="gallery-card">
+            <div class="gallery-media">
+              <img src="${esc(img)}" alt="${esc(g.title)}" loading="lazy" />
+              ${showReel ? `<a class="reel-pill" href="${esc(igUrl)}" target="_blank" rel="noopener">▶ Brillo en mano</a>` : ''}
+            </div>
+            <div class="gallery-body">
+              <strong>${esc(g.title)}</strong>
+              <span>${esc(g.sub || 'Producción ZC Vinilos')}</span>
+            </div>
+          </article>
+        `;
       }).join('');
     }
 
-    /* Quick View Lightbox */
+    /* Quick View Lightbox: Price directly below image + 3 Claims max + Multi-unit Quantity CTAs */
     const SURFACES = {
       dark: { label: 'Termo negro', bg: '#11131a' },
       white: { label: 'Blanco puro', bg: '#ffffff' },
@@ -1880,14 +2188,47 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       urlMgr.revoke('quickview');
       const p = getProducts().find(x => x.id === state.qv.productId);
       if (!p) return;
+      const fullySoldOut = isProductFullySoldOut(p);
+      state.qv.size = getAvailableSize(p, state.qv.size);
       const img = p.blob ? urlMgr.create('quickview', p.blob) : (p.src || p.imgPath || '');
       const pr = sizePrice(p, state.qv.size);
       const surf = SURFACES[state.qv.surface] || SURFACES.dark;
+      const packPct = Math.max(0, Number(state.cfg.packDiscountPct) || 0);
+      const packMin = Math.max(2, Number(state.cfg.packMinQty) || 5);
+
+      const qvOptions = p.isCombo
+        ? [
+            { q: 1, label: 'Llevar 1', total: pr, tag: '' },
+            { q: 2, label: 'Llevar 2', total: pr * 2, tag: '' },
+            { q: 3, label: 'Llevar 3', total: pr * 3, tag: 'Más elegido', best: true }
+          ]
+        : [
+            { q: 1, label: 'Llevar 1', total: pr, tag: '' },
+            { q: 3, label: 'Llevar 3', total: pr * 3, tag: '' },
+            {
+              q: packMin,
+              label: `Llevar ${packMin}`,
+              total: Math.round(pr * packMin * (1 - packPct / 100)),
+              tag: packPct ? `-${packPct}% Pack` : 'Pack',
+              best: true
+            }
+          ];
 
       $('#qvTitle').textContent = p.name;
       $('#quickViewContent').innerHTML = `
         <div>
-          <div class="qv-stage" style="background:${surf.bg};"><img src="${esc(img)}" alt="${esc(p.name)}" /></div>
+          <div class="qv-stage" id="qvStage" style="background:${surf.bg};">
+            ${fullySoldOut ? '<span class="ml-soldout-pill">Agotado</span>' : ''}
+            <img src="${esc(img)}" alt="${esc(p.name)}" />
+          </div>
+          <!-- Price positioned strictly BELOW product image -->
+          <div class="qv-price-below">
+            <div>
+              <div style="font-size:0.74rem;color:var(--muted);font-weight:700;">${p.isCombo ? 'Precio del pack' : `Precio unidad (${state.qv.size} cm)`}</div>
+              <div class="tnum" style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;line-height:1.1;">${ars(pr)}</div>
+            </div>
+            <span style="font-size:0.76rem;font-weight:700;color:var(--green);background:var(--green-soft);padding:4px 8px;border-radius:7px;">Garantía 12 meses</span>
+          </div>
           <div class="surface-swatches">
             <span>Probar fondo: ${esc(surf.label)}</span>
             <div class="swatch-list">
@@ -1898,40 +2239,67 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         <div style="display:flex;flex-direction:column;gap:14px;">
           <div>
             <div style="font-size:0.8rem;color:var(--muted);font-weight:600;">${esc(p.category || 'Catálogo')} · ${esc(p.material)}</div>
-            <h3 style="font-size:1.35rem;margin-top:3px;">${esc(p.name)}</h3>
-            <p style="font-size:0.86rem;color:var(--muted);margin-top:6px;">Vinilo autoadhesivo de alta durabilidad, resistente a agua, sol, lavados y roce diario.</p>
+            <h3 style="font-size:1.32rem;margin-top:3px;">${esc(p.name)}</h3>
+            <div style="margin-top:6px;">${formatSocialProof(p)}</div>
           </div>
+
+          <!-- 3 strongest claims max, plain language -->
+          <ul class="qv-claims">
+            <li><span class="chk">✓</span><span>Aguanta agua caliente, sol y lavados diarios sin despegarse.</span></li>
+            <li><span class="chk">✓</span><span>Colores nítidos y troquel prolijo listo para pegar.</span></li>
+            <li><span class="chk">✓</span><span>Garantía ZC 12 meses: si destiñe o falla, te lo reimprimimos sin cargo.</span></li>
+          </ul>
+
           ${p.isCombo ? '' : `
             <div>
-              <div class="control-label"><span>Medida (lado mayor)</span><span class="tnum">${state.qv.size} cm</span></div>
+              <div class="control-label">
+                <span>Elegí tamaño (lado mayor)</span>
+                <span class="tnum">${state.qv.size} cm</span>
+              </div>
               <div class="seg-group soft full" role="tablist">
-                ${[5,7,10].map(s => `<span class="seg-item tnum ${state.qv.size === s ? 'active' : ''}" role="tab" tabindex="0" data-action="qv-size" data-size="${s}">${s} cm</span>`).join('')}
+                ${[5,7,10].map(s => {
+                  const out = isSizeSoldOut(p, s);
+                  return `<span class="seg-item tnum ${state.qv.size === s && !out ? 'active' : ''} ${out ? 'is-soldout' : ''}" role="tab" tabindex="${out ? '-1' : '0'}" aria-disabled="${out}" data-action="${out ? 'size-soldout' : 'qv-size'}" data-size="${s}">${s} cm${out ? '<span class="soldout-mini">Agotado</span>' : ''}</span>`;
+                }).join('')}
               </div>
             </div>
           `}
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-            <div>
-              <div style="font-size:0.76rem;color:var(--muted);">Precio</div>
-              <div class="tnum" style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;">${ars(pr)}</div>
-            </div>
-            <div class="qty-stepper">
-              <button data-action="qv-qty" data-delta="-1" aria-label="Restar">−</button>
-              <span>${state.qv.qty}</span>
-              <button data-action="qv-qty" data-delta="1" aria-label="Sumar">+</button>
-            </div>
+
+          <div style="margin-top:auto;">
+            ${fullySoldOut
+              ? `<button class="btn btn-outline" style="width:100%;" data-action="wa-restock" data-name="${esc(p.name)}">Avisarme por WhatsApp cuando vuelva</button>`
+              : `<div style="font-size:0.8rem;font-weight:700;margin-bottom:10px;">Elegí cantidad y sumá al carrito:</div>
+                 <div class="qv-qty-ctas">
+                   ${qvOptions.map(opt => `
+                     <button class="qv-qty-btn ${opt.best ? 'best' : ''}" data-action="qv-add-qty" data-qty="${opt.q}">
+                       ${opt.tag ? `<span class="qv-qty-tag">${opt.tag}</span>` : ''}
+                       <strong>${opt.label}</strong>
+                       <span class="qv-subprice">${ars(opt.total)}</span>
+                     </button>
+                   `).join('')}
+                 </div>`
+            }
           </div>
-          <button class="btn btn-primary" style="width:100%;margin-top:auto;" data-action="qv-add-cart">Sumar ${state.qv.qty} al carrito (${ars(pr * state.qv.qty)})</button>
         </div>
       `;
+
+      const stage = $('#qvStage');
+      if (stage) {
+        stage.addEventListener('pointermove', (ev) => {
+          const r = stage.getBoundingClientRect();
+          stage.style.setProperty('--gx', `${Math.round(((ev.clientX - r.left) / r.width) * 100)}%`);
+          stage.style.setProperty('--gy', `${Math.round(((ev.clientY - r.top) / r.height) * 100)}%`);
+        });
+      }
     }
 
-    /* Multi-design Studio + Longest-Side DPI + Scale Comparator */
+    /* Multi-design Studio: Plain-Language Sharpness + Partitioned Choices + Flat Material Add-on */
     function dpiStatusHTML(w, h, sizeCm) {
       if (!w || !h) return '<span class="dpi-status dpi-warn">Archivo cargado</span>';
       const dpi = Math.round(Math.max(w, h) / (sizeCm / 2.54));
-      if (dpi >= 250) return `<span class="dpi-status dpi-ok">${dpi} DPI óptima (${w}×${h} px)</span>`;
-      if (dpi >= 150) return `<span class="dpi-status dpi-warn">${dpi} DPI media (${w}×${h} px)</span>`;
-      return `<span class="dpi-status dpi-bad">${dpi} DPI baja para ${sizeCm} cm</span>`;
+      if (dpi >= 250) return `<span class="dpi-status dpi-ok">Nitidez óptima para ${sizeCm} cm</span>`;
+      if (dpi >= 150) return `<span class="dpi-status dpi-warn">Nitidez aceptable para ${sizeCm} cm</span>`;
+      return `<span class="dpi-status dpi-bad">Se puede ver pixelado en ${sizeCm} cm (probá más chico)</span>`;
     }
 
     function renderScaleComparator() {
@@ -1952,19 +2320,29 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       const s = state.studio;
       const has = s.designs.length > 0;
       const totalUnits = has ? s.designs.reduce((a, d) => a + d.qty, 0) : s.defaultQty;
-      const notes = { blanco: 'Colores plenos', holografico: 'Tornasol (+30%)', transparente: 'Vidrio y frascos (+15%)' };
+      const notes = {
+        blanco: 'Precio base',
+        transparente: '+$100 c/u · Ideal vidrio y frascos',
+        holografico: '+$200 c/u · Brillo tornasol'
+      };
       $('#materialNote').textContent = notes[s.mat] || '';
       $$('#materialOptions .seg-item').forEach(el => el.classList.toggle('active', el.dataset.mat === s.mat));
+      $$('#sizePresets .seg-item').forEach(el => el.classList.toggle('active', Number(el.dataset.size) === s.size));
       $$('#qtyPresets .seg-item').forEach(el => el.classList.toggle('active', Number(el.dataset.qty) === s.defaultQty));
 
       $('#studioSizeVal').textContent = `${s.size} cm`;
+      $('#fineSizeLabel').textContent = `${s.size} cm`;
       $('#studioSizeRange').value = s.size;
-      $('#studioQtyLabel').textContent = has ? '3. Cant. base' : '3. Cantidad';
+      $('#fineSizeWrap').classList.toggle('hidden', !s.showFineSize);
+      $('#toggleFineSizeBtn').textContent = s.showFineSize ? 'Ocultar ajuste fino' : '¿Necesitás otra medida exacta?';
+      $('#studioQtyLabel').textContent = has ? 'Cant. por diseño' : 'Cantidad';
       $('#studioQtyVal').textContent = has ? `${totalUnits} u. totales` : `${s.defaultQty} u.`;
 
-      const matM = { blanco: 1, transparente: 1.15, holografico: 1.3 }[s.mat] || 1;
-      const vol = totalUnits >= 100 ? 0.38 : totalUnits >= 50 ? 0.28 : totalUnits >= 25 ? 0.18 : totalUnits >= 10 ? 0.1 : 0;
-      const unit = Math.round((Math.max(450, s.size * s.size * state.cfg.basePriceCm2 * matM) * (1 - vol)) / 50) * 50;
+      /* Flat rounded add-ons per unit (+0 / +100 / +200) */
+      const matAdd = { blanco: 0, transparente: 100, holografico: 200 }[s.mat] || 0;
+      const vol = totalUnits >= 100 ? 0.35 : totalUnits >= 50 ? 0.25 : totalUnits >= 25 ? 0.15 : 0;
+      const baseUnit = Math.round((Math.max(500, s.size * s.size * state.cfg.basePriceCm2) * (1 - vol)) / 50) * 50;
+      const unit = baseUnit + matAdd;
       const total = unit * totalUnits;
 
       $('#studioUnitText').textContent = `${has ? s.designs.length + ' diseños · ' : ''}${totalUnits} u. × ${ars(unit)} c/u` + (vol ? ` (${Math.round(vol * 100)}% OFF vol.)` : '');
@@ -2081,10 +2459,13 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       renderCart();
       const b = $('#cartBadge');
       b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
-      if (!silent) toast('Sumado al carrito');
+      if (!silent) toast(item.qty > 1 ? `Sumaste ${item.qty} u. al carrito` : 'Sumado al carrito');
     }
 
     async function addCatalogProductToCart(p, sz, qty = 1, sourceBtn = null) {
+      if (isProductFullySoldOut(p) || (!p.isCombo && isSizeSoldOut(p, sz))) {
+        return toast('Esa medida está agotada por el momento');
+      }
       let thumb = p.src || p.imgPath || '';
       if (p.blob) thumb = (await makeThumbDataURL(p.blob, 110)).thumb;
       addToCart({
@@ -2100,18 +2481,21 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       if (sourceBtn) {
         const orig = sourceBtn.innerHTML;
         sourceBtn.classList.add('added');
-        sourceBtn.innerHTML = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
-        setTimeout(() => { sourceBtn.classList.remove('added'); sourceBtn.innerHTML = orig; }, 1100);
+        sourceBtn.innerHTML = sourceBtn.classList.contains('ml-quick-cart')
+          ? `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+          : `✓<span>Sumado</span>`;
+        setTimeout(() => { sourceBtn.classList.remove('added'); sourceBtn.innerHTML = orig; }, 950);
       }
     }
 
     /* Chatbot */
     const SYNONYMS = {
       ubicacion: ['donde','estan','punta','alta','bahia','blanca','retiro','envio','envios','correo','andreani','demora','tarda'],
+      garantia: ['garantia','despega','destine','falla','reimprimen','cambio','reclamo','meses'],
       precio: ['costo','valor','sale','salen','cuanto','plata','mayorista','lista','pack','descuento'],
       emprendedores: ['emprendedor','revendedor','revendedores','mayorista','reventa','negocio','local','packaging','logo'],
       material: ['materiales','vinilo','holografico','holo','transparente','agua','sol','termo','mate','resisten','lavan'],
-      archivo: ['logo','diseno','disenos','varios','imagen','png','pdf','dpi','mandar','subir','formato']
+      archivo: ['logo','diseno','disenos','varios','imagen','png','pdf','nitido','pixelado','mandar','subir','formato']
     };
 
     function answerOffline(q) {
@@ -2129,7 +2513,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         if (sc > best.score) best = { score: sc, text: b };
       }
       if (best.score >= 2) return best.text.replace(/^#+\s*/gm, '');
-      return `No encontré ese dato exacto, pero puedo ayudarte con envíos desde Punta Alta / Bahía Blanca, materiales, promos para emprendedores o cómo mandar tus diseños.\n\nAtención directa por WhatsApp al 2932-550744.`;
+      return `No encontré ese dato exacto, pero puedo ayudarte con envíos desde Punta Alta / Bahía Blanca, nuestra garantía de 12 meses, materiales o promos para emprendedores.\n\nAtención directa por WhatsApp al 2932-550744.`;
     }
 
     async function handleChatSubmit(text) {
@@ -2142,7 +2526,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         try {
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(state.cfg.geminiKey)}`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: `Sos el asistente de ZC Vinilos (Punta Alta y Bahía Blanca). Respondé breve en español argentino usando SOLO:\n${state.chatTxt}\nEnvío gratis desde ${ars(state.cfg.freeShippingMin)}. Pregunta: ${msg}` }] }] })
+            body: JSON.stringify({ contents: [{ parts: [{ text: `Sos el asistente de ZC Vinilos (taller independiente de Punta Alta y Bahía Blanca). Respondé breve en español argentino usando SOLO:\n${state.chatTxt}\nEnvío gratis desde ${ars(state.cfg.freeShippingMin)}. Pregunta: ${msg}` }] }] })
           });
           const data = await res.json();
           last.textContent = data?.candidates?.[0]?.content?.parts?.[0]?.text || answerOffline(msg);
@@ -2159,7 +2543,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       box.scrollTop = box.scrollHeight;
     }
 
-    /* Admin Multi-Folder Import */
+    /* Admin Multi-Folder Import & Stock Ratio Monitor */
     function formatCategoryName(raw) {
       const clean = String(raw || '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
       return clean ? clean.charAt(0).toUpperCase() + clean.slice(1) : 'Catálogo';
@@ -2182,6 +2566,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         id: 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         name: name.charAt(0).toUpperCase() + name.slice(1),
         category, material, price, badge,
+        views: 120, sold: 0, soldOut: false, soldOutSizes: [],
         isCombo: low.includes('combo') || low.includes('pack'),
         imgPath: rel, blob: file
       };
@@ -2222,32 +2607,73 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       toast(`${entries.length} diseños sumados en ${newCats.size} ${newCats.size === 1 ? 'categoría' : 'categorías'}`);
     }
 
+    function getStockStateValue(p) {
+      if (p.soldOut) return 'all';
+      const arr = Array.isArray(p.soldOutSizes) ? p.soldOutSizes : [];
+      if (arr.includes(10)) return '10';
+      if (arr.includes(7)) return '7';
+      if (arr.includes(5)) return '5';
+      return 'ok';
+    }
+
     function renderAdminCatalog() {
       urlMgr.revoke('adminCatalog');
       const list = state.localProducts;
       const catMap = {};
       list.forEach(p => { const c = p.category || 'Catálogo'; catMap[c] = (catMap[c] || 0) + 1; });
       $('#adminCatChips').innerHTML = Object.entries(catMap).map(([c, n]) => `<span class="admin-cat-item">${esc(c)} (${n}) <button data-action="del-local-cat" data-cat="${esc(c)}">✕</button></span>`).join('');
+
+      const warnBox = $('#adminSoldOutWarn');
       if (!list.length) {
+        warnBox.classList.add('hidden');
         $('#adminCatalogTable').innerHTML = `<p style="margin-top:12px;font-size:0.82rem;color:var(--muted);">Sin carpetas locales cargadas aún.</p>`;
         return;
       }
+
+      /* Sold-out ratio guardrail (10% - 30% optimal band) */
+      let totalOpts = 0, outOpts = 0;
+      list.forEach(p => {
+        const slots = p.isCombo ? 1 : 3;
+        totalOpts += slots;
+        if (p.soldOut) outOpts += slots;
+        else if (!p.isCombo && Array.isArray(p.soldOutSizes)) outOpts += p.soldOutSizes.length;
+      });
+      const pctOut = totalOpts ? Math.round((outOpts / totalOpts) * 100) : 0;
+      if (pctOut > 30) {
+        warnBox.classList.remove('hidden');
+        warnBox.textContent = `Atención: tenés ${pctOut}% de opciones agotadas. Conviene mantener entre 10% y 30% o reponer stock para no frenar ventas.`;
+      } else if (pctOut === 0) {
+        warnBox.classList.remove('hidden');
+        warnBox.textContent = `Stock al 100%: si alguna medida real se queda sin stock, marcala como agotada (entre 10% y 30% refuerza la percepción de demanda).`;
+      } else {
+        warnBox.classList.add('hidden');
+      }
+
       $('#adminCatalogTable').innerHTML = `<table class="admin-table">
-        <thead><tr><th>Img</th><th>Nombre</th><th>Categoría</th><th>Etiqueta</th><th>Material</th><th>Precio 5cm</th><th>Pack</th><th></th></tr></thead>
-        <tbody>${list.map((p, i) => `<tr>
-          <td><img src="${esc(p.blob ? urlMgr.create('adminCatalog', p.blob) : '')}" style="width:36px;height:36px;object-fit:contain;border-radius:6px;background:var(--bg);" /></td>
-          <td><input data-edit-prod="${i}" data-field="name" value="${esc(p.name)}" /></td>
-          <td><input data-edit-prod="${i}" data-field="category" value="${esc(p.category)}" /></td>
-          <td><select data-edit-prod="${i}" data-field="badge">
-            <option value="" ${!p.badge ? 'selected' : ''}>Ninguna</option>
-            <option value="bestseller" ${p.badge === 'bestseller' ? 'selected' : ''}>Más vendido</option>
-            <option value="new" ${p.badge === 'new' ? 'selected' : ''}>Nuevo</option>
-          </select></td>
-          <td><select data-edit-prod="${i}" data-field="material">${['Vinilo UV','Holográfico','Transparente'].map(m => `<option ${p.material === m ? 'selected' : ''}>${m}</option>`).join('')}</select></td>
-          <td><input type="number" data-edit-prod="${i}" data-field="price" value="${p.price}" style="width:76px;" /></td>
-          <td><input type="checkbox" data-edit-prod="${i}" data-field="isCombo" ${p.isCombo ? 'checked' : ''} style="width:auto;" /></td>
-          <td><button style="color:var(--err);font-weight:800;" data-action="del-local-prod" data-id="${esc(p.id)}">✕</button></td>
-        </tr>`).join('')}</tbody>
+        <thead><tr><th>Img</th><th>Nombre</th><th>Categoría</th><th>Vistas</th><th>Ventas</th><th>Material</th><th>Precio 5cm</th><th>Stock</th><th>Pack</th><th></th></tr></thead>
+        <tbody>${list.map((p, i) => {
+          const stVal = getStockStateValue(p);
+          return `<tr>
+            <td><img src="${esc(p.blob ? urlMgr.create('adminCatalog', p.blob) : '')}" style="width:34px;height:34px;object-fit:contain;border-radius:6px;background:var(--bg);" /></td>
+            <td><input data-edit-prod="${i}" data-field="name" value="${esc(p.name)}" /></td>
+            <td><input data-edit-prod="${i}" data-field="category" value="${esc(p.category)}" style="width:92px;" /></td>
+            <td><input type="number" min="0" data-edit-prod="${i}" data-field="views" value="${Number(p.views) || 0}" style="width:64px;" /></td>
+            <td><input type="number" min="0" data-edit-prod="${i}" data-field="sold" value="${Number(p.sold) || 0}" style="width:58px;" /></td>
+            <td><select data-edit-prod="${i}" data-field="material">${['Vinilo UV','Holográfico','Transparente'].map(m => `<option ${p.material === m ? 'selected' : ''}>${m}</option>`).join('')}</select></td>
+            <td><input type="number" data-edit-prod="${i}" data-field="price" value="${p.price}" style="width:74px;" /></td>
+            <td><select data-edit-prod="${i}" data-field="stockState">
+              <option value="ok" ${stVal === 'ok' ? 'selected' : ''}>Disponible</option>
+              ${p.isCombo ? '' : `
+                <option value="5" ${stVal === '5' ? 'selected' : ''}>Sin 5 cm</option>
+                <option value="7" ${stVal === '7' ? 'selected' : ''}>Sin 7 cm</option>
+                <option value="10" ${stVal === '10' ? 'selected' : ''}>Sin 10 cm</option>
+              `}
+              <option value="all" ${stVal === 'all' ? 'selected' : ''}>Agotado</option>
+            </select></td>
+            <td><input type="checkbox" data-edit-prod="${i}" data-field="isCombo" ${p.isCombo ? 'checked' : ''} style="width:auto;" /></td>
+            <td><button style="color:var(--err);font-weight:800;" data-action="del-local-prod" data-id="${esc(p.id)}">✕</button></td>
+          </tr>`;
+        }).join('')}</tbody>
       </table>`;
     }
 
@@ -2275,6 +2701,8 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       $('#cfgCouponPct').value = state.cfg.couponPct;
       $('#cfgPackMin').value = state.cfg.packMinQty;
       $('#cfgPackPct').value = state.cfg.packDiscountPct;
+      $('#cfgAdd7').value = state.cfg.add7cm;
+      $('#cfgAdd10').value = state.cfg.add10cm;
       $('#cfgChatTxt').value = state.chatTxt;
       $('#cfgGeminiKey').value = state.cfg.geminiKey || '';
       renderAdminCatalog(); renderAdminLogos(); renderAdminGallery();
@@ -2287,7 +2715,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }
 
-    /* Overlay & Bottom Nav Active State */
+    /* Overlay & Bottom Nav */
     function setBottomActive(actionName) {
       $$('.bnav-item').forEach(b => b.classList.toggle('active', b.dataset.action === actionName));
     }
@@ -2371,31 +2799,36 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       else if (act === 'select-mat-filter') { state.materialFilter = btn.dataset.mat; state.visibleCount = PAGE_SIZE; renderCatalog(); }
       else if (act === 'clear-filters') { state.cat = 'Todo'; state.materialFilter = 'Todos'; state.search = ''; state.visibleCount = PAGE_SIZE; $('#searchInput').value = ''; renderCatalog(); }
       else if (act === 'load-more') { state.visibleCount += PAGE_SIZE; renderCatalog(); }
+      else if (act === 'size-soldout') { e.stopPropagation(); toast('Esa medida está agotada por el momento'); }
       else if (act === 'card-size') { e.stopPropagation(); state.cardSizes[btn.dataset.id] = Number(btn.dataset.size); renderCatalog(); }
       else if (act === 'add-catalog-cart') {
         e.stopPropagation();
         const p = getProducts().find(x => x.id === btn.dataset.id);
-        if (p) await addCatalogProductToCart(p, state.cardSizes[p.id] || 7, 1, btn);
+        const qty = Math.max(1, Number(btn.dataset.qty) || 1);
+        if (p) await addCatalogProductToCart(p, getAvailableSize(p, state.cardSizes[p.id] || 7), qty, btn);
       }
 
       /* Quick View */
       else if (act === 'open-quickview') {
         const p = getProducts().find(x => x.id === btn.dataset.id);
         if (!p) return;
-        state.qv = { productId: p.id, size: state.cardSizes[p.id] || 7, qty: 1, surface: 'dark' };
+        state.qv = { productId: p.id, size: getAvailableSize(p, state.cardSizes[p.id] || 7), surface: 'dark' };
         renderQuickView(); openOverlay('#quickViewOverlay');
       }
       else if (act === 'qv-surface') { state.qv.surface = btn.dataset.surface; renderQuickView(); }
       else if (act === 'qv-size') { state.qv.size = Number(btn.dataset.size); state.cardSizes[state.qv.productId] = state.qv.size; renderQuickView(); renderCatalog(); }
-      else if (act === 'qv-qty') { state.qv.qty = Math.max(1, state.qv.qty + Number(btn.dataset.delta)); renderQuickView(); }
-      else if (act === 'qv-add-cart') {
+      else if (act === 'qv-add-qty') {
         const p = getProducts().find(x => x.id === state.qv.productId);
-        if (p) await addCatalogProductToCart(p, state.qv.size, state.qv.qty);
+        const qty = Math.max(1, Number(btn.dataset.qty) || 1);
+        if (p) await addCatalogProductToCart(p, state.qv.size, qty);
         closeOverlays();
       }
+      else if (act === 'wa-restock') openWA(`¡Hola ZC Vinilos! Vi que "${btn.dataset.name}" figura agotado. ¿Me avisan cuando vuelva a entrar?`);
 
-      /* Studio */
+      /* Studio (Partitioned 3 steps) */
       else if (act === 'set-mat') { state.studio.mat = btn.dataset.mat; updateStudio(); }
+      else if (act === 'set-size-preset') { state.studio.size = Number(btn.dataset.size); updateStudio(); }
+      else if (act === 'toggle-fine-size') { state.studio.showFineSize = !state.studio.showFineSize; updateStudio(); }
       else if (act === 'set-scale-ref') { state.studio.scaleRef = btn.dataset.ref; renderScaleComparator(); }
       else if (act === 'set-qty') { state.studio.defaultQty = Number(btn.dataset.qty); updateStudio(); }
       else if (act === 'apply-all-qty') { state.studio.designs.forEach(d => d.qty = state.studio.defaultQty); updateStudio(); toast(`Cantidad actualizada a ${state.studio.defaultQty} u.`); }
@@ -2453,9 +2886,11 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         state.cfg.couponPct = Math.max(0, Number($('#cfgCouponPct').value) || 0);
         state.cfg.packMinQty = Math.max(2, Number($('#cfgPackMin').value) || 5);
         state.cfg.packDiscountPct = Math.max(0, Number($('#cfgPackPct').value) || 0);
-        saveCfg(); renderMeta(); renderCatalog(); updateStudio(); renderCart(); toast('Configuración guardada');
+        state.cfg.add7cm = Math.max(0, Number($('#cfgAdd7').value) || 0);
+        state.cfg.add10cm = Math.max(0, Number($('#cfgAdd10').value) || 0);
+        saveCfg(); renderMeta(); renderCatalog(); renderGallery(); updateStudio(); renderCart(); toast('Configuración guardada');
       }
-      else if (act === 'reset-config') { state.cfg = { ...DEFAULT_CFG }; saveCfg(); populateAdminFields(); renderMeta(); renderCatalog(); updateStudio(); renderCart(); toast('Restaurado'); }
+      else if (act === 'reset-config') { state.cfg = { ...DEFAULT_CFG }; saveCfg(); populateAdminFields(); renderMeta(); renderCatalog(); renderGallery(); updateStudio(); renderCart(); toast('Restaurado'); }
       else if (act === 'save-chatbot') { state.chatTxt = $('#cfgChatTxt').value.trim() || DEFAULT_TXT; state.cfg.geminiKey = $('#cfgGeminiKey').value.trim(); localStorage.setItem('zc_chat_txt_v2', state.chatTxt); saveCfg(); renderMeta(); toast('Chatbot guardado'); }
       else if (act === 'reset-chatbot-txt') { state.chatTxt = DEFAULT_TXT; $('#cfgChatTxt').value = DEFAULT_TXT; localStorage.setItem('zc_chat_txt_v2', DEFAULT_TXT); toast('Texto restaurado'); }
       else if (act === 'download-txt') downloadFile('info-zc-vinilos.txt', state.chatTxt);
@@ -2523,9 +2958,20 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       if (e.target.dataset.editProd !== undefined) {
         const p = state.localProducts[Number(e.target.dataset.editProd)], f = e.target.dataset.field;
         if (!p) return;
-        p[f] = f === 'price' ? (Number(e.target.value) || 0) : (f === 'isCombo' ? e.target.checked : e.target.value);
+        if (f === 'stockState') {
+          const val = e.target.value;
+          p.soldOut = val === 'all';
+          p.soldOutSizes = (val === '5' || val === '7' || val === '10') ? [Number(val)] : [];
+        } else if (f === 'price' || f === 'views' || f === 'sold') {
+          p[f] = Math.max(0, Number(e.target.value) || 0);
+        } else if (f === 'isCombo') {
+          p[f] = e.target.checked;
+          if (p[f]) p.soldOutSizes = [];
+        } else {
+          p[f] = e.target.value;
+        }
         await idbPutMany('products', [p]); renderCatalog();
-        if (f === 'category') renderAdminCatalog();
+        if (f === 'category' || f === 'stockState' || f === 'isCombo') renderAdminCatalog();
       } else if (e.target.dataset.editLogo !== undefined) {
         const lg = state.localLogos[Number(e.target.dataset.editLogo)];
         if (lg) { lg.name = e.target.value.trim() || 'Marca'; await idbPutMany('logos', [lg]); renderLogos(); }
@@ -2563,7 +3009,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       renderGallery();
       updateStudio();
       renderCart();
-      appendMsg('bot', '¡Hola! Soy el asistente de ZC Vinilos (Punta Alta y Bahía Blanca). Preguntame por materiales, envíos, promos para emprendedores o cómo mandar tus diseños.');
+      appendMsg('bot', '¡Hola! Soy el asistente de ZC Vinilos (taller independiente de Punta Alta y Bahía Blanca). Preguntame por nuestra garantía de 12 meses, materiales, envíos o promos para emprendedores.');
     }
 
     init();
