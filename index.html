@@ -350,31 +350,8 @@
     .ml-loc-left { display: inline-flex; align-items: center; gap: 5px; }
     .ml-loc-ship { font-weight: 800; color: var(--color-brand-pop); }
 
-    /* Horizontal Category Tabs */
-    .ml-cat-tabs-wrap { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-    .ml-cat-tabs-wrap::-webkit-scrollbar { display: none; }
-    .ml-cat-tabs { display: flex; align-items: center; gap: 4px; min-width: max-content; }
-    .ml-cat-tab {
-      position: relative;
-      padding: 9px 13px 11px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--color-brand-text-muted);
-      white-space: nowrap;
-      transition: color 160ms var(--ease-snap);
-    }
-    .ml-cat-tab:hover { color: var(--color-brand-text); }
-    .ml-cat-tab.active { color: var(--color-brand-pop); font-weight: 800; }
-    .ml-cat-tab.active::after {
-      content: '';
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 0;
-      height: 3px;
-      border-radius: 3px 3px 0 0;
-      background: var(--color-brand-pop);
-    }
+    /* Slimmer location row spacing now that categories live exclusively in Catalog */
+    .ml-location-row { padding-bottom: 9px; }
 
     /* Colorful Pastel Wash + Pack Banner + 6-Month Warranty Strip */
     .ml-top-wash {
@@ -422,8 +399,16 @@
     }
     .promo-strip.unlocked .promo-fill { background: var(--color-success-solid); }
 
-    /* 6-Month Warranty Strip */
-    .trust-strip { margin-top: 10px; display: block; }
+    /* Compact 2-column Utility Row (6-Month Warranty + Personalizados Entry) */
+    .top-utility-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+    .trust-strip { margin-top: 0; display: flex; }
+    .trust-strip .trust-pill { width: 100%; }
     .trust-pill {
       background: var(--color-bg-surface);
       border: 1px solid var(--color-border-subtle);
@@ -493,6 +478,19 @@
       box-shadow: var(--shadow-card);
     }
     .seg-group.compact .seg-item { padding: 4px 5px; font-size: 0.73rem; }
+
+    /* Full-visibility wrapping filter bars (no horizontal scrolling needed) */
+    .seg-group.filter-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      overflow: visible;
+      gap: 4px;
+      padding: 4px;
+    }
+    .seg-group.filter-wrap .seg-item {
+      flex: 0 1 auto;
+      padding: 6px 11px;
+    }
 
     /* Responsive grid segmented controls for Studio (never clips on mobile!) */
     .seg-group.grid-4 {
@@ -739,48 +737,95 @@
       border-radius: 5px;
     }
 
-    /* Multi-unit Quantity CTAs on Card */
-    .qty-cta-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-      margin-top: 3px;
+    /* Clean Single Add Action + Live Selected Quantity Counter on Cards */
+    .card-qty-pill {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      z-index: 3;
+      min-width: 28px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--color-brand-pop);
+      color: var(--color-brand-pop-text);
+      font-size: 0.76rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(11, 22, 45, 0.22);
+      border: 2px solid var(--color-bg-surface);
+      pointer-events: none;
     }
-    .qty-cta-btn {
-      padding: 6px 4px;
-      border-radius: 8px;
+    .card-qty-pill.is-zero { display: none; }
+    .card-qty-pill.pop { animation: popSuccess 320ms var(--ease-pop); }
+
+    .card-add-bar {
+      margin-top: auto;
+      padding-top: 5px;
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+    .card-dec-btn {
+      width: 34px;
+      flex-shrink: 0;
+      border-radius: 9px;
       border: 1px solid var(--color-border-strong);
       background: var(--color-bg-page);
       color: var(--color-text-primary);
-      font-size: 0.72rem;
+      font-size: 1rem;
       font-weight: 800;
-      text-align: center;
-      line-height: 1.15;
-      font-variant-numeric: tabular-nums;
+      display: grid;
+      place-items: center;
       transition: background-color 150ms var(--ease-snap), border-color 150ms var(--ease-snap), color 150ms var(--ease-snap), transform 140ms var(--ease-pop);
     }
-    .qty-cta-btn:hover {
-      border-color: var(--color-accent-solid);
-      color: var(--color-accent-text-strong);
-      background: var(--color-accent-subtle);
+    .card-dec-btn:hover {
+      border-color: var(--color-danger-solid);
+      color: var(--color-danger-text);
+      background: var(--color-danger-soft);
     }
-    .qty-cta-btn:active { transform: scale(0.95); }
-    .qty-cta-btn.highlight {
-      background: var(--color-accent-soft);
-      border-color: var(--color-accent-border);
-      color: var(--color-accent-text-strong);
-    }
-    .qty-cta-btn.highlight:hover {
+    .card-dec-btn:active { transform: scale(0.93); }
+    .card-dec-btn.is-zero { display: none; }
+
+    .card-add-btn {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 10px;
+      border-radius: 9px;
       background: var(--color-accent-solid);
-      border-color: var(--color-accent-solid);
       color: var(--color-text-on-accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 160ms var(--ease-snap), transform 140ms var(--ease-pop);
     }
-    .qty-cta-btn.added {
+    .card-add-btn:hover { background: var(--color-accent-hover); }
+    .card-add-btn:active { transform: scale(0.96); }
+    .card-add-btn.has-qty {
       background: var(--color-success-solid);
-      border-color: var(--color-success-solid);
       color: var(--color-text-on-status);
     }
-    .qty-cta-btn span { display: block; font-size: 0.62rem; font-weight: 700; }
+    .card-add-btn.has-qty:hover { background: var(--color-success-hover); }
+    .card-add-btn.added {
+      background: var(--color-success-solid);
+      color: var(--color-text-on-status);
+    }
+    .card-add-count {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 0.74rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .card-add-count.is-zero { display: none; }
     .qty-cta-soldout {
       margin-top: 3px;
       padding: 7px 8px;
@@ -921,27 +966,78 @@
     }
     .b2b-list span { color: var(--color-brand-text-muted); text-align: right; }
 
-    /* Trusted Clients */
-    .clients-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px;
+    /* Trusted Clients: Compact Dynamic Logo Marquee (No cards, logos only) */
+    .clients-band {
+      padding: 18px 0 22px;
     }
-    .client-item {
-      background: var(--color-bg-surface);
-      border-radius: 14px;
-      padding: 15px 12px;
-      box-shadow: var(--shadow-card);
+    .clients-band-head {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+      margin-bottom: 12px;
+    }
+    .clients-band-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--color-text-primary);
+    }
+    .clients-band-sub {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+    }
+    .clients-marquee {
+      position: relative;
+      overflow: hidden;
+      padding: 10px 0;
+      border-top: 1px solid var(--color-border-subtle);
+      border-bottom: 1px solid var(--color-border-subtle);
+      mask-image: linear-gradient(90deg, transparent 0%, #000000 8%, #000000 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 8%, #000000 92%, transparent 100%);
+    }
+    .clients-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      animation: clientsMarquee 26s linear infinite;
+      will-change: transform;
+    }
+    .clients-marquee:hover .clients-track,
+    .clients-marquee:focus-within .clients-track {
+      animation-play-state: paused;
+    }
+    .clients-group {
+      display: flex;
+      align-items: center;
+      gap: 42px;
+      padding-right: 42px;
+      flex-shrink: 0;
+    }
+    .client-logo-item {
+      flex-shrink: 0;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 102px;
-      text-align: center;
+      opacity: 0.88;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms var(--ease-snap);
     }
-    .client-item img { max-height: 48px; max-width: 118px; object-fit: contain; }
-    .client-item span { font-size: 0.78rem; font-weight: 700; color: var(--color-text-secondary); }
+    .client-logo-item:hover {
+      opacity: 1;
+      transform: scale(1.07);
+    }
+    .client-logo-item img {
+      height: 44px;
+      width: auto;
+      max-width: 156px;
+      object-fit: contain;
+    }
+    @keyframes clientsMarquee {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
 
     /* Custom Multi-Design Studio (Fully Mobile-Safe Grid) */
     .studio-card {
@@ -1924,37 +2020,59 @@
        HORIZONTAL PRODUCT SHOWCASE (Tienda de Calcos inspired quick browse)
        ===================================================================== */
     .vitrina-section {
-      padding: 16px 0 6px;
+      padding: 16px 0 8px;
+    }
+    .vitrina-panel {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-subtle);
+      border-top: 4px solid var(--color-accent-solid);
+      border-radius: 18px;
+      padding: 18px 18px 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .vitrina-panel .h-shelf {
+      margin-bottom: 0;
+    }
+    .vitrina-panel .h-shelf-sub {
+      color: var(--color-text-secondary);
+      font-size: var(--text-sm);
+      margin-top: 3px;
+    }
+    .vitrina-panel .h-rail-wrap::after {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, var(--color-bg-surface) 100%);
+    }
+    .vitrina-panel .h-card {
+      background: var(--color-bg-surface-alt);
+      border: 1px solid var(--color-border-subtle);
+      box-shadow: none;
+    }
+    .vitrina-panel .h-card:hover {
+      background: var(--color-bg-surface);
+      border-color: var(--color-accent-border);
+      box-shadow: var(--shadow-hover);
+    }
+    .vitrina-panel .h-card-media {
+      background: var(--color-bg-surface);
     }
 
-    /* Visual Category Strip */
+    /* Visual Category Grid (All categories visible on screen without sideways scrolling) */
     .cat-strip-shell {
       position: relative;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .cat-strip-track {
-      display: flex;
-      align-items: stretch;
-      gap: 10px;
-      overflow-x: auto;
-      scroll-snap-type: x proximity;
-      padding: 2px 2px 6px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      cursor: grab;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 8px;
     }
-    .cat-strip-track::-webkit-scrollbar { display: none; }
-    .cat-strip-track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
 
     .cat-tile {
-      flex: 0 0 auto;
-      min-width: 152px;
-      scroll-snap-align: start;
+      min-width: 0;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px 12px 8px 8px;
-      border-radius: 14px;
+      gap: 9px;
+      padding: 7px 10px 7px 7px;
+      border-radius: 13px;
       background: var(--color-bg-surface);
       border: 1.5px solid var(--color-border-subtle);
       box-shadow: var(--shadow-card);
@@ -2003,8 +2121,8 @@
       font-size: var(--text-sm);
       font-weight: 700;
       color: var(--color-text-primary);
-      white-space: nowrap;
-      line-height: 1.2;
+      line-height: 1.18;
+      overflow-wrap: anywhere;
     }
     .cat-tile.active .cat-tile-name { color: var(--color-accent-text-strong); }
     .cat-tile-count {
@@ -2314,20 +2432,39 @@
       font-size: var(--text-sm);
     }
 
-    /* Full Catalog Section Header */
+    /* Full Catalog Section (Categories + Refinements + Masonry Grid) */
+    #catalogo {
+      padding-top: 22px;
+    }
     .catalog-section-head {
-      padding-top: 18px;
-      border-top: 1px solid var(--color-border-subtle);
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 6px 14px;
+      margin-bottom: 14px;
     }
     .catalog-section-sub {
       color: var(--color-text-secondary);
       font-size: var(--text-sm);
       margin-top: 3px;
+    }
+    .catalog-cats-block {
+      margin-bottom: 14px;
+    }
+    .catalog-filter-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--color-text-secondary);
+    }
+    .catalog-active-pill {
+      color: var(--color-accent-text-strong);
+      font-weight: 800;
     }
 
 
@@ -2339,9 +2476,6 @@
 
     body.view-custom {
       padding-top: var(--header-h, 96px);
-    }
-    body.view-custom .ml-cat-tabs-wrap {
-      display: none;
     }
 
     .header-desktop-links a.is-nav-active,
@@ -2384,7 +2518,7 @@
 
     /* Compact Home Entry Banner to Personalizados Tab */
     .home-custom-cta {
-      margin-top: 10px;
+      margin-top: 0;
       background: linear-gradient(128deg, var(--color-brand-header) 0%, var(--color-brand-header-deep) 68%, var(--color-bg-inverted) 100%);
       background: linear-gradient(128deg in oklab, var(--color-brand-header) 0%, var(--color-brand-header-deep) 68%, var(--color-bg-inverted) 100%);
       color: var(--color-brand-text);
@@ -2735,6 +2869,7 @@
     }
 
     @media (max-width: 959px) {
+      .top-utility-grid { grid-template-columns: 1fr; }
       .custom-types-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .steps-grid { grid-template-columns: 1fr; }
       .header-desktop-links { display: none; }
@@ -2764,31 +2899,35 @@
         border-radius: 20px;
       }
       .hero-plane-near--left {
-        left: -96px;
-        bottom: 14%;
-        width: 170px;
-        height: 190px;
-        opacity: 0.78;
+        left: 6px;
+        bottom: calc(var(--bottom-nav-h) + 158px + env(safe-area-inset-bottom));
+        width: 78px;
+        height: 78px;
+        opacity: 0.96;
       }
       .hero-plane-near--right {
-        right: -96px;
-        top: 10%;
-        width: 170px;
-        height: 190px;
-        opacity: 0.78;
+        right: 6px;
+        top: 56px;
+        width: 78px;
+        height: 78px;
+        opacity: 0.96;
       }
-      .hero-diecut { padding: 7px; border-radius: 22px; }
+      .hero-plane-near svg {
+        filter: drop-shadow(0 10px 18px rgba(11, 22, 45, 0.34));
+      }
+      .hero-sticker-trio { gap: 4px; }
+      .hero-diecut { padding: 6px; border-radius: 20px; }
       .hero-diecut--center {
-        width: clamp(146px, 39vw, 190px);
-        height: clamp(146px, 39vw, 190px);
+        width: clamp(134px, 36vw, 180px);
+        height: clamp(134px, 36vw, 180px);
       }
       .hero-diecut--left,
       .hero-diecut--right {
-        width: clamp(104px, 28vw, 138px);
-        height: clamp(104px, 28vw, 138px);
+        width: clamp(94px, 25.5vw, 130px);
+        height: clamp(94px, 25.5vw, 130px);
       }
-      .hero-diecut--left { transform: rotate(-10deg) translate(22px, 12px); }
-      .hero-diecut--right { transform: rotate(9deg) translate(-22px, 10px); }
+      .hero-diecut--left { transform: rotate(-9deg) translate(16px, 10px); }
+      .hero-diecut--right { transform: rotate(8deg) translate(-16px, 8px); }
       .hero-action-dock {
         flex-direction: column;
         gap: 11px;
@@ -2809,8 +2948,35 @@
       .home-custom-cta .btn { width: 100%; }
       .studio-cta-group { width: 100%; flex-direction: column; align-items: stretch; }
       .studio-cta-group .btn { width: 100%; }
-      .cat-tile { min-width: 132px; padding: 7px 10px 7px 7px; }
+      .vitrina-panel { padding: 14px 12px 12px; border-radius: 15px; }
+      .cat-strip-track {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .cat-tile {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 8px 5px;
+        gap: 5px;
+      }
       .cat-tile-thumb { width: 38px; height: 38px; }
+      .cat-tile-name { font-size: 0.76rem; }
+      .cat-tile-count { font-size: 0.68rem; }
+      .seg-group.filter-wrap {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        gap: 4px;
+      }
+      .seg-group.filter-wrap .seg-item {
+        white-space: normal;
+        padding: 7px 4px;
+        font-size: 0.75rem;
+        line-height: 1.15;
+      }
+      .clients-group { gap: 28px; padding-right: 28px; }
+      .client-logo-item img { height: 36px; max-width: 126px; }
       .h-card { flex: 0 0 176px; }
       .h-card-media { padding: 14px; }
       .h-nav-arrows { display: none; }
@@ -2840,7 +3006,15 @@
         will-change: auto !important;
       }
       [data-reveal] { opacity: 1 !important; transform: none !important; }
+      .clients-marquee { mask-image: none; -webkit-mask-image: none; }
+      .clients-track { animation: none !important; width: 100%; justify-content: center; flex-wrap: wrap; }
+      .clients-group { flex-wrap: wrap; justify-content: center; padding-right: 0; gap: 22px; }
+      .clients-group[aria-hidden="true"] { display: none; }
     }
+    body.reduced-motion .clients-marquee { mask-image: none; -webkit-mask-image: none; }
+    body.reduced-motion .clients-track { animation: none !important; width: 100%; justify-content: center; flex-wrap: wrap; }
+    body.reduced-motion .clients-group { flex-wrap: wrap; justify-content: center; padding-right: 0; gap: 22px; }
+    body.reduced-motion .clients-group[aria-hidden="true"] { display: none; }
     body.reduced-motion .hero-plane-scene,
     body.reduced-motion .hero-plane-title,
     body.reduced-motion .hero-stage,
@@ -2876,7 +3050,7 @@
         <div class="header-right">
           <nav class="header-desktop-links" aria-label="Secciones">
             <button type="button" class="is-nav-active" data-action="go-home" data-nav-view="home">Inicio</button>
-            <a href="#vitrina" data-action="go-home-section" data-target="vitrina">Vitrina</a>
+            <a href="#vitrina" data-action="go-home-section" data-target="vitrina">Destacados</a>
             <a href="#catalogo" data-action="go-home-section" data-target="catalogo">Catálogo</a>
             <button type="button" data-action="go-custom" data-nav-view="custom">Personalizados</button>
             <a href="#emprendedores" data-action="go-home-section" data-target="emprendedores">Emprendedores</a>
@@ -2896,10 +3070,6 @@
         <span class="ml-loc-ship" id="headerShippingText">Envío gratis desde $35.000</span>
       </div>
 
-      <!-- Dynamic Horizontal Category Tabs -->
-      <div class="ml-cat-tabs-wrap">
-        <div class="ml-cat-tabs" id="categoryTabs" role="tablist" aria-label="Categorías"></div>
-      </div>
     </div>
   </header>
 
@@ -2950,31 +3120,31 @@
       </div>
     </div>
 
-    <!-- PLANE 2A: z-near Left Edge-Bled Die-Cut Vinyl Corner (2.4x scroll speed + opposing pointer parallax) -->
+    <!-- PLANE 2A: z-near Left Die-Cut Vinyl Sticker (Complete inside viewBox, glides smoothly sideways on scroll) -->
     <div class="hero-plane-near hero-plane-near--left" id="heroPlaneNearLeft" aria-hidden="true">
-      <svg viewBox="0 0 320 340" fill="none">
+      <svg viewBox="0 0 340 340" fill="none">
         <defs>
           <linearGradient id="zcNearLeftGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#feda45"/>
             <stop offset="100%" stop-color="#aa4f13"/>
           </linearGradient>
         </defs>
-        <g transform="rotate(-14 140 175)">
-          <rect x="-24" y="42" width="248" height="248" rx="54" fill="#f7f9fd"/>
-          <rect x="-10" y="56" width="220" height="220" rx="44" fill="url(#zcNearLeftGrad)"/>
-          <path d="M116 96 L72 178 H114 L98 238 L156 154 H114 Z" fill="#0b162d"/>
-          <path d="M-10 88 L210 218" stroke="rgba(255,255,255,0.34)" stroke-width="22" stroke-linecap="round"/>
+        <g transform="rotate(-12 170 176)">
+          <rect x="46" y="56" width="236" height="236" rx="54" fill="#f7f9fd"/>
+          <rect x="60" y="70" width="208" height="208" rx="44" fill="url(#zcNearLeftGrad)"/>
+          <path d="M174 108 L132 184 H172 L156 242 L212 162 H172 Z" fill="#0b162d"/>
+          <path d="M74 114 L254 222" stroke="rgba(255,255,255,0.34)" stroke-width="20" stroke-linecap="round"/>
         </g>
-        <g transform="translate(178 24) rotate(12)">
+        <g transform="translate(232 22) rotate(12)">
           <path d="M36 0 L47 23 L72 27 L54 44 L58 69 L36 57 L14 69 L18 44 L0 27 L25 23 Z" fill="#f7f9fd"/>
           <path d="M36 9 L44 26 L62 29 L49 41 L52 59 L36 50 L20 59 L23 41 L10 29 L28 26 Z" fill="#b3157c"/>
         </g>
       </svg>
     </div>
 
-    <!-- PLANE 2B: z-near Right Edge-Bled Holographic Peeling Corner (2.4x scroll speed + opposing pointer parallax) -->
+    <!-- PLANE 2B: z-near Right Holographic Peeling Sticker (Complete inside viewBox, glides smoothly sideways on scroll) -->
     <div class="hero-plane-near hero-plane-near--right" id="heroPlaneNearRight" aria-hidden="true">
-      <svg viewBox="0 0 320 340" fill="none">
+      <svg viewBox="0 0 340 340" fill="none">
         <defs>
           <linearGradient id="zcNearHolo" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#0852db"/>
@@ -2986,13 +3156,13 @@
             <stop offset="100%" stop-color="#bbc3d1"/>
           </linearGradient>
         </defs>
-        <g transform="rotate(15 180 175)">
-          <rect x="96" y="44" width="248" height="248" rx="54" fill="#f7f9fd"/>
-          <rect x="110" y="58" width="220" height="220" rx="44" fill="url(#zcNearHolo)"/>
-          <circle cx="212" cy="166" r="52" fill="rgba(255,255,255,0.16)"/>
-          <path d="M212 114 L224 148 L260 156 L224 166 L212 202 L200 166 L164 156 L200 148 Z" fill="#feda45"/>
-          <path d="M110 212 Q 148 212, 166 278 L110 278 Z" fill="url(#zcPeelBack)"/>
-          <path d="M110 110 L330 226" stroke="rgba(255,255,255,0.28)" stroke-width="24" stroke-linecap="round"/>
+        <g transform="rotate(13 170 174)">
+          <rect x="52" y="54" width="236" height="236" rx="54" fill="#f7f9fd"/>
+          <rect x="66" y="68" width="208" height="208" rx="44" fill="url(#zcNearHolo)"/>
+          <circle cx="170" cy="172" r="50" fill="rgba(255,255,255,0.16)"/>
+          <path d="M170 120 L182 154 L218 162 L182 172 L170 208 L158 172 L122 162 L158 154 Z" fill="#feda45"/>
+          <path d="M66 214 Q 104 214, 122 276 L66 276 Z" fill="url(#zcPeelBack)"/>
+          <path d="M78 118 L262 222" stroke="rgba(255,255,255,0.28)" stroke-width="22" stroke-linecap="round"/>
         </g>
       </svg>
     </div>
@@ -3043,7 +3213,7 @@
           </span>
           <div>
             <div class="promo-title" id="packBannerTitle">Armá tu Pack: llevando 5 stickers sueltos tenés 15% OFF</div>
-            <div class="promo-sub" id="packBannerSub">Elegí 1, 3 o 5 unidades directo en cada diseño. Tocá cualquier foto para ampliar.</div>
+            <div class="promo-sub" id="packBannerSub">Tocá Agregar en cada diseño (podés tocar varias veces para sumar unidades). Tocá cualquier foto para ampliar.</div>
           </div>
         </div>
         <div class="promo-bar">
@@ -3051,117 +3221,101 @@
         </div>
       </div>
 
-      <!-- 6-Month Warranty Strip -->
-      <div class="trust-strip" aria-label="Garantía">
-        <div class="trust-pill" data-reveal>
-          <span class="trust-ico warranty">
-            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-          </span>
-          <div>
-            <strong>Garantía ZC 6 meses sin vueltas</strong>
-            <span>Si tu sticker se despega o destiñe con el agua o el sol, te lo reimprimimos sin cargo.</span>
+      <div class="top-utility-grid">
+        <!-- 6-Month Warranty Strip -->
+        <div class="trust-strip" aria-label="Garantía">
+          <div class="trust-pill" data-reveal>
+            <span class="trust-ico warranty">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </span>
+            <div>
+              <strong>Garantía ZC 6 meses sin vueltas</strong>
+              <span>Si tu sticker se despega o destiñe con el agua o el sol, te lo reimprimimos sin cargo.</span>
+            </div>
           </div>
         </div>
-      </div>
-      <!-- Entry Banner to Dedicated Personalizados Tab -->
-      <div class="home-custom-cta" data-reveal>
-        <div class="home-custom-cta-main">
-          <span class="home-custom-cta-ico">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-          </span>
-          <div>
-            <div class="home-custom-cta-title">¿Querés hacer stickers con tus propios diseños o logo?</div>
-            <div class="home-custom-cta-sub">Elegí si los hacés clásicos, holográficos, para tu emprendimiento o en pack mix.</div>
+
+        <!-- Entry Banner to Dedicated Personalizados Tab -->
+        <div class="home-custom-cta" data-reveal>
+          <div class="home-custom-cta-main">
+            <span class="home-custom-cta-ico">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </span>
+            <div>
+              <div class="home-custom-cta-title">¿Querés hacer stickers con tus diseños o logo?</div>
+              <div class="home-custom-cta-sub">Clásicos, holográficos, logos o pack mix.</div>
+            </div>
           </div>
+          <button type="button" class="btn btn-brand-pop btn-sm" data-action="go-custom">
+            <span>Personalizados</span>
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
         </div>
-        <button type="button" class="btn btn-brand-pop btn-sm" data-action="go-custom">
-          <span>Ir a Personalizados</span>
-          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </button>
       </div>
     </div>
   </div>
 
-  <!-- Horizontal Product Showcase (Inspired by Tienda de Calcos quick horizontal browsing) -->
-  <section class="vitrina-section" id="vitrina" aria-label="Exploración horizontal de stickers">
+  <!-- BLOCK 1: Focused Horizontal Highlights Showcase (Quick Sideways Discovery) -->
+  <section class="vitrina-section" id="vitrina" aria-label="Destacados en vitrina horizontal">
     <div class="container">
-      <!-- Visual Category Strip -->
-      <div class="cat-strip-shell">
-        <div class="cat-strip-track" id="catStripTrack" role="tablist" aria-label="Explorar por temática"></div>
-      </div>
-
-      <!-- Shelf 1: Interactive Curated Horizontal Rail -->
-      <div class="h-shelf" id="shelfPrimary" data-reveal>
-        <div class="h-shelf-head">
-          <div class="h-shelf-title-wrap">
-            <h2 id="shelfPrimaryTitle">Explorá rápido sin bajar</h2>
-          </div>
-          <div class="h-shelf-controls">
-            <button class="h-shelf-link" data-action="shelf-view-all">
-              <span>Ver en catálogo</span>
-              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </button>
-            <div class="h-nav-arrows">
-              <button class="h-nav-btn" data-action="rail-scroll" data-target="shelfPrimaryTrack" data-dir="-1" aria-label="Deslizar a la izquierda">
-                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      <div class="vitrina-panel" data-reveal>
+        <div class="h-shelf" id="shelfPrimary">
+          <div class="h-shelf-head">
+            <div class="h-shelf-title-wrap">
+              <div>
+                <h2 id="shelfPrimaryTitle">Destacados para mirar rápido</h2>
+                <p class="h-shelf-sub">Deslizá hacia los costados para ver los favoritos, ofertas y packs sin bajar.</p>
+              </div>
+            </div>
+            <div class="h-shelf-controls">
+              <button class="h-shelf-link" data-action="shelf-view-all">
+                <span>Ver en catálogo</span>
+                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
-              <button class="h-nav-btn" data-action="rail-scroll" data-target="shelfPrimaryTrack" data-dir="1" aria-label="Deslizar a la derecha">
-                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-              </button>
+              <div class="h-nav-arrows">
+                <button class="h-nav-btn" data-action="rail-scroll" data-target="shelfPrimaryTrack" data-dir="-1" aria-label="Deslizar a la izquierda">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button class="h-nav-btn" data-action="rail-scroll" data-target="shelfPrimaryTrack" data-dir="1" aria-label="Deslizar a la derecha">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="h-shelf-tabs-row">
-          <div class="seg-group" id="shelfFilterTabs" role="tablist" aria-label="Colecciones destacadas"></div>
-        </div>
-
-        <div class="h-rail-wrap" id="shelfPrimaryWrap">
-          <div class="h-rail-track" id="shelfPrimaryTrack"></div>
-        </div>
-        <div class="h-progress" id="shelfPrimaryProgress"><div class="h-progress-thumb"></div></div>
-      </div>
-
-      <!-- Shelf 2: Packs & Combos / Secondary Horizontal Rail -->
-      <div class="h-shelf" id="shelfSecondary" data-reveal>
-        <div class="h-shelf-head">
-          <div class="h-shelf-title-wrap">
-            <h2 id="shelfSecondaryTitle">Packs y combos listos para llevar</h2>
+          <div class="h-shelf-tabs-row">
+            <div class="seg-group soft filter-wrap" id="shelfFilterTabs" role="tablist" aria-label="Colecciones destacadas"></div>
           </div>
-          <div class="h-shelf-controls">
-            <button class="h-shelf-link" id="shelfSecondaryViewAll" data-action="shelf-secondary-view-all">
-              <span>Ver todos</span>
-              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </button>
-            <div class="h-nav-arrows">
-              <button class="h-nav-btn" data-action="rail-scroll" data-target="shelfSecondaryTrack" data-dir="-1" aria-label="Deslizar packs a la izquierda">
-                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-              </button>
-              <button class="h-nav-btn" data-action="rail-scroll" data-target="shelfSecondaryTrack" data-dir="1" aria-label="Deslizar packs a la derecha">
-                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
 
-        <div class="h-rail-wrap" id="shelfSecondaryWrap">
-          <div class="h-rail-track" id="shelfSecondaryTrack"></div>
+          <div class="h-rail-wrap" id="shelfPrimaryWrap">
+            <div class="h-rail-track" id="shelfPrimaryTrack"></div>
+          </div>
+          <div class="h-progress" id="shelfPrimaryProgress"><div class="h-progress-thumb"></div></div>
         </div>
-        <div class="h-progress" id="shelfSecondaryProgress"><div class="h-progress-thumb"></div></div>
       </div>
     </div>
   </section>
 
-  <!-- Main Staggered Marketplace Catalog Feed -->
+  <!-- BLOCK 2: Full Catalog by Visual Categories + Refinements + Masonry Feed -->
   <main class="container" id="catalogo">
     <div class="catalog-section-head">
       <div>
         <h2>Catálogo completo</h2>
-        <p class="catalog-section-sub">Vista en grilla con todos los diseños, medidas y filtros combinables.</p>
+        <p class="catalog-section-sub">Elegí una categoría con imagen y combiná con ofertas, novedades o acabados.</p>
       </div>
     </div>
+
+    <!-- Single Authoritative Visual Categories Grid (Zero duplication with header) -->
+    <div class="catalog-cats-block" id="catalogCatsBlock">
+      <div class="catalog-filter-label">
+        <span>Elegí por categoría</span>
+        <span class="catalog-active-pill" id="activeCatLabel">Mostrando todo</span>
+      </div>
+      <div class="cat-strip-track" id="catStripTrack" role="tablist" aria-label="Categorías del catálogo"></div>
+    </div>
+
     <div class="feed-toolbar">
-      <div class="seg-group" id="materialFilterBar" role="tablist" aria-label="Filtrar catálogo"></div>
+      <div class="seg-group filter-wrap" id="materialFilterBar" role="tablist" aria-label="Filtrar catálogo"></div>
       <div class="toolbar-right">
         <span class="results-count" id="catalogCount"></span>
         <button class="text-link hidden" id="clearFiltersBtn" data-action="clear-filters">Limpiar</button>
@@ -3213,16 +3367,14 @@
     </div>
   </section>
 
-  <!-- Trusted Businesses -->
-  <section class="section" id="clientes" style="padding-top:4px;">
+  <!-- Trusted Businesses (Compact Dynamic Logo Marquee) -->
+  <section class="clients-band" id="clientes" aria-label="Negocios que confían en ZC Vinilos">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <h2>Negocios que confían en ZC Vinilos</h2>
-          <p class="section-sub">Emprendimientos y comercios de Punta Alta, Bahía Blanca y la región.</p>
-        </div>
+      <div class="clients-band-head">
+        <h2 class="clients-band-title">Negocios que confían en ZC Vinilos</h2>
+        <span class="clients-band-sub">Punta Alta, Bahía Blanca y la región</span>
       </div>
-      <div class="clients-grid" id="clientsGrid"></div>
+      <div class="clients-marquee" id="clientsGrid"></div>
     </div>
   </section>
 
@@ -3519,7 +3671,7 @@
         <div class="more-list">
           <button class="more-item" data-action="go-home"><span>Inicio y portada</span><span>→</span></button>
           <button class="more-item" data-action="go-custom"><span>Stickers personalizados</span><span>→</span></button>
-          <a class="more-item" href="#vitrina" data-action="go-home-section" data-target="vitrina"><span>Vitrina horizontal rápida</span><span>→</span></a>
+          <a class="more-item" href="#vitrina" data-action="go-home-section" data-target="vitrina"><span>Destacados en vitrina</span><span>→</span></a>
           <a class="more-item" href="#catalogo" data-action="go-home-section" data-target="catalogo"><span>Catálogo completo</span><span>→</span></a>
           <a class="more-item" href="#emprendedores" data-action="go-home-section" data-target="emprendedores"><span>Emprendedores y revendedores</span><span>→</span></a>
           <a class="more-item" href="#clientes" data-action="go-home-section" data-target="clientes"><span>Negocios que confían</span><span>→</span></a>
@@ -3850,8 +4002,6 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       cat: 'Todo',
       materialFilter: 'Todos',
       shelfTab: 'featured',
-      shelfCat: 'Todo',
-      secondaryFilter: { kind: 'packs', label: 'Packs y combos listos para llevar', value: 'Packs' },
       sort: 'featured',
       search: '',
       visibleCount: PAGE_SIZE,
@@ -4010,34 +4160,71 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       } else if (loose > 0) {
         const rem = minQty - loose;
         $('#packBannerTitle').textContent = `Llevás ${loose} de ${minQty} stickers sueltos: te ${rem === 1 ? 'falta 1' : 'faltan ' + rem} para ${pctDisc}% OFF`;
-        $('#packBannerSub').textContent = 'Usá los botones +1, +3 o +5 en cualquier diseño para completarlo.';
+        $('#packBannerSub').textContent = 'Tocá Agregar las veces que quieras en cualquier diseño para completarlo.';
       } else {
         $('#packBannerTitle').textContent = `Armá tu Pack: llevando ${minQty} stickers sueltos tenés ${pctDisc}% OFF`;
-        $('#packBannerSub').textContent = 'Elegí 1, 3 o 5 unidades directo en cada diseño. Tocá cualquier foto para ampliar.';
+        $('#packBannerSub').textContent = 'Tocá Agregar en cada diseño (podés tocar varias veces para sumar unidades). Tocá cualquier foto para ampliar.';
       }
+    }
+
+    function getCartKeyForProduct(p, sz) {
+      return `${p.id}_${p.isCombo ? 'combo' : sz}`;
+    }
+
+    function getCartQtyForKey(key) {
+      const found = state.cart.find(c => c.key === key);
+      return found ? found.qty : 0;
+    }
+
+    function syncCardQtyBadges(popKey = null) {
+      $$('[data-cart-key]').forEach(card => {
+        const key = card.dataset.cartKey;
+        const qty = getCartQtyForKey(key);
+        const pill = card.querySelector('.card-qty-pill');
+        const decBtn = card.querySelector('.card-dec-btn');
+        const addBtn = card.querySelector('.card-add-btn');
+        const addLabel = card.querySelector('.card-add-label');
+        const addCount = card.querySelector('.card-add-count');
+
+        if (pill) {
+          pill.textContent = `×${qty}`;
+          pill.classList.toggle('is-zero', qty <= 0);
+          if (popKey && popKey === key && qty > 0) {
+            pill.classList.remove('pop');
+            void pill.offsetWidth;
+            pill.classList.add('pop');
+          }
+        }
+        if (decBtn) decBtn.classList.toggle('is-zero', qty <= 0);
+        if (addBtn) addBtn.classList.toggle('has-qty', qty > 0);
+        if (addLabel) addLabel.textContent = qty > 0 ? 'Sumar otro' : 'Agregar';
+        if (addCount) {
+          addCount.textContent = `${qty} u.`;
+          addCount.classList.toggle('is-zero', qty <= 0);
+        }
+      });
     }
 
     function buildCardHTML(p, idx) {
       const fullySoldOut = isProductFullySoldOut(p);
       const sz = getAvailableSize(p, state.cardSizes[p.id] || 7);
       state.cardSizes[p.id] = sz;
+      const cartKey = getCartKeyForProduct(p, sz);
+      const curQty = getCartQtyForKey(cartKey);
       const origPr = baseSizePrice(p, sz);
       const pr = sizePrice(p, sz);
       const hasDisc = p.discountPct > 0 && pr < origPr;
       const img = p.blob ? urlMgr.create('catalog', p.blob) : (p.src || p.imgPath || '');
       const ratioClass = idx % 4 === 1 ? 'ratio-wide' : (idx % 4 === 2 ? 'ratio-tall' : 'ratio-sq');
-      const packPct = Math.max(0, Number(state.cfg.packDiscountPct) || 0);
 
       const badgesHTML = buildProductBadges(p, fullySoldOut);
       const socialHTML = formatSocialProof(p);
-      const qtyOptions = p.isCombo
-        ? [{ q: 1, sub: 'Pack' }, { q: 2, sub: 'x2' }, { q: 3, sub: 'x3', hi: true }]
-        : [{ q: 1, sub: '1 u.' }, { q: 3, sub: '3 u.' }, { q: 5, sub: packPct ? `-${packPct}%` : '5 u.', hi: true }];
 
       return `
-        <article class="ml-card ${fullySoldOut ? 'is-card-soldout' : ''}" style="--stagger:${idx % 8}">
+        <article class="ml-card ${fullySoldOut ? 'is-card-soldout' : ''}" data-cart-key="${esc(cartKey)}" style="--stagger:${idx % 8}">
           <div class="ml-card-media ${ratioClass} ${p.material === 'Holográfico' ? 'is-holo' : ''}" data-action="open-quickview" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="Ampliar ${esc(p.name)}">
             ${fullySoldOut ? '<span class="ml-soldout-pill">Agotado</span>' : ''}
+            <span class="card-qty-pill ${curQty > 0 ? '' : 'is-zero'}" aria-label="Cantidad elegida">×${curQty}</span>
             <img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" />
             ${fullySoldOut ? '' : `
               <button class="ml-quick-cart" data-action="add-catalog-cart" data-id="${esc(p.id)}" data-qty="1" aria-label="Sumar 1 ${esc(p.name)} al carrito" title="Sumar 1 al carrito">
@@ -4063,12 +4250,12 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
             </div>
             ${fullySoldOut
               ? `<div class="qty-cta-soldout">Sin stock · Reponemos pronto</div>`
-              : `<div class="qty-cta-row">
-                  ${qtyOptions.map(opt => `
-                    <button class="qty-cta-btn ${opt.hi ? 'highlight' : ''}" data-action="add-catalog-cart" data-id="${esc(p.id)}" data-qty="${opt.q}">
-                      +${opt.q}<span>${opt.sub}</span>
-                    </button>
-                  `).join('')}
+              : `<div class="card-add-bar">
+                  <button class="card-dec-btn ${curQty > 0 ? '' : 'is-zero'}" data-action="dec-catalog-cart" data-id="${esc(p.id)}" aria-label="Quitar 1 ${esc(p.name)}">−</button>
+                  <button class="card-add-btn ${curQty > 0 ? 'has-qty' : ''}" data-action="add-catalog-cart" data-id="${esc(p.id)}" data-qty="1">
+                    <span class="card-add-label">${curQty > 0 ? 'Sumar otro' : 'Agregar'}</span>
+                    <span class="card-add-count ${curQty > 0 ? '' : 'is-zero'}">${curQty} u.</span>
+                  </button>
                 </div>`
             }
           </div>
@@ -4300,6 +4487,8 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
     function buildHorizontalCardHTML(p) {
       const fullySoldOut = isProductFullySoldOut(p);
       const sz = getAvailableSize(p, state.cardSizes[p.id] || 7);
+      const cartKey = getCartKeyForProduct(p, sz);
+      const curQty = getCartQtyForKey(cartKey);
       const origPr = baseSizePrice(p, sz);
       const pr = sizePrice(p, sz);
       const hasDisc = p.discountPct > 0 && pr < origPr;
@@ -4310,12 +4499,12 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       const bulkHint = p.isCombo
         ? 'Pack listo · Garantía 6 meses'
         : (packPct > 0 ? `Hasta ${ars(bulkUnitPrice)} llevando ${packMin}+` : `Medida ${sz} cm · Apto agua y sol`);
-      const bulkQty = p.isCombo ? 2 : packMin;
 
       return `
-        <article class="h-card ${fullySoldOut ? 'is-card-soldout' : ''}">
+        <article class="h-card ${fullySoldOut ? 'is-card-soldout' : ''}" data-cart-key="${esc(cartKey)}">
           <div class="h-card-media ${p.material === 'Holográfico' ? 'is-holo' : ''}" data-action="open-quickview" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="Ampliar ${esc(p.name)}">
             ${fullySoldOut ? '<span class="ml-soldout-pill">Agotado</span>' : ''}
+            <span class="card-qty-pill ${curQty > 0 ? '' : 'is-zero'}" aria-label="Cantidad elegida">×${curQty}</span>
             <img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" />
             ${fullySoldOut ? '' : `
               <button class="ml-quick-cart" data-action="add-catalog-cart" data-id="${esc(p.id)}" data-qty="1" aria-label="Sumar 1 ${esc(p.name)} al carrito" title="Sumar 1 al carrito">
@@ -4333,9 +4522,12 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
             <div class="h-card-bulk-hint">${bulkHint}</div>
             ${fullySoldOut
               ? `<div class="qty-cta-soldout" style="margin-top:auto;">Sin stock · Reponemos pronto</div>`
-              : `<div class="h-card-actions">
-                  <button class="h-add-btn" data-action="add-catalog-cart" data-id="${esc(p.id)}" data-qty="1">Sumar</button>
-                  <button class="h-add-bulk-btn" data-action="add-catalog-cart" data-id="${esc(p.id)}" data-qty="${bulkQty}" title="Sumar ${bulkQty} unidades">+${bulkQty}</button>
+              : `<div class="card-add-bar">
+                  <button class="card-dec-btn ${curQty > 0 ? '' : 'is-zero'}" data-action="dec-catalog-cart" data-id="${esc(p.id)}" aria-label="Quitar 1 ${esc(p.name)}">−</button>
+                  <button class="card-add-btn ${curQty > 0 ? 'has-qty' : ''}" data-action="add-catalog-cart" data-id="${esc(p.id)}" data-qty="1">
+                    <span class="card-add-label">${curQty > 0 ? 'Sumar otro' : 'Agregar'}</span>
+                    <span class="card-add-count ${curQty > 0 ? '' : 'is-zero'}">${curQty} u.</span>
+                  </button>
                 </div>`
             }
           </div>
@@ -4380,7 +4572,6 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
 
     function renderHorizontalShowcases() {
       urlMgr.revoke('shelf');
-      urlMgr.revoke('catStrip');
 
       const vitrina = $('#vitrina');
       const hasSearch = Boolean(norm(state.search));
@@ -4389,107 +4580,43 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
 
       const list = getProducts();
 
-      /* 1. Visual Category Strip */
-      const catCounts = new Map();
-      const catSample = new Map();
-      list.forEach(p => {
-        const c = p.category || 'Catálogo';
-        catCounts.set(c, (catCounts.get(c) || 0) + 1);
-        if (!catSample.has(c)) catSample.set(c, p);
-      });
-      const catNames = Array.from(catCounts.keys());
-      if (state.shelfCat !== 'Todo' && !catCounts.has(state.shelfCat)) state.shelfCat = 'Todo';
-
-      const catTiles = [
-        `<button class="cat-tile ${state.shelfCat === 'Todo' ? 'active' : ''}" role="tab" data-action="select-shelf-cat" data-cat="Todo">
-          <span class="cat-tile-thumb cat-tile-thumb--all">ZC</span>
-          <span class="cat-tile-info">
-            <span class="cat-tile-name">Todo el catálogo</span>
-            <span class="cat-tile-count">${list.length} diseños</span>
-          </span>
-        </button>`
-      ];
-
-      catNames.forEach(c => {
-        const sample = catSample.get(c);
-        const sampleImg = sample.blob ? urlMgr.create('catStrip', sample.blob) : (sample.src || sample.imgPath || '');
-        const cnt = catCounts.get(c);
-        catTiles.push(`
-          <button class="cat-tile ${state.shelfCat === c ? 'active' : ''}" role="tab" data-action="select-shelf-cat" data-cat="${esc(c)}">
-            <span class="cat-tile-thumb"><img src="${esc(sampleImg)}" alt="" loading="lazy" /></span>
-            <span class="cat-tile-info">
-              <span class="cat-tile-name">${esc(c)}</span>
-              <span class="cat-tile-count">${cnt} ${cnt === 1 ? 'diseño' : 'diseños'}</span>
-            </span>
-          </button>
-        `);
-      });
-      $('#catStripTrack').innerHTML = catTiles.join('');
-
-      /* 2. Shelf 1: Curated Collection Horizontal Rail */
+      /* Curated horizontal highlight collections (always clean, never redundant with full category grid) */
       const tabs = [
         { id: 'featured', label: 'Destacados' },
         { id: 'bestseller', label: 'Más vendidos' },
+        { id: 'discount', label: 'Ofertas' },
         { id: 'new', label: 'Novedades' },
-        { id: 'discount', label: 'Con descuento' },
-        { id: 'holo', label: 'Holográficos' }
+        { id: 'packs', label: 'Packs' }
       ];
       $('#shelfFilterTabs').innerHTML = tabs.map(t => `
         <span class="seg-item ${state.shelfTab === t.id ? 'active' : ''}" role="tab" tabindex="0" data-action="select-shelf-tab" data-tab="${t.id}">${t.label}</span>
       `).join('');
 
-      let primaryList = list.filter(p => state.shelfCat === 'Todo' || (p.category || 'Catálogo') === state.shelfCat);
-      if (state.shelfTab === 'bestseller') primaryList = primaryList.filter(p => p.badge === 'bestseller' || (Number(p.sold) || 0) >= 30);
-      else if (state.shelfTab === 'new') primaryList = primaryList.filter(p => p.badge === 'new');
-      else if (state.shelfTab === 'discount') primaryList = primaryList.filter(p => p.discountPct > 0);
-      else if (state.shelfTab === 'holo') primaryList = primaryList.filter(p => p.material === 'Holográfico');
-      else {
-        primaryList = [...primaryList].sort((a, b) => {
+      let primaryList = [...list];
+      if (state.shelfTab === 'bestseller') {
+        primaryList = primaryList.filter(p => p.badge === 'bestseller' || (Number(p.sold) || 0) >= 30);
+      } else if (state.shelfTab === 'discount') {
+        primaryList = primaryList.filter(p => p.discountPct > 0);
+      } else if (state.shelfTab === 'new') {
+        primaryList = primaryList.filter(p => p.badge === 'new');
+      } else if (state.shelfTab === 'packs') {
+        primaryList = primaryList.filter(p => p.isCombo);
+      } else {
+        primaryList = primaryList.sort((a, b) => {
           const score = (x) => (isProductFullySoldOut(x) ? -100 : 0) + (x.badge === 'bestseller' ? 40 : 0) + (x.discountPct > 0 ? 25 : 0) + (x.badge === 'new' ? 15 : 0);
           return score(b) - score(a);
         });
       }
 
-      const activeTabObj = tabs.find(t => t.id === state.shelfTab);
-      $('#shelfPrimaryTitle').textContent = state.shelfCat !== 'Todo'
-        ? `${state.shelfCat}: ${activeTabObj ? activeTabObj.label.toLowerCase() : 'destacados'}`
-        : 'Explorá rápido sin bajar';
-
       const primaryTrack = $('#shelfPrimaryTrack');
       if (primaryList.length) {
         primaryTrack.innerHTML = primaryList.slice(0, 14).map(buildHorizontalCardHTML).join('');
       } else {
-        primaryTrack.innerHTML = `<div class="h-empty-inline">No hay diseños en esta combinación. <button class="text-link" data-action="reset-shelf-filters" style="margin-left:6px;">Ver destacados</button></div>`;
-      }
-
-      /* 3. Shelf 2: Packs & Combos (or smart fallback collection if custom catalog has <2 packs) */
-      const packs = list.filter(p => p.isCombo);
-      const holos = list.filter(p => p.material === 'Holográfico');
-      let secondaryList = [];
-
-      if (packs.length >= 2) {
-        secondaryList = packs;
-        state.secondaryFilter = { kind: 'material', label: 'Packs y combos listos para llevar', value: 'Packs' };
-      } else if (holos.length >= 2) {
-        secondaryList = holos;
-        state.secondaryFilter = { kind: 'material', label: 'Especiales holográficos', value: 'Holográfico' };
-      } else {
-        secondaryList = [...list].reverse().slice(0, 10);
-        state.secondaryFilter = { kind: 'all', label: 'Más diseños para descubrir', value: 'Todos' };
-      }
-
-      const secShelf = $('#shelfSecondary');
-      if (secondaryList.length >= 2) {
-        secShelf.classList.remove('hidden');
-        $('#shelfSecondaryTitle').textContent = state.secondaryFilter.label;
-        $('#shelfSecondaryTrack').innerHTML = secondaryList.slice(0, 12).map(buildHorizontalCardHTML).join('');
-      } else {
-        secShelf.classList.add('hidden');
+        primaryTrack.innerHTML = `<div class="h-empty-inline">Todavía no hay diseños en esta colección. <button class="text-link" data-action="reset-shelf-filters" style="margin-left:6px;">Ver destacados</button></div>`;
       }
 
       requestAnimationFrame(() => {
         updateRailUI('shelfPrimaryTrack', 'shelfPrimaryWrap', 'shelfPrimaryProgress');
-        updateRailUI('shelfSecondaryTrack', 'shelfSecondaryWrap', 'shelfSecondaryProgress');
       });
     }
 
@@ -4530,31 +4657,58 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
     }
 
     function setupHorizontalRails() {
-      const rails = [
-        ['shelfPrimaryTrack', 'shelfPrimaryWrap', 'shelfPrimaryProgress'],
-        ['shelfSecondaryTrack', 'shelfSecondaryWrap', 'shelfSecondaryProgress']
-      ];
-      rails.forEach(([tId, wId, pId]) => {
-        const el = document.getElementById(tId);
-        if (!el) return;
-        bindDragScroll(el);
-        el.addEventListener('scroll', () => updateRailUI(tId, wId, pId), { passive: true });
-      });
-      bindDragScroll($('#catStripTrack'));
+      const el = document.getElementById('shelfPrimaryTrack');
+      if (!el) return;
+      bindDragScroll(el);
+      el.addEventListener('scroll', () => updateRailUI('shelfPrimaryTrack', 'shelfPrimaryWrap', 'shelfPrimaryProgress'), { passive: true });
     }
 
     function renderCatalog() {
       renderHero();
       renderHorizontalShowcases();
       urlMgr.revoke('catalog');
+      urlMgr.revoke('catStrip');
       const list = getProducts();
 
-      const cats = ['Todo', ...new Set(list.map(p => p.category || 'Catálogo'))];
-      if (!cats.includes(state.cat)) state.cat = 'Todo';
-      $('#categoryTabs').innerHTML = cats.map(c => `
-        <button class="ml-cat-tab ${c === state.cat ? 'active' : ''}" role="tab" data-action="select-cat" data-cat="${esc(c)}">${esc(c)}</button>
-      `).join('');
+      /* Single authoritative visual Category Cards inside #catalogo */
+      const catCounts = new Map();
+      const catSample = new Map();
+      list.forEach(p => {
+        const c = p.category || 'Catálogo';
+        catCounts.set(c, (catCounts.get(c) || 0) + 1);
+        if (!catSample.has(c)) catSample.set(c, p);
+      });
+      const catNames = Array.from(catCounts.keys());
+      if (state.cat !== 'Todo' && !catCounts.has(state.cat)) state.cat = 'Todo';
 
+      const catTiles = [
+        `<button class="cat-tile ${state.cat === 'Todo' ? 'active' : ''}" role="tab" data-action="select-cat" data-cat="Todo">
+          <span class="cat-tile-thumb cat-tile-thumb--all">ZC</span>
+          <span class="cat-tile-info">
+            <span class="cat-tile-name">Todo el catálogo</span>
+            <span class="cat-tile-count">${list.length} diseños</span>
+          </span>
+        </button>`
+      ];
+      catNames.forEach(c => {
+        const sample = catSample.get(c);
+        const sampleImg = sample.blob ? urlMgr.create('catStrip', sample.blob) : (sample.src || sample.imgPath || '');
+        const cnt = catCounts.get(c);
+        catTiles.push(`
+          <button class="cat-tile ${state.cat === c ? 'active' : ''}" role="tab" data-action="select-cat" data-cat="${esc(c)}">
+            <span class="cat-tile-thumb"><img src="${esc(sampleImg)}" alt="" loading="lazy" /></span>
+            <span class="cat-tile-info">
+              <span class="cat-tile-name">${esc(c)}</span>
+              <span class="cat-tile-count">${cnt} ${cnt === 1 ? 'diseño' : 'diseños'}</span>
+            </span>
+          </button>
+        `);
+      });
+      $('#catStripTrack').innerHTML = catTiles.join('');
+      const activeCatEl = $('#activeCatLabel');
+      if (activeCatEl) activeCatEl.textContent = state.cat === 'Todo' ? 'Mostrando todo' : state.cat;
+
+      /* Full-visibility refinement filter pills */
       const filters = ['Todos', 'Descuentos', 'Más vendido', 'Nuevos', 'Holográfico', 'Packs'];
       $('#materialFilterBar').innerHTML = filters.map(m => `
         <span class="seg-item ${state.materialFilter === m ? 'active' : ''}" role="tab" tabindex="0" data-action="select-mat-filter" data-mat="${esc(m)}">${esc(m)}</span>
@@ -4603,10 +4757,30 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
 
     function renderLogos() {
       urlMgr.revoke('logos');
-      $('#clientsGrid').innerHTML = getLogos().map(lg => {
-        const img = lg.blob ? urlMgr.create('logos', lg.blob) : (lg.src || lg.imgPath || '');
-        return `<div class="client-item"><img src="${esc(img)}" alt="${esc(lg.name)}" loading="lazy" /><span>${esc(lg.name)}</span></div>`;
-      }).join('');
+      const items = getLogos();
+      const box = $('#clientsGrid');
+      if (!box || !items.length) return;
+      const resolved = items.map(lg => ({
+        name: lg.name || 'Cliente',
+        img: lg.blob ? urlMgr.create('logos', lg.blob) : (lg.src || lg.imgPath || '')
+      }));
+      const minHalf = 8;
+      const half = [];
+      while (half.length < minHalf) {
+        resolved.forEach(item => half.push(item));
+      }
+      const groupMarkup = half.map(lg => `
+        <div class="client-logo-item" title="${esc(lg.name)}">
+          <img src="${esc(lg.img)}" alt="${esc(lg.name)}" loading="lazy" />
+        </div>
+      `).join('');
+      const durationSec = Math.max(18, Math.round(half.length * 3.2));
+      box.innerHTML = `
+        <div class="clients-track" style="animation-duration:${durationSec}s">
+          <div class="clients-group">${groupMarkup}</div>
+          <div class="clients-group" aria-hidden="true">${groupMarkup}</div>
+        </div>
+      `;
     }
 
     /* Quick View Modal (Clean — no background switcher) */
@@ -4959,6 +5133,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       badge.textContent = count;
       badge.classList.toggle('empty', count === 0);
       renderPackProgress();
+      syncCardQtyBadges();
 
       const subtotal = state.cart.reduce((a, b) => a + b.price * b.qty, 0);
       const minShip = state.cfg.freeShippingMin;
@@ -5043,17 +5218,13 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         qty,
         thumb
       });
-      if (sourceBtn) {
+      const itemKey = getCartKeyForProduct(p, sz);
+      syncCardQtyBadges(itemKey);
+      if (sourceBtn && sourceBtn.classList.contains('ml-quick-cart')) {
         const orig = sourceBtn.innerHTML;
         sourceBtn.classList.add('added');
-        if (sourceBtn.classList.contains('ml-quick-cart')) {
-          sourceBtn.innerHTML = `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
-        } else if (sourceBtn.classList.contains('h-add-btn') || sourceBtn.classList.contains('h-add-bulk-btn')) {
-          sourceBtn.textContent = sourceBtn.classList.contains('h-add-bulk-btn') ? '✓' : '✓ Sumado';
-        } else {
-          sourceBtn.innerHTML = `✓<span>Sumado</span>`;
-        }
-        setTimeout(() => { sourceBtn.classList.remove('added'); sourceBtn.innerHTML = orig; }, 950);
+        sourceBtn.innerHTML = `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+        setTimeout(() => { sourceBtn.classList.remove('added'); sourceBtn.innerHTML = orig; }, 850);
       }
     }
 
@@ -5441,35 +5612,26 @@ Total estimado: ${ars(total)}${dLine}
         renderHorizontalShowcases();
         const t = $('#shelfPrimaryTrack'); if (t) t.scrollTo({ left: 0, behavior: 'smooth' });
       }
-      else if (act === 'select-shelf-cat') {
-        const chosen = btn.dataset.cat;
-        state.shelfCat = (state.shelfCat === chosen && chosen !== 'Todo') ? 'Todo' : chosen;
-        renderHorizontalShowcases();
-        const t = $('#shelfPrimaryTrack'); if (t) t.scrollTo({ left: 0, behavior: 'smooth' });
-      }
       else if (act === 'reset-shelf-filters') {
         state.shelfTab = 'featured';
-        state.shelfCat = 'Todo';
         renderHorizontalShowcases();
       }
       else if (act === 'shelf-view-all') {
-        const tabMap = { featured: 'Todos', bestseller: 'Más vendido', new: 'Nuevos', discount: 'Descuentos', holo: 'Holográfico' };
-        state.cat = state.shelfCat || 'Todo';
-        state.materialFilter = tabMap[state.shelfTab] || 'Todos';
-        state.visibleCount = PAGE_SIZE;
-        renderCatalog();
-        $('#catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      else if (act === 'shelf-secondary-view-all') {
+        const tabMap = { featured: 'Todos', bestseller: 'Más vendido', new: 'Nuevos', discount: 'Descuentos', packs: 'Packs' };
         state.cat = 'Todo';
-        state.materialFilter = state.secondaryFilter.kind === 'material' ? state.secondaryFilter.value : 'Todos';
+        state.materialFilter = tabMap[state.shelfTab] || 'Todos';
         state.visibleCount = PAGE_SIZE;
         renderCatalog();
         $('#catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
       /* Catalog */
-      else if (act === 'select-cat') { state.cat = btn.dataset.cat; state.shelfCat = btn.dataset.cat; state.visibleCount = PAGE_SIZE; renderCatalog(); $('#catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      else if (act === 'select-cat') {
+        const chosen = btn.dataset.cat;
+        state.cat = (state.cat === chosen && chosen !== 'Todo') ? 'Todo' : chosen;
+        state.visibleCount = PAGE_SIZE;
+        renderCatalog();
+      }
       else if (act === 'select-mat-filter') { state.materialFilter = btn.dataset.mat; state.visibleCount = PAGE_SIZE; renderCatalog(); }
       else if (act === 'clear-filters') { state.cat = 'Todo'; state.materialFilter = 'Todos'; state.search = ''; state.visibleCount = PAGE_SIZE; $('#searchInput').value = ''; renderCatalog(); }
       else if (act === 'load-more') { state.visibleCount += PAGE_SIZE; renderCatalog(); }
@@ -5480,6 +5642,21 @@ Total estimado: ${ars(total)}${dLine}
         const p = getProducts().find(x => x.id === btn.dataset.id);
         const qty = Math.max(1, Number(btn.dataset.qty) || 1);
         if (p) await addCatalogProductToCart(p, getAvailableSize(p, state.cardSizes[p.id] || 7), qty, btn);
+      }
+      else if (act === 'dec-catalog-cart') {
+        e.stopPropagation();
+        const p = getProducts().find(x => x.id === btn.dataset.id);
+        if (!p) return;
+        const sz = getAvailableSize(p, state.cardSizes[p.id] || 7);
+        const key = getCartKeyForProduct(p, sz);
+        const idx = state.cart.findIndex(c => c.key === key);
+        if (idx !== -1) {
+          state.cart[idx].qty -= 1;
+          if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+          saveCart();
+          renderCart();
+          syncCardQtyBadges(key);
+        }
       }
 
       /* Quick View */
@@ -5697,7 +5874,6 @@ Total estimado: ${ars(total)}${dLine}
       syncHeaderHeight();
       if (getMasonryColCount() !== state.lastColCount) renderCatalog();
       updateRailUI('shelfPrimaryTrack', 'shelfPrimaryWrap', 'shelfPrimaryProgress');
-      updateRailUI('shelfSecondaryTrack', 'shelfSecondaryWrap', 'shelfSecondaryProgress');
     });
 
     /* =====================================================================
@@ -5825,22 +6001,27 @@ Total estimado: ${ars(total)}${dLine}
               });
             }
 
-            /* Plane 2: z-near Edge-Bled Framing Layers (2.4x speed, strict one-way outward exit + selective optical defocus) */
-            const blurPx = clampedHp > 0.06 ? Math.min(7, (clampedHp - 0.06) * 9.5) : 0;
+            /* Plane 2: z-near Framing Layers (responsive travel so mobile sees full stickers gliding smoothly outward) */
+            const isMobile = window.innerWidth <= 640;
+            const maxBlur = isMobile ? 2.6 : 7;
+            const blurPx = clampedHp > 0.12 ? Math.min(maxBlur, (clampedHp - 0.12) * (isMobile ? 4.2 : 9.5)) : 0;
             const filterVal = blurPx > 0.25 ? `blur(${blurPx.toFixed(1)}px)` : 'none';
-            const nearScale = 1 + clampedHp * 0.22;
+            const nearScale = 1 + clampedHp * (isMobile ? 0.1 : 0.22);
+            const xTravel = isMobile ? 64 : 185;
+            const yTravelL = isMobile ? 42 : 115;
+            const yTravelR = isMobile ? 48 : 135;
 
             if (nearL) {
               nearL.style.visibility = 'visible';
-              const lx = -clampedHp * 195 + px * 30;
-              const ly = -clampedHp * 120 + py * 22;
+              const lx = -clampedHp * xTravel + px * 30;
+              const ly = -clampedHp * yTravelL + py * 22;
               nearL.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0) scale(${nearScale.toFixed(3)})`;
               nearL.style.filter = filterVal;
             }
             if (nearR) {
               nearR.style.visibility = 'visible';
-              const rx = clampedHp * 195 + px * 32;
-              const ry = -clampedHp * 145 + py * 24;
+              const rx = clampedHp * xTravel + px * 32;
+              const ry = -clampedHp * yTravelR + py * 24;
               nearR.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) scale(${nearScale.toFixed(3)})`;
               nearR.style.filter = filterVal;
             }
