@@ -533,72 +533,6 @@
     }
     .promo-strip.unlocked .promo-fill { background: var(--color-success-solid); }
 
-    .top-utility-grid {
-      margin-top: 12px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: 12px;
-      align-items: stretch;
-    }
-    .trust-strip { display: flex; }
-    .trust-pill {
-      width: 100%;
-      background: var(--color-bg-surface);
-      border: 1px solid var(--color-border-subtle);
-      border-radius: var(--radius-card);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: var(--text-sm);
-      line-height: 1.35;
-      box-shadow: var(--shadow-card);
-    }
-    .trust-pill strong { display: block; font-size: 0.875rem; color: var(--color-text-primary); }
-    .trust-pill span { color: var(--color-text-secondary); }
-    .trust-ico {
-      width: 32px;
-      height: 32px;
-      border-radius: var(--radius-control);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .trust-ico.warranty { background: var(--color-success-soft); color: var(--color-success-text); }
-
-    .home-custom-cta {
-      background: var(--color-bg-surface);
-      border: 1px solid var(--color-border-subtle);
-      border-radius: var(--radius-card);
-      padding: 12px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 16px;
-      box-shadow: var(--shadow-card);
-    }
-    .home-custom-cta-main { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 220px; }
-    .home-custom-cta-ico {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--radius-control);
-      background: var(--color-accent-subtle);
-      border: 1px solid var(--color-accent-border);
-      color: var(--color-accent-text);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .home-custom-cta-title {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--color-text-primary);
-    }
-    .home-custom-cta-sub { font-size: var(--text-sm); color: var(--color-text-secondary); margin-top: 2px; }
-
     /* =====================================================================
        BUTTONS & SEGMENTED CONTROLS
        ===================================================================== */
@@ -883,47 +817,66 @@
       color: var(--color-text-secondary);
     }
     .catalog-active-pill { color: var(--color-accent-text); font-weight: 600; }
-    .cat-strip-track { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
-    .cat-tile {
-      min-width: 0;
+    .cat-strip-track {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      padding: 8px 12px 8px 8px;
-      border-radius: var(--radius-card);
+    }
+    .cat-tile {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
       background: var(--color-bg-surface);
       border: 1px solid var(--color-border-subtle);
       box-shadow: var(--shadow-card);
-      text-align: left;
-      transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+      color: var(--color-text-primary);
+      transition: transform 180ms var(--ease-tech), border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
     }
-    .cat-tile:hover { border-color: var(--color-border-strong); }
-    .cat-tile.active { border-color: var(--color-accent-solid); background: var(--color-accent-subtle); }
-    .cat-tile-thumb {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-control);
-      background: var(--color-bg-surface-alt);
-      border: 1px solid var(--color-border-subtle);
-      display: grid;
-      place-items: center;
-      padding: 4px;
-      flex-shrink: 0;
-      overflow: hidden;
+    .cat-tile:hover {
+      border-color: var(--color-accent-border);
+      background: var(--color-accent-subtle);
+      transform: translateY(-1px);
     }
-    .cat-tile-thumb img { width: 100%; height: 100%; object-fit: contain; }
-    .cat-tile-thumb--all {
-      background: var(--color-accent-solid);
+    .cat-tile.active {
       border-color: var(--color-accent-solid);
+      background: var(--color-accent-solid);
       color: var(--color-text-on-accent);
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 0.8125rem;
+      box-shadow: 0 6px 16px rgba(8, 82, 219, 0.22);
     }
-    .cat-tile-info { min-width: 0; }
-    .cat-tile-name { display: block; font-size: var(--text-sm); font-weight: 500; color: var(--color-text-primary); line-height: 1.2; overflow-wrap: anywhere; }
-    .cat-tile.active .cat-tile-name { color: var(--color-accent-text-strong); font-weight: 600; }
-    .cat-tile-count { display: block; font-size: 0.75rem; color: var(--color-text-muted); font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .cat-tile-name {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .cat-tile.active .cat-tile-name { color: var(--color-text-on-accent); font-weight: 600; }
+    .cat-tile-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--color-bg-subtle);
+      color: var(--color-text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+    }
+    .cat-tile:hover .cat-tile-count {
+      background: var(--color-accent-soft);
+      color: var(--color-accent-text-strong);
+    }
+    .cat-tile.active .cat-tile-count {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--color-text-on-accent);
+    }
 
     .feed-toolbar {
       display: flex;
@@ -1990,7 +1943,6 @@
       .hero-full { min-height: auto; padding: 24px 0 32px; }
       .hero-split { grid-template-columns: minmax(0, 1fr); gap: 24px; }
       .hero-promo-slot { max-width: none; }
-      .top-utility-grid { grid-template-columns: 1fr; }
       .custom-types-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .steps-grid { grid-template-columns: 1fr; }
       .b2b-card, .studio-card, .quickview-grid { grid-template-columns: minmax(0, 1fr); }
@@ -2017,15 +1969,13 @@
       .custom-type-media { width: 116px; aspect-ratio: auto; border-bottom: none; border-right: 1px solid var(--color-border-subtle); padding: 12px; flex-shrink: 0; }
       .custom-type-check { top: 8px; right: 8px; }
       .custom-type-body { padding: 12px; }
-      .home-custom-cta .btn { width: 100%; }
       .studio-cta-group { width: 100%; flex-direction: column; align-items: stretch; }
       .studio-cta-group .btn { width: 100%; }
       .vitrina-panel { padding: 16px 12px 12px; }
-      .cat-strip-track { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-      .cat-tile { flex-direction: column; align-items: center; text-align: center; padding: 8px 4px; gap: 4px; }
-      .cat-tile-thumb { width: 36px; height: 36px; }
-      .cat-tile-name { font-size: 0.75rem; }
-      .cat-tile-count { font-size: 0.6875rem; }
+      .cat-strip-track { gap: 6px; }
+      .cat-tile { padding: 7px 12px; gap: 6px; }
+      .cat-tile-name { font-size: 0.8125rem; }
+      .cat-tile-count { font-size: 0.6875rem; height: 18px; min-width: 20px; }
       .seg-group.filter-wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 4px; }
       .seg-group.filter-wrap .seg-item { white-space: normal; padding: 8px 4px; font-size: 0.75rem; line-height: 1.2; }
       .h-card { flex: 0 0 176px; }
@@ -2251,13 +2201,15 @@
     }
 
     /* =====================================================================
-       STICKY 3D PACK ASSEMBLY REEL (Obsidian Precision Tech Showcase)
+       STICKY 3D PACK ASSEMBLY REEL (Spacious Studio Showcase & Ordered HUD)
        ===================================================================== */
     .pack-reel-section {
       position: relative;
-      height: 270vh;
-      margin-top: 40px;
-      background: var(--tech-obsidian);
+      height: 290vh;
+      margin-top: 44px;
+      background:
+        radial-gradient(65% 50% at 32% 48%, rgba(8, 82, 219, 0.16) 0%, transparent 70%),
+        var(--tech-obsidian);
       color: var(--paper-0);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -2266,7 +2218,7 @@
       position: sticky;
       top: var(--header-h, 96px);
       height: calc(100dvh - var(--header-h, 96px));
-      min-height: 540px;
+      min-height: 580px;
       overflow: hidden;
       display: flex;
       align-items: stretch;
@@ -2278,47 +2230,51 @@
       z-index: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-      background-size: 40px 40px;
-      mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 35%, transparent 100%);
+        linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 84% 80% at 45% 50%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 84% 80% at 45% 50%, #000 30%, transparent 100%);
     }
     .pack-reel-glow {
       position: absolute;
-      inset: -15%;
+      inset: -12%;
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(38% 42% at 32% 48%, rgba(8, 82, 219, 0.28) 0%, transparent 72%),
-        radial-gradient(32% 38% at 68% 36%, rgba(6, 182, 212, 0.16) 0%, transparent 70%);
+        radial-gradient(42% 48% at 34% 50%, rgba(8, 82, 219, 0.3) 0%, transparent 70%),
+        radial-gradient(30% 38% at 64% 34%, rgba(6, 182, 212, 0.16) 0%, transparent 68%);
       will-change: transform, opacity;
     }
 
     .pack-reel-shell {
       position: relative;
       z-index: 2;
+      width: min(1320px, 100% - 32px);
+      margin-inline: auto;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding: 18px 0 18px;
-      gap: 12px;
+      gap: 16px;
       height: 100%;
     }
 
-    /* Top HUD */
+    /* Top HUD Bar */
     .pack-reel-hud-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px 16px;
+      gap: 10px 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .pack-reel-status-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
+      gap: 9px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -2329,125 +2285,96 @@
       border-radius: 50%;
       background: var(--tech-cyan);
       box-shadow: 0 0 10px var(--tech-cyan);
+      flex-shrink: 0;
     }
     .pack-reel-dot.is-live {
       background: #22c55e;
-      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.85);
     }
     .pack-reel-kicker {
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      color: #cbd5e1;
+      color: #dbe6f5;
     }
 
-    .pack-reel-steps {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px;
-      border-radius: var(--radius-control);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .pack-step-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: var(--radius-badge);
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: #94a3b8;
-      transition: background-color 180ms var(--ease-tech), color 180ms var(--ease-tech);
-    }
-    .pack-step-pill span {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      opacity: 0.75;
-    }
-    .pack-step-pill:hover { color: #ffffff; }
-    .pack-step-pill.active {
-      background: rgba(8, 82, 219, 0.88);
-      color: #ffffff;
-    }
-
-    /* Main Split: 3D Viewport + Live Telemetry Card */
+    /* Main Split: Generous 3D Stage Left + Clean Unified Control Panel Right */
     .pack-reel-main {
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+      grid-template-columns: minmax(0, 1.52fr) minmax(320px, 0.82fr);
       gap: 28px;
-      align-items: center;
+      align-items: stretch;
     }
 
     .pack-stage-viewport {
       position: relative;
       height: 100%;
-      min-height: 310px;
-      max-height: 460px;
-      border-radius: var(--radius-panel);
-      background: rgba(14, 21, 38, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      min-height: 380px;
+      max-height: 620px;
+      border-radius: 20px;
+      background:
+        radial-gradient(62% 58% at 50% 50%, rgba(18, 30, 56, 0.82) 0%, rgba(9, 14, 26, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 50px rgba(0, 0, 0, 0.34);
       display: grid;
       place-items: center;
-      perspective: 1100px;
+      perspective: 1300px;
       overflow: hidden;
     }
-
-    /* Corner registration crosshairs */
-    .reg-mark {
+    /* Subtle studio spotlight ring behind the 3D stack */
+    .pack-stage-viewport::before {
+      content: '';
       position: absolute;
-      width: 14px;
-      height: 14px;
+      width: min(74%, 440px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 1px dashed rgba(56, 189, 248, 0.14);
+      background: radial-gradient(circle, rgba(8, 82, 219, 0.14) 0%, transparent 68%);
       pointer-events: none;
-      opacity: 0.45;
     }
-    .reg-tl { top: 12px; left: 12px; border-top: 1.5px solid var(--tech-cyan); border-left: 1.5px solid var(--tech-cyan); }
-    .reg-tr { top: 12px; right: 12px; border-top: 1.5px solid var(--tech-cyan); border-right: 1.5px solid var(--tech-cyan); }
-    .reg-bl { bottom: 12px; left: 12px; border-bottom: 1.5px solid var(--tech-cyan); border-left: 1.5px solid var(--tech-cyan); }
-    .reg-br { bottom: 12px; right: 12px; border-bottom: 1.5px solid var(--tech-cyan); border-right: 1.5px solid var(--tech-cyan); }
 
     .pack-stage-3d {
       position: relative;
-      width: 230px;
-      height: 230px;
+      width: clamp(268px, 34vh, 336px);
+      height: clamp(268px, 34vh, 336px);
       transform-style: preserve-3d;
       will-change: transform;
     }
     .pack-base-shadow {
       position: absolute;
-      inset: 16px;
-      border-radius: 36px;
-      background: radial-gradient(circle, rgba(6, 182, 212, 0.28) 0%, rgba(8, 82, 219, 0.16) 45%, transparent 74%);
-      transform: translateZ(-36px) scale(1.18);
-      filter: blur(18px);
+      inset: 14px;
+      border-radius: 44px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, rgba(8, 82, 219, 0.18) 46%, transparent 74%);
+      transform: translateZ(-42px) scale(1.22);
+      filter: blur(22px);
       pointer-events: none;
       will-change: transform, opacity;
     }
     .pack-sleeve-frame {
       position: absolute;
-      inset: -14px;
-      border-radius: 26px;
-      border: 1.5px solid rgba(56, 189, 248, 0.55);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(6, 182, 212, 0.04) 55%, rgba(8, 82, 219, 0.12) 100%);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      inset: -16px;
+      border-radius: 30px;
+      border: 1.5px solid rgba(56, 189, 248, 0.58);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(6, 182, 212, 0.04) 52%, rgba(8, 82, 219, 0.14) 100%);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.3);
       pointer-events: none;
       opacity: 0;
-      transform: translateZ(60px) scale(1.12);
+      transform: translateZ(64px) scale(1.12);
       will-change: transform, opacity;
     }
     .pack-sleeve-seal {
       position: absolute;
-      top: 10px;
-      right: 12px;
-      padding: 3px 8px;
+      top: 12px;
+      right: 14px;
+      padding: 4px 10px;
       border-radius: var(--radius-badge);
-      background: rgba(8, 82, 219, 0.92);
+      background: rgba(8, 82, 219, 0.94);
       color: #ffffff;
       font-family: var(--font-mono);
-      font-size: 0.6875rem;
+      font-size: 0.72rem;
       font-weight: 500;
+      letter-spacing: 0.02em;
     }
 
     .pack-cards-layer {
@@ -2458,13 +2385,13 @@
     .pack-3d-sticker {
       position: absolute;
       inset: 0;
-      border-radius: 24px;
+      border-radius: 28px;
       background: #ffffff;
-      border: 3px solid #ffffff;
-      padding: 12px;
+      border: 4px solid #ffffff;
+      padding: 16px;
       display: grid;
       place-items: center;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.36);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.38);
       transform-style: preserve-3d;
       backface-visibility: hidden;
       will-change: transform, opacity, filter;
@@ -2474,15 +2401,15 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.38) 0%, transparent 45%, rgba(6, 182, 212, 0.14) 100%);
+      background: linear-gradient(128deg, rgba(255, 255, 255, 0.34) 0%, transparent 46%, rgba(6, 182, 212, 0.1) 100%);
       pointer-events: none;
     }
     .pack-3d-sticker.is-holo-layer::after {
-      background: linear-gradient(125deg, rgba(8, 82, 219, 0.2) 0%, rgba(255, 255, 255, 0.46) 44%, rgba(6, 182, 212, 0.24) 72%, rgba(168, 85, 247, 0.18) 100%);
+      background: linear-gradient(125deg, rgba(8, 82, 219, 0.2) 0%, rgba(255, 255, 255, 0.48) 44%, rgba(6, 182, 212, 0.24) 72%, rgba(168, 85, 247, 0.18) 100%);
     }
     .pack-3d-sticker.is-peeked {
       border-color: #38bdf8;
-      box-shadow: 0 24px 44px rgba(6, 182, 212, 0.34);
+      box-shadow: 0 28px 54px rgba(6, 182, 212, 0.38);
     }
     .pack-3d-sticker img {
       width: 100%;
@@ -2492,63 +2419,72 @@
     }
     .pack-3d-chip {
       position: absolute;
-      left: 8px;
-      bottom: 8px;
-      padding: 2px 7px;
-      border-radius: 6px;
+      left: 10px;
+      bottom: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
       background: rgba(10, 16, 32, 0.78);
       color: #f8fafc;
       font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      max-width: calc(100% - 16px);
+      font-size: 0.7rem;
+      max-width: calc(100% - 20px);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: opacity 220ms var(--ease-tech);
     }
 
     .pack-scroll-cue {
       position: absolute;
-      bottom: 12px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(7, 11, 20, 0.72);
+      background: rgba(7, 11, 20, 0.76);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #cbd5e1;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       white-space: nowrap;
       transition: opacity 220ms var(--ease-tech);
     }
     .pack-scroll-cue.is-hidden { opacity: 0; pointer-events: none; }
 
-    /* Right Telemetry & Order Summary */
+    /* Right Unified Control & Telemetry Panel */
     .pack-reel-info {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 16px;
       min-width: 0;
+      padding: 22px;
+      border-radius: 20px;
+      background: rgba(14, 21, 38, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      align-self: center;
     }
-    .pack-phase-readout {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: #38bdf8;
-      letter-spacing: 0.03em;
+    .pack-info-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
     .pack-reel-title {
-      font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+      font-size: clamp(1.375rem, 2.2vw, 1.9rem);
       color: #ffffff;
-      line-height: 1.08;
+      line-height: 1.1;
     }
     .pack-reel-desc {
-      font-size: 0.9rem;
-      color: #cbd5e1;
+      font-size: 0.875rem;
+      color: #b8c7dc;
       line-height: 1.48;
-      max-width: 46ch;
     }
+
     .pack-tech-specs {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2557,78 +2493,98 @@
     .pack-spec-chip {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
+      gap: 7px;
+      padding: 7px 10px;
       border-radius: var(--radius-control);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      color: #94a3b8;
-      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #8fa1b9;
+      font-size: 0.76rem;
       transition: background-color 200ms var(--ease-tech), border-color 200ms var(--ease-tech), color 200ms var(--ease-tech);
     }
     .pack-spec-chip .spec-idx {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: #38bdf8;
     }
     .pack-spec-chip.is-active {
-      background: rgba(8, 82, 219, 0.24);
-      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(8, 82, 219, 0.22);
+      border-color: rgba(56, 189, 248, 0.45);
       color: #ffffff;
     }
 
     .pack-order-card {
-      padding: 14px 16px;
-      border-radius: var(--radius-card);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
     .pack-order-metrics {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-card);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
     .pack-metric-label {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: #94a3b8;
     }
     .pack-metric-val {
       font-family: var(--font-display);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: #ffffff;
+      line-height: 1.2;
+      margin-top: 2px;
+      display: block;
     }
     .pack-order-note {
       font-size: 0.78rem;
       color: #94a3b8;
+      line-height: 1.38;
     }
     .pack-order-note.is-unlocked { color: #4ade80; }
     .pack-order-actions {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 8px;
     }
+    .pack-order-actions .btn {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 0.875rem;
+    }
     .btn-reel-ghost {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       color: #f8fafc;
     }
     .btn-reel-ghost:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.32);
     }
 
-    /* Bottom Strip: Interactive Chosen Sticker Thumbnails + Progress Rail */
+    /* Bottom Dock: Chosen Sticker Thumbnails + Progress Rail */
     .pack-reel-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(14, 21, 38, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .pack-thumbs-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
     }
     .pack-thumbs-strip {
       display: flex;
@@ -2636,7 +2592,7 @@
       gap: 8px;
       overflow-x: auto;
       scrollbar-width: none;
-      padding: 2px 0;
+      padding: 4px 2px;
       min-width: 0;
       flex: 1;
     }
@@ -2645,17 +2601,17 @@
       position: relative;
       width: 44px;
       height: 44px;
-      border-radius: var(--radius-control);
-      background: rgba(255, 255, 255, 0.94);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
       border: 2px solid transparent;
       padding: 4px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      transition: transform 160ms var(--ease-tech), border-color 160ms var(--ease-tech);
+      transition: transform 160ms var(--ease-tech), border-color 160ms var(--ease-tech), box-shadow 160ms var(--ease-tech);
     }
     .pack-thumb-btn:hover { transform: translateY(-2px); border-color: #38bdf8; }
-    .pack-thumb-btn.is-active { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35); }
+    .pack-thumb-btn.is-active { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28); }
     .pack-thumb-btn img { width: 100%; height: 100%; object-fit: contain; }
     .pack-thumb-qty {
       position: absolute;
@@ -2676,7 +2632,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      width: 170px;
+      width: 180px;
       flex-shrink: 0;
     }
     .pack-reel-progress-track {
@@ -2697,7 +2653,7 @@
     .pack-reel-pct {
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      color: #94a3b8;
+      color: #cbd5e1;
       width: 34px;
       text-align: right;
     }
@@ -2710,37 +2666,55 @@
     }
 
     @media (max-width: 959px) {
-      .pack-reel-section { height: 245vh; }
+      .pack-reel-section { height: 260vh; }
       .pack-reel-sticky {
         min-height: 0;
         height: calc(100dvh - var(--header-h, 88px) - var(--bottom-nav-h));
       }
+      .pack-reel-shell { padding: 12px 0 12px; gap: 10px; }
+      .pack-reel-hud-top { padding-bottom: 8px; }
       .pack-reel-main {
         grid-template-columns: minmax(0, 1fr);
-        gap: 14px;
-        align-content: center;
+        grid-template-rows: minmax(250px, 1.18fr) auto;
+        gap: 12px;
       }
       .pack-stage-viewport {
-        min-height: 220px;
-        max-height: 270px;
+        min-height: 250px;
+        max-height: none;
+        border-radius: 16px;
       }
-      .pack-stage-3d { width: 164px; height: 164px; }
+      .pack-stage-3d {
+        width: clamp(190px, 26vh, 232px);
+        height: clamp(190px, 26vh, 232px);
+      }
+      .pack-reel-info {
+        padding: 14px 16px;
+        gap: 10px;
+        border-radius: 16px;
+      }
       .pack-tech-specs { display: none; }
-      .pack-reel-desc { font-size: 0.82rem; }
-      .pack-reel-title { font-size: 1.35rem; }
-      .pack-order-card { padding: 10px 12px; gap: 8px; }
+      .pack-reel-desc { font-size: 0.8125rem; }
+      .pack-reel-title { font-size: 1.32rem; }
+      .pack-order-card { padding-top: 10px; gap: 8px; }
+      .pack-order-metrics { padding: 8px 10px; }
       .pack-metric-val { font-size: 1.05rem; }
-      .pack-order-actions .btn { flex: 1; padding: 10px 12px; font-size: 0.8125rem; }
+      .pack-order-actions { flex-direction: row; }
+      .pack-order-actions .btn { flex: 1; padding: 10px 10px; font-size: 0.8rem; }
     }
 
     @media (max-width: 640px) {
-      .pack-reel-shell { padding: 10px 0 10px; gap: 8px; }
-      .pack-reel-steps { width: 100%; justify-content: space-between; }
-      .pack-step-pill { flex: 1; justify-content: center; padding: 5px 4px; font-size: 0.7rem; }
-      .pack-stage-viewport { min-height: 196px; max-height: 230px; }
-      .pack-stage-3d { width: 146px; height: 146px; }
-      .pack-3d-sticker { border-radius: 18px; padding: 8px; }
-      .pack-reel-progress-wrap { width: 104px; }
+      .pack-reel-shell { width: calc(100% - 20px); padding: 10px 0 10px; gap: 8px; }
+      .pack-reel-main { grid-template-rows: minmax(228px, 1.15fr) auto; gap: 10px; }
+      .pack-stage-viewport { min-height: 228px; }
+      .pack-stage-3d {
+        width: clamp(172px, 24vh, 206px);
+        height: clamp(172px, 24vh, 206px);
+      }
+      .pack-3d-sticker { border-radius: 20px; border-width: 3px; padding: 10px; }
+      .pack-reel-info { padding: 12px 14px; gap: 8px; }
+      .pack-reel-desc { display: none; }
+      .pack-reel-footer { padding: 8px 10px; gap: 10px; }
+      .pack-reel-progress-wrap { width: 96px; }
       .pack-thumb-btn { width: 38px; height: 38px; }
     }
 
@@ -2758,7 +2732,6 @@
       .pack-reel-section { height: auto; }
       .pack-reel-sticky { position: relative; top: auto; height: auto; min-height: 0; padding: 24px 0; }
     }
-
   </style>
 </head>
 <body>
@@ -2846,7 +2819,7 @@
     </div>
   </section>
 
-  <!-- Brand Wash + Pack Progress + 6-Month Warranty Strip -->
+  <!-- Pack Progress Strip -->
   <div class="ml-top-wash">
     <div class="container">
       <div class="promo-strip" id="packBanner" data-sc-reveal>
@@ -2868,38 +2841,6 @@
           </button>
         </div>
       </div>
-
-      <div class="top-utility-grid">
-        <!-- 6-Month Warranty Strip -->
-        <div class="trust-strip" aria-label="Garantía">
-          <div class="trust-pill" data-sc-reveal>
-            <span class="trust-ico warranty">
-              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-            </span>
-            <div>
-              <strong>Garantía ZC 6 meses sin vueltas</strong>
-              <span>Si se despega o destiñe con agua o sol, te lo reimprimimos sin cargo</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Entry Banner to Dedicated Personalizados Tab -->
-        <div class="home-custom-cta" data-sc-reveal>
-          <div class="home-custom-cta-main">
-            <span class="home-custom-cta-ico">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-            </span>
-            <div>
-              <div class="home-custom-cta-title">¿Querés hacer stickers con tus diseños o logo?</div>
-              <div class="home-custom-cta-sub">Clásicos, holográficos, logos o pack mix</div>
-            </div>
-          </div>
-          <button type="button" class="btn btn-brand-pop btn-sm" data-action="go-custom">
-            <span>Personalizados</span>
-            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -2911,8 +2852,8 @@
           <div class="h-shelf-head">
             <div class="h-shelf-title-wrap">
               <div>
-                <h2 id="shelfPrimaryTitle">Destacados para mirar rápido</h2>
-                <p class="h-shelf-sub">Deslizá para ver favoritos, ofertas y packs</p>
+                <h2 id="shelfPrimaryTitle">Los más elegidos</h2>
+                <p class="h-shelf-sub">Favoritos de la tienda, ofertas activas y packs listos para sumar</p>
               </div>
             </div>
             <div class="h-shelf-controls">
@@ -2953,7 +2894,7 @@
       </div>
     </div>
 
-    <!-- Single Authoritative Visual Categories Grid (Zero duplication with header) -->
+    <!-- Clean Category Filter Pills -->
     <div class="catalog-cats-block" id="catalogCatsBlock">
       <div class="catalog-filter-label">
         <span>Elegí por categoría</span>
@@ -2992,29 +2933,18 @@
       <div class="pack-reel-grid-bg" aria-hidden="true"></div>
       <div class="pack-reel-glow" id="packReelGlow" aria-hidden="true"></div>
 
-      <div class="container pack-reel-shell">
+      <div class="pack-reel-shell">
         <!-- Top HUD Bar -->
         <div class="pack-reel-hud-top">
           <div class="pack-reel-status-wrap">
             <span class="pack-reel-dot" id="packReelDot"></span>
-            <span class="pack-reel-kicker" id="packReelModeTag">Vista previa · 5 modelos destacados</span>
-          </div>
-          <div class="pack-reel-steps" role="tablist" aria-label="Fases de armado del pack">
-            <button type="button" class="pack-step-pill active" data-action="reel-jump" data-phase="0.06"><span>01</span>Capas</button>
-            <button type="button" class="pack-step-pill" data-action="reel-jump" data-phase="0.44"><span>02</span>Reunir</button>
-            <button type="button" class="pack-step-pill" data-action="reel-jump" data-phase="0.76"><span>03</span>Apilar</button>
-            <button type="button" class="pack-step-pill" data-action="reel-jump" data-phase="0.96"><span>04</span>Tu pack</button>
+            <span class="pack-reel-kicker" id="packReelModeTag">Vista previa · 5 modelos</span>
           </div>
         </div>
 
-        <!-- Main Split Stage: 3D Isometric Stack Left + Telemetry & Checkout Right -->
+        <!-- Main Split Stage: Large 3D Studio Viewport Left + Clean Unified Panel Right -->
         <div class="pack-reel-main">
           <div class="pack-stage-viewport" id="packStageViewport">
-            <span class="reg-mark reg-tl" aria-hidden="true"></span>
-            <span class="reg-mark reg-tr" aria-hidden="true"></span>
-            <span class="reg-mark reg-bl" aria-hidden="true"></span>
-            <span class="reg-mark reg-br" aria-hidden="true"></span>
-
             <div class="pack-stage-3d" id="packStage3D">
               <div class="pack-base-shadow" id="packBaseShadow"></div>
               <div class="pack-sleeve-frame" id="packSleeveFrame" aria-hidden="true">
@@ -3029,10 +2959,11 @@
             </div>
           </div>
 
-          <div class="pack-reel-info">
-            <div class="pack-phase-readout tnum" id="packPhaseCode">FASE 01 / 04 · DESPLIEGUE EN CAPAS</div>
-            <h2 class="pack-reel-title" id="packReelTitle">Tus diseños en vista explotada</h2>
-            <p class="pack-reel-desc" id="packReelDesc">Cada sticker se imprime en vinilo troquelado con tintas resistentes al agua y sol. Deslizá para ver cómo se alinean y apilan en tu pack.</p>
+          <aside class="pack-reel-info">
+            <div class="pack-info-head">
+              <h2 class="pack-reel-title" id="packReelTitle">Tus diseños en vista explotada</h2>
+              <p class="pack-reel-desc" id="packReelDesc">Cada sticker se imprime en vinilo troquelado resistente al agua y sol. Deslizá para ver cómo se alinean y apilan en tu pack.</p>
+            </div>
 
             <div class="pack-tech-specs" id="packTechSpecs">
               <div class="pack-spec-chip" data-spec="0"><span class="spec-idx">01</span><span>Vinilo troquelado</span></div>
@@ -3058,12 +2989,14 @@
                 <button type="button" class="btn btn-reel-ghost" data-action="open-cart">Ver detalle en carrito</button>
               </div>
             </div>
-          </div>
+          </aside>
         </div>
 
-        <!-- Bottom Thumbnail Selector + Live Progress Rail -->
+        <!-- Bottom Dock: Interactive Chosen Sticker Thumbnails + Progress Rail -->
         <div class="pack-reel-footer">
-          <div class="pack-thumbs-strip" id="packThumbsStrip" aria-label="Stickers incluidos en el pack"></div>
+          <div class="pack-thumbs-wrap">
+            <div class="pack-thumbs-strip" id="packThumbsStrip" aria-label="Stickers incluidos en el pack"></div>
+          </div>
           <div class="pack-reel-progress-wrap">
             <div class="pack-reel-progress-track"><div class="pack-reel-progress-fill" id="packReelProgressFill"></div></div>
             <span class="pack-reel-pct tnum" id="packReelPct">0%</span>
@@ -3636,7 +3569,7 @@
     }
 
     const urlMgr = {
-      map: { catalog: [], shelf: [], catStrip: [], hero: [], adminHero: [], logos: [], adminCatalog: [], adminLogos: [], quickview: [], packReel: [] },
+      map: { catalog: [], shelf: [], hero: [], adminHero: [], logos: [], adminCatalog: [], adminLogos: [], quickview: [], packReel: [] },
       create(scope, blob) { const u = URL.createObjectURL(blob); (this.map[scope] ||= []).push(u); return u; },
       revoke(scope) { (this.map[scope] || []).forEach(u => URL.revokeObjectURL(u)); this.map[scope] = []; }
     };
@@ -4326,40 +4259,30 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       renderHero();
       renderHorizontalShowcases();
       urlMgr.revoke('catalog');
-      urlMgr.revoke('catStrip');
       const list = getProducts();
 
-      /* Single authoritative visual Category Cards inside #catalogo */
+      /* Clean, thumbnail-free Category Filter Pills inside #catalogo */
       const catCounts = new Map();
-      const catSample = new Map();
       list.forEach(p => {
         const c = p.category || 'Catálogo';
         catCounts.set(c, (catCounts.get(c) || 0) + 1);
-        if (!catSample.has(c)) catSample.set(c, p);
       });
       const catNames = Array.from(catCounts.keys());
       if (state.cat !== 'Todo' && !catCounts.has(state.cat)) state.cat = 'Todo';
 
       const catTiles = [
-        `<button class="cat-tile ${state.cat === 'Todo' ? 'active' : ''}" role="tab" data-action="select-cat" data-cat="Todo">
-          <span class="cat-tile-thumb cat-tile-thumb--all">ZC</span>
-          <span class="cat-tile-info">
-            <span class="cat-tile-name">Todo el catálogo</span>
-            <span class="cat-tile-count">${list.length} diseños</span>
-          </span>
+        `<button type="button" class="cat-tile ${state.cat === 'Todo' ? 'active' : ''}" role="tab" aria-selected="${state.cat === 'Todo'}" data-action="select-cat" data-cat="Todo">
+          <span class="cat-tile-name">Todo</span>
+          <span class="cat-tile-count">${list.length}</span>
         </button>`
       ];
       catNames.forEach(c => {
-        const sample = catSample.get(c);
-        const sampleImg = sample.blob ? urlMgr.create('catStrip', sample.blob) : (sample.src || sample.imgPath || '');
         const cnt = catCounts.get(c);
+        const isActive = state.cat === c;
         catTiles.push(`
-          <button class="cat-tile ${state.cat === c ? 'active' : ''}" role="tab" data-action="select-cat" data-cat="${esc(c)}">
-            <span class="cat-tile-thumb"><img src="${esc(sampleImg)}" alt="" loading="lazy" /></span>
-            <span class="cat-tile-info">
-              <span class="cat-tile-name">${esc(c)}</span>
-              <span class="cat-tile-count">${cnt} ${cnt === 1 ? 'diseño' : 'diseños'}</span>
-            </span>
+          <button type="button" class="cat-tile ${isActive ? 'active' : ''}" role="tab" aria-selected="${isActive}" data-action="select-cat" data-cat="${esc(c)}">
+            <span class="cat-tile-name">${esc(c)}</span>
+            <span class="cat-tile-count">${cnt}</span>
           </button>
         `);
       });
@@ -4758,6 +4681,20 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
     }
 
     /* Cart */
+    function computeCartTotals() {
+      const subtotal = state.cart.reduce((a, b) => a + (Number(b.price) || 0) * (Number(b.qty) || 0), 0);
+      const minPack = Math.max(2, Number(state.cfg.packMinQty) || 5);
+      const packPct = Math.max(0, Number(state.cfg.packDiscountPct) || 0);
+      const loose = state.cart.filter(i => i.kind === 'catalog');
+      const looseQty = loose.reduce((a, b) => a + (Number(b.qty) || 0), 0);
+      const looseSub = loose.reduce((a, b) => a + (Number(b.price) || 0) * (Number(b.qty) || 0), 0);
+      const packDisc = (packPct > 0 && looseQty >= minPack) ? Math.round(looseSub * (packPct / 100)) : 0;
+      const afterPack = Math.max(0, subtotal - packDisc);
+      const couponDisc = state.couponApplied ? Math.round(afterPack * ((Number(state.cfg.couponPct) || 0) / 100)) : 0;
+      const total = Math.max(0, afterPack - couponDisc);
+      return { subtotal, minPack, packPct, looseQty, looseSub, packDisc, couponDisc, total };
+    }
+
     function renderCart() {
       const count = state.cart.reduce((a, b) => a + b.qty, 0);
       ['#cartBadge', '#headerCartBadge'].forEach(sel => {
@@ -4769,19 +4706,12 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       renderPackProgress();
       syncCardQtyBadges();
 
-      const subtotal = state.cart.reduce((a, b) => a + b.price * b.qty, 0);
+      const { subtotal, minPack, packPct, looseQty, packDisc, couponDisc, total } = computeCartTotals();
       const minShip = state.cfg.freeShippingMin;
       $('#shippingFill').style.transform = `scaleX(${minShip > 0 ? Math.min(1, subtotal / minShip).toFixed(4) : 1})`;
       $('#shippingBarText').textContent = state.delivery === 'retiro'
         ? 'Retiro sin cargo en Punta Alta y Bahía Blanca'
         : (subtotal >= minShip ? 'Envío gratis desbloqueado' : `Te faltan ${ars(minShip - subtotal)} para envío gratis`);
-
-      const minPack = Math.max(2, Number(state.cfg.packMinQty) || 5);
-      const packPct = Math.max(0, Number(state.cfg.packDiscountPct) || 0);
-      const loose = state.cart.filter(i => i.kind === 'catalog');
-      const looseQty = loose.reduce((a, b) => a + b.qty, 0);
-      const looseSub = loose.reduce((a, b) => a + b.price * b.qty, 0);
-      const packDisc = (packPct > 0 && looseQty >= minPack) ? Math.round(looseSub * (packPct / 100)) : 0;
 
       const pill = $('#cartPackPill');
       pill.classList.toggle('hidden', packPct <= 0);
@@ -4813,14 +4743,12 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         `).join('');
       }
 
-      const afterPack = Math.max(0, subtotal - packDisc);
-      const couponDisc = state.couponApplied ? Math.round(afterPack * (state.cfg.couponPct / 100)) : 0;
       $('#cartSubtotal').textContent = ars(subtotal);
       $('#cartPackDiscRow').classList.toggle('hidden', !packDisc);
       $('#cartPackDiscVal').textContent = '-' + ars(packDisc);
       $('#cartCouponRow').classList.toggle('hidden', !couponDisc);
       $('#cartCouponVal').textContent = '-' + ars(couponDisc);
-      $('#cartTotal').textContent = ars(Math.max(0, afterPack - couponDisc));
+      $('#cartTotal').textContent = ars(total);
       $$('[data-action="set-delivery"]').forEach(el => el.classList.toggle('active', el.dataset.delivery === state.delivery));
       if (typeof scrollcraft !== 'undefined') scrollcraft.rebuildPackReel();
     }
@@ -5226,16 +5154,6 @@ Ahora te paso mis archivos por acá.`);
         closeOverlays();
         switchView('home', { scrollTarget: 'packReelSection' });
       }
-      else if (act === 'reel-jump') {
-        const sec = $('#packReelSection');
-        const targetP = Math.max(0, Math.min(1, parseFloat(btn.dataset.phase || '0')));
-        if (sec) {
-          const hdrH = $('#top')?.offsetHeight || 96;
-          const totalTravel = Math.max(1, sec.offsetHeight - (window.innerHeight - hdrH));
-          const secTop = sec.getBoundingClientRect().top + window.scrollY - hdrH;
-          window.scrollTo({ top: Math.round(secTop + targetP * totalTravel), behavior: 'smooth' });
-        }
-      }
       else if (act === 'reel-peek') {
         const idx = Number(btn.dataset.idx);
         if (typeof scrollcraft !== 'undefined') scrollcraft.togglePeek(idx);
@@ -5566,11 +5484,24 @@ Ahora te paso mis archivos por acá.`);
         const hasCart = state.cart.length > 0;
 
         if (!hasCart) {
-          /* Live demo preview with 5 featured catalog items until user picks their own */
+          /* Live demo preview with 5 catalog items and real calculated total until user picks their own */
           const demo = products.filter(p => !isProductFullySoldOut(p)).slice(0, 5);
+          const minPack = Math.max(2, Number(state.cfg.packMinQty) || 5);
+          const packPct = Math.max(0, Number(state.cfg.packDiscountPct) || 0);
+          const demoPriced = demo.map(p => ({
+            isCombo: Boolean(p.isCombo),
+            price: sizePrice(p, getAvailableSize(p, state.cardSizes[p.id] || 7))
+          }));
+          const demoSub = demoPriced.reduce((a, b) => a + b.price, 0);
+          const demoLoose = demoPriced.filter(x => !x.isCombo);
+          const demoDisc = (packPct > 0 && demoLoose.length >= minPack)
+            ? Math.round(demoLoose.reduce((a, b) => a + b.price, 0) * (packPct / 100))
+            : 0;
+          const estimatedTotal = Math.max(0, demoSub - demoDisc);
           return {
             isLive: false,
             totalUnits: demo.length,
+            estimatedTotal,
             uniqueItems: demo.map(p => ({
               name: p.name,
               qty: 1,
@@ -5586,7 +5517,8 @@ Ahora te paso mis archivos por acá.`);
           };
         }
 
-        const totalUnits = state.cart.reduce((a, b) => a + b.qty, 0);
+        const totalUnits = state.cart.reduce((a, b) => a + (Number(b.qty) || 0), 0);
+        const { total: estimatedTotal } = computeCartTotals();
         const uniqueItems = state.cart.map(c => {
           const prod = c.productId ? byId.get(c.productId) : null;
           const img = (prod && prod.blob) ? urlMgr.create('packReel', prod.blob) : (c.thumb || (prod ? (prod.src || prod.imgPath || '') : ''));
@@ -5622,27 +5554,10 @@ Ahora te paso mis archivos por acá.`);
           }
         }
 
-        return { isLive: true, totalUnits, uniqueItems, physicalStack: expanded };
+        return { isLive: true, totalUnits, estimatedTotal, uniqueItems, physicalStack: expanded };
       }
 
-      function rebuildPackReel() {
-        const layer = $('#packCardsLayer');
-        const thumbsEl = $('#packThumbsStrip');
-        if (!layer || !thumbsEl) return;
-
-        const sig = JSON.stringify(state.cart.map(c => [c.key, c.qty])) + '|' + state.localProducts.length + '|' + state.delivery + '|' + state.couponApplied;
-        if (sig === lastSignature && layer.children.length) {
-          schedule();
-          return;
-        }
-        lastSignature = sig;
-        peekIdx = -1;
-
-        urlMgr.revoke('packReel');
-        const data = getChosenPackModels();
-        stackModels = data.physicalStack;
-
-        /* Update HUD header & order summary */
+      function syncPackSummaryMetrics(data) {
         const dot = $('#packReelDot');
         if (dot) dot.classList.toggle('is-live', data.isLive);
         if ($('#packReelModeTag')) {
@@ -5656,13 +5571,11 @@ Ahora te paso mis archivos por acá.`);
             : `${data.totalUnits} diseños demo`;
         }
         if ($('#packReelTotal')) {
-          $('#packReelTotal').textContent = data.isLive ? ($('#cartTotal')?.textContent || '$0') : 'Elegí tus diseños';
+          $('#packReelTotal').textContent = ars(data.estimatedTotal);
         }
         const noteEl = $('#packReelDiscountNote');
         if (noteEl) {
-          const minPack = Math.max(2, Number(state.cfg.packMinQty) || 5);
-          const packPct = Math.max(0, Number(state.cfg.packDiscountPct) || 0);
-          const looseQty = state.cart.filter(i => i.kind === 'catalog').reduce((a, b) => a + b.qty, 0);
+          const { minPack, packPct, looseQty } = computeCartTotals();
           const unlocked = data.isLive && packPct > 0 && looseQty >= minPack;
           noteEl.classList.toggle('is-unlocked', unlocked);
           if (unlocked) {
@@ -5678,6 +5591,29 @@ Ahora te paso mis archivos por acá.`);
         if (primaryBtn) {
           primaryBtn.textContent = data.isLive ? 'Finalizar pedido por WhatsApp' : 'Elegir mis stickers del catálogo';
         }
+      }
+
+      function rebuildPackReel() {
+        const layer = $('#packCardsLayer');
+        const thumbsEl = $('#packThumbsStrip');
+        if (!layer || !thumbsEl) return;
+
+        const sig = JSON.stringify(state.cart.map(c => [c.key, c.qty, c.price])) + '|' + state.localProducts.length + '|' + state.delivery + '|' + state.couponApplied + '|' + state.cfg.packMinQty + '|' + state.cfg.packDiscountPct + '|' + state.cfg.couponPct;
+        if (sig === lastSignature && layer.children.length) {
+          if (state.cart.length) {
+            const { total } = computeCartTotals();
+            if ($('#packReelTotal')) $('#packReelTotal').textContent = ars(total);
+          }
+          schedule();
+          return;
+        }
+        lastSignature = sig;
+        peekIdx = -1;
+
+        urlMgr.revoke('packReel');
+        const data = getChosenPackModels();
+        stackModels = data.physicalStack;
+        syncPackSummaryMetrics(data);
 
         /* Build 3D Sticker DOM Nodes (strict bottom-to-top Z order prevents clipping) */
         const n = stackModels.length;
@@ -5698,7 +5634,7 @@ Ahora te paso mis archivos por acá.`);
 
         /* Build interactive bottom thumbnail strip */
         thumbsEl.innerHTML = data.uniqueItems.map((it, uIdx) => `
-          <button type="button" class="pack-thumb-btn" data-action="reel-peek" data-idx="${uIdx}" title="Destacar ${esc(it.name)}">
+          <button type="button" class="pack-thumb-btn" data-action="reel-peek" data-idx="${uIdx}" title="Ver ${esc(it.name)}">
             <img src="${esc(it.img)}" alt="${esc(it.name)}" />
             ${it.qty > 1 ? `<span class="pack-thumb-qty">×${it.qty}</span>` : ''}
           </button>
@@ -5738,7 +5674,7 @@ Ahora te paso mis archivos por acá.`);
         /* 3D Camera Orbit: Isometric (52deg / -28deg) -> Front Showcase (14deg / 0deg) */
         const camRotX = lerp(52, 14, stackT);
         const camRotZ = lerp(-26, 0, stackT);
-        const camScale = lerp(0.92, 1.04, stackT);
+        const camScale = lerp(0.94, 1.06, stackT);
         stage3d.style.transform = `rotateX(${camRotX.toFixed(2)}deg) rotateZ(${camRotZ.toFixed(2)}deg) scale(${camScale.toFixed(3)})`;
 
         if (glow) {
@@ -5753,12 +5689,13 @@ Ahora te paso mis archivos por acá.`);
         }
         if (cue) cue.classList.toggle('is-hidden', p > 0.14);
 
-        /* Monotonic Z spacing: starts floating cleanly apart, compresses to 3.5px physical vinyl contact */
-        const floatGap = isMobile ? 22 : 34;
-        const stackGap = isMobile ? 3 : 4;
+        /* Generous monotonic Z spacing & fan spread scaled for larger 3D studio stage */
+        const isTablet = window.innerWidth <= 959;
+        const floatGap = isMobile ? 24 : (isTablet ? 30 : 42);
+        const stackGap = isMobile ? 3.5 : 4.5;
         const zGap = lerp(floatGap, stackGap, stackT);
-        const spreadX = isMobile ? 76 : 148;
-        const spreadY = isMobile ? 42 : 68;
+        const spreadX = isMobile ? 86 : (isTablet ? 128 : 196);
+        const spreadY = isMobile ? 42 : (isTablet ? 58 : 78);
 
         cards.forEach((el, i) => {
           const fan = parseFloat(el.dataset.fan || '0');
@@ -5794,7 +5731,13 @@ Ahora te paso mis archivos por acá.`);
 
           el.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, ${curZ.toFixed(1)}px) rotate(${curRot.toFixed(2)}deg) scale(${curScale.toFixed(3)})`;
           el.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
-          el.style.opacity = String(lerp(0.82, 1, localGather).toFixed(3));
+          el.style.opacity = String(lerp(0.84, 1, localGather).toFixed(3));
+          const chip = el.querySelector('.pack-3d-chip');
+          if (chip) {
+            const isTop = i === n - 1;
+            const showChip = isPeeked ? 1 : (isTop ? 0.92 : Math.max(0, 1 - stackT * 1.45));
+            chip.style.opacity = showChip.toFixed(2);
+          }
         });
 
         /* Translucent Protective Pack Sleeve arrives cleanly at Phase 4 */
@@ -5812,32 +5755,26 @@ Ahora te paso mis archivos por acá.`);
 
         const phases = [
           {
-            code: 'FASE 01 / 04 · DESPLIEGUE EN CAPAS',
             title: 'Tus diseños en vista explotada',
             desc: 'Cada sticker se fabrica en vinilo troquelado resistente al agua y sol. Deslizá para ver cómo convergen tus modelos.'
           },
           {
-            code: 'FASE 02 / 04 · ALINEACIÓN DE PRECISIÓN',
             title: 'Reuniendo tus stickers elegidos',
             desc: 'Cada modelo entra en foco y se alinea sin superposiciones antes de armar tu pack personalizado.'
           },
           {
-            code: 'FASE 03 / 04 · APILADO FÍSICO',
             title: 'Uno arriba del otro, listo para salir',
             desc: 'Los stickers se posicionan en contacto real formando tu mazo físico, exactamente con los modelos que elegiste.'
           },
           {
-            code: 'FASE 04 / 04 · PACK CONFIRMADO',
             title: 'Tu pack de ZC Vinilos está listo',
-            desc: 'Tocá cualquier miniatura abajo para destacar un diseño, revisá tu descuento pack y confirmá por WhatsApp.'
+            desc: 'Tocá cualquier miniatura abajo para verla al frente, revisá tu descuento pack y confirmá por WhatsApp.'
           }
         ];
         const ph = phases[phaseIdx];
-        if ($('#packPhaseCode')) $('#packPhaseCode').textContent = ph.code;
         if ($('#packReelTitle')) $('#packReelTitle').textContent = ph.title;
         if ($('#packReelDesc')) $('#packReelDesc').textContent = ph.desc;
 
-        $$('.pack-step-pill').forEach((pill, i) => pill.classList.toggle('active', i === phaseIdx));
         $$('.pack-spec-chip').forEach((chip, i) => chip.classList.toggle('is-active', i <= phaseIdx));
 
         if ($('#packReelProgressFill')) $('#packReelProgressFill').style.transform = `scaleX(${p.toFixed(4)})`;
