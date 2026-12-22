@@ -563,12 +563,11 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-family: var(--font-mono);
-      font-size: clamp(0.74rem, 1.15vw, 0.82rem);
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 1.65vw, 1.15rem);
       font-weight: 600;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: var(--tech-cyan);
+      letter-spacing: -0.015em;
+      color: oklch(0.74 0.165 256);
     }
     .hero-promo-desc {
       color: oklch(0.968 0.008 260);
@@ -1070,17 +1069,7 @@
     }
     .toolbar-right { display: flex; align-items: center; gap: 12px; }
     .results-count { font-size: var(--text-sm); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
-    .sort-select {
-      height: 36px;
-      padding: 0 12px;
-      border-radius: var(--radius-control);
-      border: 1px solid var(--color-border-strong);
-      background: var(--color-bg-surface);
-      color: var(--color-text-primary);
-      font-size: var(--text-sm);
-      font-weight: 500;
-      outline: none;
-    }
+
 
     /* Uniform 4 / 3 / 2 CSS Grid */
     .catalog-grid {
@@ -1285,6 +1274,7 @@
       text-align: center;
     }
     .feed-more { margin: 24px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .feed-more-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
 
     /* =====================================================================
        SECONDARY SECTIONS (B2B, STATIC CLIENTS, FAQ, FOOTER)
@@ -3446,24 +3436,7 @@
       background: var(--color-bg-subtle-hover);
       border-color: var(--color-accent-solid);
     }
-    .pack-jump-checkout-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: var(--radius-control);
-      background: var(--color-accent-subtle);
-      border: 1px solid var(--color-accent-border);
-      color: var(--color-accent-text-strong);
-      font-size: var(--text-sm);
-      font-weight: 500;
-      transition: background-color 160ms var(--ease-tech), border-color 160ms var(--ease-tech), color 160ms var(--ease-tech);
-    }
-    .pack-jump-checkout-btn:hover {
-      background: var(--color-accent-solid);
-      border-color: var(--color-accent-solid);
-      color: var(--color-text-on-accent);
-    }
+
 
     /* Checkout Detail Section right below the 3D Pack Scroll */
     .cart-checkout-section {
@@ -3534,10 +3507,7 @@
       .cart-checkout-summary {
         padding: 16px;
       }
-      .pack-jump-checkout-btn {
-        padding: 8px 12px;
-        font-size: 0.78rem;
-      }
+
     }
 
     /* =====================================================================
@@ -4014,9 +3984,9 @@
         <div class="ml-loc-right">
           <a href="#/jugar" class="ml-loc-arcade" id="headerArcadePill" data-action="go-game">
             <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>
-            <span>Jugá y ganá stickers</span>
+            <span>Jugá y ganá</span>
           </a>
-          <span class="ml-loc-ship tnum" id="headerShippingText">Envío gratis desde $35.000</span>
+          <span class="ml-loc-ship" id="headerShippingText">Envío gratis a revendedores</span>
         </div>
       </div>
     </div>
@@ -4037,8 +4007,8 @@
       <div class="hero-copy">
         <h1 class="hero-title" id="heroTitleText">Stickers que se bancan todo</h1>
         <p class="hero-promo-slot" id="heroPromoSlot">
-          <span class="hero-promo-title" id="heroPromoTitle">Directo de producción · El precio más bajo</span>
-          <span class="hero-promo-desc" id="heroPromoDesc">Priorizamos la venta personalizada y el control pieza por pieza por sobre la venta masiva.</span>
+          <span class="hero-promo-title" id="heroPromoTitle">El precio más bajo a la más alta calidad</span>
+          <span class="hero-promo-desc" id="heroPromoDesc">Buscamos clientes, no ventas</span>
         </p>
         <p class="hero-sub" id="heroSubText">Clásicos y holográficos resistentes al agua y al sol, con garantía de 6 meses y envíos a todo el país.</p>
       </div>
@@ -4108,8 +4078,7 @@
   <main class="container" id="catalogo">
     <div class="catalog-section-head" data-sc-reveal>
       <div>
-        <h2>Catálogo completo</h2>
-        <p class="catalog-section-sub">Elegí una categoría y combiná con ofertas, novedades o acabados</p>
+        <h2>Catálogo</h2>
       </div>
     </div>
 
@@ -4127,19 +4096,20 @@
       <div class="toolbar-right">
         <span class="results-count" id="catalogCount"></span>
         <button class="text-link hidden" id="clearFiltersBtn" data-action="clear-filters">Limpiar</button>
-        <select class="sort-select" id="catalogSort" aria-label="Ordenar productos">
-          <option value="featured">Destacados</option>
-          <option value="price_asc">Menor precio</option>
-          <option value="price_desc">Mayor precio</option>
-        </select>
       </div>
     </div>
 
     <div class="catalog-grid" id="catalogGrid"></div>
 
     <div class="feed-more hidden" id="catalogLoadMoreWrap">
-      <button class="btn btn-outline btn-sm" data-action="load-more">Mostrar más diseños</button>
-      <span class="results-count" id="catalogLoadMoreInfo"></span>
+      <div class="feed-more-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="loadMoreBtn" data-action="load-more">Mostrar más diseños</button>
+        <button type="button" class="btn btn-outline btn-sm" id="backToCatsBtn" data-action="scroll-catalog-cats">
+          <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          <span>Volver a categorías</span>
+        </button>
+      </div>
+      <span class="results-count hidden" id="catalogLoadMoreInfo"></span>
     </div>
   </main>
 
@@ -4534,10 +4504,6 @@
             </button>
             <span class="pack-reel-kicker" id="packReelModeTag">Vista previa · 5 modelos</span>
           </div>
-          <button type="button" class="pack-jump-checkout-btn" data-action="scroll-cart-detail">
-            <span>Ver detalle y total</span>
-            <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-          </button>
         </div>
 
         <!-- Full-Width 3D Visualization Stage -->
@@ -4569,10 +4535,8 @@
         <div class="cart-checkout-head">
           <div>
             <h1 id="cartTitle">Detalle de tu carrito</h1>
-            <p class="section-sub">Revisá tus stickers, aplicá un cupón y confirmá tu pedido por WhatsApp</p>
           </div>
           <div class="cart-checkout-head-actions">
-            <button type="button" class="btn btn-outline btn-sm" data-action="scroll-pack-top">Ver armado 3D ↑</button>
             <button type="button" class="btn btn-outline btn-sm" data-action="go-home-section" data-target="catalogo">Seguir sumando stickers</button>
           </div>
         </div>
@@ -4603,7 +4567,7 @@
             <div class="tot-line tot-line--success hidden" id="cartPackDiscRow"><span>Descuento pack</span><strong id="cartPackDiscVal">-$0</strong></div>
             <div class="tot-line tot-line--promo hidden" id="cartCouponRow"><span>Cupón</span><strong id="cartCouponVal">-$0</strong></div>
             <div class="tot-line grand"><span>Total</span><span id="cartTotal">$0</span></div>
-            <button class="btn btn-wa cart-checkout-btn" data-action="checkout-wa">Finalizar pedido por WhatsApp</button>
+            <button class="btn btn-wa cart-checkout-btn" data-action="checkout-wa">Finalizar pedido</button>
           </aside>
         </div>
       </div>
@@ -4686,8 +4650,8 @@
           <button class="more-item" data-action="go-custom"><span>Stickers personalizados</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           <a class="more-item" href="#packEmprendedor" data-action="go-home-section" data-target="packEmprendedor"><span>Pack emprendedor ×100 ($500 c/u)</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <button class="more-item" data-action="open-cart"><span>Tu carrito y pack 3D</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-          <button class="more-item" data-action="go-game"><span>ZC Arcade · Jugá y ganá stickers</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-          <a class="more-item" href="#catalogo" data-action="go-home-section" data-target="catalogo"><span>Catálogo completo</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <button class="more-item" data-action="go-game"><span>ZC Arcade · Jugá y ganá</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          <a class="more-item" href="#catalogo" data-action="go-home-section" data-target="catalogo"><span>Catálogo</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <a class="more-item" href="#emprendedores" data-action="go-home-section" data-target="emprendedores"><span>Emprendedores y revendedores</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <a class="more-item" href="#clientes" data-action="go-home-section" data-target="clientes"><span>Negocios que confían</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <a class="more-item" href="#faq" data-action="go-home-section" data-target="faq"><span>Garantía y dudas</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -4781,8 +4745,8 @@
             <div class="form-group"><label for="cfgAdd10">Upgrade 10 cm (+$ fijo)</label><input type="number" id="cfgAdd10" min="0" step="100" /></div>
             <div class="form-group"><label for="cfgHeroTitle">Título portada principal</label><input type="text" id="cfgHeroTitle" /></div>
             <div class="form-group"><label for="cfgHeroSub">Subtítulo portada principal</label><input type="text" id="cfgHeroSub" /></div>
-            <div class="form-group"><label for="cfgPromoTitle">Propuesta de marca en portada (vacío para ocultar)</label><input type="text" id="cfgPromoTitle" placeholder="Ej: Directo de producción · El precio más bajo" /></div>
-            <div class="form-group"><label for="cfgPromoDesc">Detalle de marca en portada</label><input type="text" id="cfgPromoDesc" placeholder="Ej: Priorizamos la venta personalizada sobre la venta masiva" /></div>
+            <div class="form-group"><label for="cfgPromoTitle">Propuesta de marca en portada (vacío para ocultar)</label><input type="text" id="cfgPromoTitle" placeholder="Ej: El precio más bajo a la más alta calidad" /></div>
+            <div class="form-group"><label for="cfgPromoDesc">Detalle de marca en portada</label><input type="text" id="cfgPromoDesc" placeholder="Ej: Buscamos clientes, no ventas" /></div>
             <div class="form-group"><label for="cfgArcadeMin">Juego ZC Arcade: compra mínima para regalo ($ ARS)</label><input type="number" id="cfgArcadeMin" min="0" step="500" /></div>
           </div>
           <div class="hero-admin-box">
@@ -4935,8 +4899,8 @@
       hours: 'Lun a vie 9:00 a 19:00, sáb 10:00 a 13:00',
       heroTitle: 'Stickers que se bancan todo',
       heroSub: 'Clásicos y holográficos resistentes al agua y al sol, con garantía de 6 meses y envíos a todo el país',
-      promoTitle: 'Directo de producción · El precio más bajo',
-      promoDesc: 'Priorizamos la venta personalizada y el control pieza por pieza por sobre la venta masiva.',
+      promoTitle: 'El precio más bajo a la más alta calidad',
+      promoDesc: 'Buscamos clientes, no ventas',
       arcadeMinOrder: 5000,
       geminiKey: ''
     };
@@ -5020,7 +4984,6 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       pendingHeroSlot: 1,
       cat: 'Todo',
       materialFilter: 'Todos',
-      sort: 'featured',
       search: '',
       visibleCount: PAGE_SIZE,
       cardSizes: {},
@@ -5135,7 +5098,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
     }
 
     function renderMeta() {
-      $('#headerShippingText').textContent = `Envío gratis desde ${ars(state.cfg.freeShippingMin)}`;
+      $('#headerShippingText').textContent = 'Envío gratis a revendedores';
       $('#chatModeLabel').textContent = state.cfg.geminiKey ? 'Modo IA Gemini (local)' : 'Modo local offline (.txt)';
       const cleanPhone = String(state.cfg.whatsapp || '5492932550744').replace(/^549/, '');
       const fmt = cleanPhone.length === 10 ? `${cleanPhone.slice(0,4)}-${cleanPhone.slice(4)}` : cleanPhone;
@@ -5536,9 +5499,6 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         return true;
       });
 
-      if (state.sort === 'price_asc') filtered = [...filtered].sort((a, b) => sizePrice(a, getAvailableSize(a, state.cardSizes[a.id] || 7)) - sizePrice(b, getAvailableSize(b, state.cardSizes[b.id] || 7)));
-      else if (state.sort === 'price_desc') filtered = [...filtered].sort((a, b) => sizePrice(b, getAvailableSize(b, state.cardSizes[b.id] || 7)) - sizePrice(a, getAvailableSize(a, state.cardSizes[a.id] || 7)));
-
       const hasFilters = state.cat !== 'Todo' || state.materialFilter !== 'Todos' || Boolean(q);
       $('#clearFiltersBtn').classList.toggle('hidden', !hasFilters);
       $('#catalogCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'diseño' : 'diseños'}`;
@@ -5557,8 +5517,13 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       });
 
       const rem = filtered.length - slice.length;
-      $('#catalogLoadMoreWrap').classList.toggle('hidden', rem <= 0);
-      if (rem > 0) $('#catalogLoadMoreInfo').textContent = `Mostrando ${slice.length} de ${filtered.length} diseños`;
+      $('#catalogLoadMoreWrap').classList.remove('hidden');
+      $('#loadMoreBtn')?.classList.toggle('hidden', rem <= 0);
+      const moreInfo = $('#catalogLoadMoreInfo');
+      if (moreInfo) {
+        moreInfo.classList.toggle('hidden', rem <= 0);
+        if (rem > 0) moreInfo.textContent = `Mostrando ${slice.length} de ${filtered.length} diseños`;
+      }
       if (typeof scrollcraft !== 'undefined') { scrollcraft.observeReveals(); scrollcraft.rebuildPackReel(); }
       if (window.zcStack3D) window.zcStack3D.refreshStickers();
     }
@@ -6478,9 +6443,9 @@ Ahora te paso mis archivos por acá.`);
         e.preventDefault();
         $('#cartCheckoutSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-      else if (act === 'scroll-pack-top') {
+      else if (act === 'scroll-catalog-cats') {
         e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        ($('#catalogo') || $('#catalogCatsBlock'))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
 
@@ -6732,7 +6697,6 @@ Ahora te paso mis archivos por acá.`);
       }
     });
 
-    $('#catalogSort').addEventListener('change', e => { state.sort = e.target.value; renderCatalog(); });
     $('#studioSizeRange').addEventListener('input', e => {
       state.studio.size = Number(e.target.value);
       updateStudio();
@@ -6948,7 +6912,7 @@ Ahora te paso mis archivos por acá.`);
         if (cueText) {
           cueText.textContent = clamped >= 0.96
             ? 'Pack listo · Bajá para ver el detalle'
-            : (clamped >= 0.55 ? 'Apilando tus stickers...' : 'Armando tu pack...');
+            : (clamped >= 0.72 ? 'Sellando tu bolsita...' : (clamped >= 0.44 ? 'Guardando en la bolsita...' : (clamped >= 0.18 ? 'Apilando tus stickers...' : 'Armando tu pack...')));
         }
         if ($('#packReelProgressFill')) $('#packReelProgressFill').style.transform = `scaleX(${clamped.toFixed(4)})`;
         if ($('#packReelPct')) $('#packReelPct').textContent = `${Math.round(clamped * 100)}%`;
@@ -7138,7 +7102,8 @@ Ahora te paso mis archivos por acá.`);
         const c = JSON.parse(lsGet('zc_config') || 'null');
         if (c) {
           state.cfg = { ...DEFAULT_CFG, ...c };
-          if (String(state.cfg.promoTitle || '').trim() === 'Promo Pack 15% OFF') {
+          const cachedTitle = String(state.cfg.promoTitle || '').trim();
+          if (cachedTitle === 'Promo Pack 15% OFF' || cachedTitle === 'Directo de producción · El precio más bajo') {
             state.cfg.promoTitle = DEFAULT_CFG.promoTitle;
             state.cfg.promoDesc = DEFAULT_CFG.promoDesc;
             saveCfg();
@@ -7572,7 +7537,7 @@ Ahora te paso mis archivos por acá.`);
     keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.camera.near = 1;
     keyLight.shadow.camera.far = 30;
-    const dSh = 6.2;
+    const dSh = 7.4;
     keyLight.shadow.camera.left = -dSh;
     keyLight.shadow.camera.right = dSh;
     keyLight.shadow.camera.top = dSh;
@@ -7589,77 +7554,555 @@ Ahora te paso mis archivos por acá.`);
     cobaltRim.position.set(4.5, 3.2, -3.8);
     packScene.add(cobaltRim);
 
-    /* Cool-Stone Architectural Pedestal Disc (makes white die-cut edges & shadows pop cleanly) */
-    const discBase = new THREE.Mesh(
-      new THREE.CylinderGeometry(3.05, 3.22, 0.16, 48),
-      new THREE.MeshStandardMaterial({ color: 0xdce4f0, roughness: 0.68, metalness: 0.04 })
+    /* Continuous Shadow-Catching Studio Floor + Sleek Pedestal Pad */
+    const shadowFloorGeo = new THREE.PlaneGeometry(24, 24);
+    shadowFloorGeo.rotateX(-Math.PI / 2);
+    const shadowFloor = new THREE.Mesh(
+      shadowFloorGeo,
+      new THREE.ShadowMaterial({ opacity: 0.12 })
     );
-    discBase.position.y = -0.105;
+    shadowFloor.position.y = -0.004;
+    shadowFloor.receiveShadow = true;
+    packScene.add(shadowFloor);
+
+    /* High-Contrast Matte Dark Slate Studio Mat (makes clear cellophane seams, sheen & white die-cut edges pop) */
+    function createStudioTableTex() {
+      const S = 512;
+      const cv = document.createElement('canvas');
+      cv.width = S; cv.height = S;
+      const c = cv.getContext('2d');
+
+      const rad = c.createRadialGradient(S * 0.5, S * 0.48, S * 0.06, S * 0.5, S * 0.5, S * 0.5);
+      rad.addColorStop(0.0, '#222d42');
+      rad.addColorStop(0.62, '#182132');
+      rad.addColorStop(1.0, '#111827');
+      c.fillStyle = rad;
+      c.fillRect(0, 0, S, S);
+
+      /* Subtle fine matte cutting-mat precision grid */
+      c.strokeStyle = 'rgba(148, 178, 224, 0.08)';
+      c.lineWidth = 1;
+      const step = 32;
+      for (let i = step; i < S; i += step) {
+        c.beginPath(); c.moveTo(i, 0); c.lineTo(i, S); c.stroke();
+        c.beginPath(); c.moveTo(0, i); c.lineTo(S, i); c.stroke();
+      }
+
+      /* Subtle concentric registration circles */
+      c.strokeStyle = 'rgba(148, 178, 224, 0.10)';
+      c.lineWidth = 1.25;
+      [0.34, 0.455].forEach(r => {
+        c.beginPath();
+        c.arc(S * 0.5, S * 0.5, S * r, 0, Math.PI * 2);
+        c.stroke();
+      });
+
+      /* Micro-grain for realistic matte desk pad feel */
+      const imgData = c.getImageData(0, 0, S, S);
+      const px = imgData.data;
+      let seed = 1337;
+      for (let i = 0; i < px.length; i += 4) {
+        seed = (seed * 16807) % 2147483647;
+        const nVal = ((seed & 255) - 128) * 0.045;
+        px[i]     = Math.max(0, Math.min(255, px[i] + nVal));
+        px[i + 1] = Math.max(0, Math.min(255, px[i + 1] + nVal));
+        px[i + 2] = Math.max(0, Math.min(255, px[i + 2] + nVal));
+      }
+      c.putImageData(imgData, 0, 0);
+
+      const tex = new THREE.CanvasTexture(cv);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = Math.min(4, packRenderer.capabilities.getMaxAnisotropy());
+      return tex;
+    }
+
+    const discTopMat = new THREE.MeshStandardMaterial({
+      map: createStudioTableTex(),
+      roughness: 0.84,
+      metalness: 0.06
+    });
+    const discSideMat = new THREE.MeshStandardMaterial({
+      color: 0x0f172a,
+      roughness: 0.55,
+      metalness: 0.18
+    });
+    const discBase = new THREE.Mesh(
+      new THREE.CylinderGeometry(3.55, 3.70, 0.13, 64),
+      [discSideMat, discTopMat, discSideMat]
+    );
+    discBase.position.y = -0.069;
     discBase.receiveShadow = true;
     packScene.add(discBase);
 
     const discGlow = new THREE.Mesh(
-      new THREE.TorusGeometry(3.06, 0.024, 12, 64),
-      new THREE.MeshBasicMaterial({ color: 0x0852db, transparent: true, opacity: 0.28 })
+      new THREE.TorusGeometry(3.55, 0.020, 12, 72),
+      new THREE.MeshBasicMaterial({ color: 0x2563eb, transparent: true, opacity: 0.34 })
     );
     discGlow.rotation.x = Math.PI / 2;
-    discGlow.position.y = -0.024;
+    discGlow.position.y = -0.003;
     packScene.add(discGlow);
 
     /* Dynamic Sticker Layers Group */
     const stickersGroup = new THREE.Group();
     packScene.add(stickersGroup);
 
-    /* Translucent Polypropylene Protective Pouch + ZC Header Seal (Phase 3) */
+    /* =====================================================================
+       PHYSICALLY REALISTIC POLYPROPYLENE POUCH (Zero-transmission, 60fps)
+       - Already resting open with arched front lip & laid-back adhesive flap
+       - Stickers stack outside mouth -> slide IN between back & front film
+       - Dynamic vertex deformation inflates pouch in real time as stack enters
+       - Dual-sided adhesive flap flips 180 deg to seal with ZC branding
+       - Smooth camera arc from 3/4 side view -> overhead top-down showcase
+       ===================================================================== */
+    const BAG_W = 3.74;
+    const BAG_D = 3.82;
+    const FLAP_LEN = 0.72;
+    const BAG_HW = BAG_W * 0.5;
+    const BAG_HD = BAG_D * 0.5;
+
+    /* 1. Lightweight Studio Reflection Map (built once via PMREM, ~0ms/frame) */
+    function createStudioEnvMap(renderer) {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x1f2b40);
+      const mkPanel = (w, h, col, pos, look = [0, 0, 0]) => {
+        const m = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, h),
+          new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide })
+        );
+        m.position.set(pos[0], pos[1], pos[2]);
+        m.lookAt(look[0], look[1], look[2]);
+        envScene.add(m);
+      };
+      mkPanel(14, 3.2, 0xffffff, [4.5, 8.5, 4.0]);     // Primary crisp overhead softbox strip
+      mkPanel(10, 2.2, 0xdbeafe, [-6.5, 6.2, -3.5]);   // Cool rim reflection strip
+      mkPanel(8, 2.6, 0x93c5fd, [0, 5.5, -7.5]);       // Subtle back-edge specular kick
+      mkPanel(12, 12, 0xcbd5e1, [0, -7, 0]);           // Studio floor bounce
+      const envRT = pmrem.fromScene(envScene, 0.04);
+      envScene.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
+      pmrem.dispose();
+      return envRT.texture;
+    }
+    const bagEnvMap = createStudioEnvMap(packRenderer);
+
+    /* 2. Procedural Cellophane Micro-Crease Normal Map (256x256, generated once) */
+    function createCellophaneNormalTex() {
+      const S = 256;
+      const hField = new Float32Array(S * S);
+      for (let y = 0; y < S; y++) {
+        const v = y / (S - 1);
+        const ny = (v - 0.5) * 2;
+        for (let x = 0; x < S; x++) {
+          const u = x / (S - 1);
+          const nx = (u - 0.5) * 2;
+          /* Diagonal OPP tension creases + subtle micro-undulations */
+          let h =
+            Math.sin((u * 3.8 + v * 2.6) * Math.PI) * 0.28 +
+            Math.cos((u * 5.2 - v * 4.1) * Math.PI) * 0.16 +
+            Math.sin((u * 9.5 + v * 6.4) * Math.PI) * 0.06;
+          const rEdge = Math.max(Math.abs(nx), Math.abs(ny));
+          h *= 0.45 + 0.55 * Math.pow(rEdge, 1.35);
+          /* Heat-seal crimp ridges on left, right, and bottom seams (top mouth stays smooth) */
+          const onSideSeam = u < 0.046 || u > 0.954;
+          const onBottomSeam = v > 0.954;
+          if (onSideSeam) h += Math.sin(v * 110) * 0.26;
+          if (onBottomSeam) h += Math.sin(u * 110) * 0.24;
+          hField[y * S + x] = h;
+        }
+      }
+      const cv = document.createElement('canvas');
+      cv.width = S; cv.height = S;
+      const ctx = cv.getContext('2d');
+      const imgData = ctx.createImageData(S, S);
+      const d = imgData.data;
+      const strength = 2.15;
+      for (let y = 0; y < S; y++) {
+        const y0 = Math.max(0, y - 1), y1 = Math.min(S - 1, y + 1);
+        for (let x = 0; x < S; x++) {
+          const x0 = Math.max(0, x - 1), x1 = Math.min(S - 1, x + 1);
+          const dx = (hField[y * S + x1] - hField[y * S + x0]) * strength;
+          const dy = (hField[y1 * S + x] - hField[y0 * S + x]) * strength;
+          const invLen = 1 / Math.hypot(dx, dy, 1);
+          const idx = (y * S + x) * 4;
+          d[idx]     = Math.round((-dx * invLen * 0.5 + 0.5) * 255);
+          d[idx + 1] = Math.round((-dy * invLen * 0.5 + 0.5) * 255);
+          d[idx + 2] = Math.round((invLen * 0.5 + 0.5) * 255);
+          d[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+      const tex = new THREE.CanvasTexture(cv);
+      tex.wrapS = THREE.ClampToEdgeWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      return tex;
+    }
+
+    /* 3. Procedural Cellophane Surface + Heat-Sealed Side/Bottom Seams + Open Mouth Lip */
+    function createCellophaneSurfaceTex(isBack = false) {
+      const S = 256;
+      const cv = document.createElement('canvas');
+      cv.width = S; cv.height = S;
+      const c = cv.getContext('2d');
+      c.clearRect(0, 0, S, S);
+
+      /* Ultra-clear center so sticker artwork stays razor sharp, denser rim */
+      const rad = c.createRadialGradient(S * 0.5, S * 0.5, S * 0.14, S * 0.5, S * 0.5, S * 0.68);
+      if (isBack) {
+        rad.addColorStop(0, 'rgba(232, 242, 255, 0.30)');
+        rad.addColorStop(0.76, 'rgba(214, 230, 250, 0.42)');
+        rad.addColorStop(1, 'rgba(186, 208, 240, 0.62)');
+      } else {
+        rad.addColorStop(0, 'rgba(255, 255, 255, 0.07)');
+        rad.addColorStop(0.68, 'rgba(232, 242, 255, 0.16)');
+        rad.addColorStop(0.90, 'rgba(218, 232, 252, 0.36)');
+        rad.addColorStop(1, 'rgba(255, 255, 255, 0.56)');
+      }
+      c.fillStyle = rad;
+      c.fillRect(0, 0, S, S);
+
+      /* Diagonal OPP sheen streaks on front film */
+      if (!isBack) {
+        const sh1 = c.createLinearGradient(0, 0, S, S);
+        sh1.addColorStop(0.16, 'rgba(255,255,255,0)');
+        sh1.addColorStop(0.28, 'rgba(255,255,255,0.24)');
+        sh1.addColorStop(0.35, 'rgba(255,255,255,0.03)');
+        sh1.addColorStop(0.62, 'rgba(255,255,255,0)');
+        sh1.addColorStop(0.72, 'rgba(255,255,255,0.18)');
+        sh1.addColorStop(0.81, 'rgba(255,255,255,0)');
+        c.fillStyle = sh1;
+        c.fillRect(0, 0, S, S);
+      }
+
+      /* Heat-sealed side & bottom welded seams (left, right, bottom — top stays OPEN) */
+      const seamW = 11;
+      c.fillStyle = 'rgba(255, 255, 255, 0.34)';
+      c.fillRect(0, 0, seamW, S);
+      c.fillRect(S - seamW, 0, seamW, S);
+      c.fillRect(0, S - seamW, S, seamW);
+
+      c.strokeStyle = 'rgba(148, 174, 212, 0.42)';
+      c.lineWidth = 1;
+      for (let i = 6; i < S - 4; i += 6) {
+        c.beginPath(); c.moveTo(2, i); c.lineTo(seamW - 2, i); c.stroke();
+        c.beginPath(); c.moveTo(S - seamW + 2, i); c.lineTo(S - 2, i); c.stroke();
+        c.beginPath(); c.moveTo(i, S - seamW + 2); c.lineTo(i, S - 2); c.stroke();
+      }
+      c.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.moveTo(seamW, 0); c.lineTo(seamW, S - seamW);
+      c.lineTo(S - seamW, S - seamW); c.lineTo(S - seamW, 0);
+      c.stroke();
+
+      /* Crisp glossy cut-lip highlight along the top open mouth edge (y = 0) on front sheet */
+      if (!isBack) {
+        const lipGrad = c.createLinearGradient(0, 0, 0, 12);
+        lipGrad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+        lipGrad.addColorStop(0.35, 'rgba(219, 234, 254, 0.48)');
+        lipGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        c.fillStyle = lipGrad;
+        c.fillRect(seamW - 2, 0, S - (seamW - 2) * 2, 12);
+      }
+
+      /* Subtle cobalt optical edge along sealed sides + bottom */
+      c.strokeStyle = 'rgba(8, 82, 219, 0.24)';
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.moveTo(1, 0); c.lineTo(1, S - 1); c.lineTo(S - 1, S - 1); c.lineTo(S - 1, 0);
+      c.stroke();
+
+      const tex = new THREE.CanvasTexture(cv);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    /* 4. Dual-Sided Foldable Flap Textures:
+       - Outer face (visible when folded CLOSED): clean crystal-clear OPP + adhesive strip
+       - Inner face (visible when laid OPEN behind mouth): clear OPP + adhesive peel strip */
+    function drawTaperedFlapPath(c, W, H, inset = 0) {
+      c.beginPath();
+      c.moveTo(inset, inset);
+      c.lineTo(W - inset, inset);
+      c.lineTo(W - 26 - inset, H - 10 - inset);
+      c.quadraticCurveTo(W - 30 - inset, H - 2 - inset, W - 42 - inset, H - 2 - inset);
+      c.lineTo(42 + inset, H - 2 - inset);
+      c.quadraticCurveTo(30 + inset, H - 2 - inset, 26 + inset, H - 10 - inset);
+      c.closePath();
+    }
+
+    function createFlapOuterTexture() {
+      const W = 512, H = 128;
+      const cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      const c = cv.getContext('2d');
+      c.clearRect(0, 0, W, H);
+
+      c.save();
+      drawTaperedFlapPath(c, W, H, 0);
+      c.clip();
+
+      const bg = c.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, 'rgba(226, 238, 255, 0.56)');
+      bg.addColorStop(0.55, 'rgba(242, 248, 255, 0.36)');
+      bg.addColorStop(1, 'rgba(255, 255, 255, 0.58)');
+      c.fillStyle = bg;
+      c.fillRect(0, 0, W, H);
+
+      /* Self-adhesive glue strip near the lower lip */
+      c.fillStyle = 'rgba(255, 255, 255, 0.44)';
+      c.fillRect(28, H - 28, W - 56, 13);
+      c.strokeStyle = 'rgba(148, 174, 212, 0.42)';
+      c.setLineDash([6, 4]);
+      c.beginPath(); c.moveTo(30, H - 28); c.lineTo(W - 30, H - 28); c.stroke();
+      c.setLineDash([]);
+
+      /* Clean unprinted crystal-clear OPP flap gloss reflection */
+      const flSh = c.createLinearGradient(0, 0, W, H);
+      flSh.addColorStop(0.28, 'rgba(255,255,255,0)');
+      flSh.addColorStop(0.42, 'rgba(255,255,255,0.28)');
+      flSh.addColorStop(0.52, 'rgba(255,255,255,0)');
+      c.fillStyle = flSh;
+      c.fillRect(0, 0, W, H);
+      c.restore();
+
+      c.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+      c.lineWidth = 2;
+      drawTaperedFlapPath(c, W, H, 1);
+      c.stroke();
+
+      const tex = new THREE.CanvasTexture(cv);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function createFlapInnerTexture() {
+      const W = 512, H = 128;
+      const cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      const c = cv.getContext('2d');
+      c.clearRect(0, 0, W, H);
+
+      c.save();
+      drawTaperedFlapPath(c, W, H, 0);
+      c.clip();
+
+      const bg = c.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, 'rgba(220, 234, 252, 0.44)');
+      bg.addColorStop(0.6, 'rgba(240, 247, 255, 0.30)');
+      bg.addColorStop(1, 'rgba(255, 255, 255, 0.48)');
+      c.fillStyle = bg;
+      c.fillRect(0, 0, W, H);
+
+      /* Translucent self-adhesive strip on the inside of the open flap */
+      c.fillStyle = 'rgba(255, 255, 255, 0.56)';
+      c.fillRect(28, H - 34, W - 56, 16);
+      c.strokeStyle = 'rgba(59, 130, 246, 0.30)';
+      c.lineWidth = 1.5;
+      c.setLineDash([8, 6]);
+      c.beginPath(); c.moveTo(32, H - 26); c.lineTo(W - 32, H - 26); c.stroke();
+      c.setLineDash([]);
+      c.restore();
+
+      c.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+      c.lineWidth = 2;
+      drawTaperedFlapPath(c, W, H, 1);
+      c.stroke();
+
+      const tex = new THREE.CanvasTexture(cv);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    /* 5. Diagonal Gloss Light-Sweep Texture (confirming final seal) */
+    function createGlossSweepTex() {
+      const cv = document.createElement('canvas');
+      cv.width = 256; cv.height = 128;
+      const c = cv.getContext('2d');
+      const g = c.createLinearGradient(0, 0, 256, 68);
+      g.addColorStop(0.0, 'rgba(255,255,255,0)');
+      g.addColorStop(0.38, 'rgba(224,242,254,0.08)');
+      g.addColorStop(0.50, 'rgba(255,255,255,0.62)');
+      g.addColorStop(0.62, 'rgba(224,242,254,0.08)');
+      g.addColorStop(1.0, 'rgba(255,255,255,0)');
+      c.fillStyle = g;
+      c.fillRect(0, 0, 256, 128);
+      const tex = new THREE.CanvasTexture(cv);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    /* 6. Real-Time Deformable Front Polypropylene Sheet (14x16 grid = 255 verts, <0.05ms/frame) */
+    const bagFrontGeo = new THREE.PlaneGeometry(BAG_W, BAG_D, 14, 16);
+    bagFrontGeo.rotateX(-Math.PI / 2);
+    const bagFrontPos = bagFrontGeo.attributes.position;
+    const bagFrontBaseXZ = new Float32Array(bagFrontPos.count * 2);
+    for (let i = 0; i < bagFrontPos.count; i++) {
+      bagFrontBaseXZ[i * 2] = bagFrontPos.getX(i);
+      bagFrontBaseXZ[i * 2 + 1] = bagFrontPos.getZ(i);
+    }
+
+    function updateBagFrontGeometry(stackRelZ, stackTopY, mouthOpen, time) {
+      const mouthLiftH = Math.max(0.56, stackTopY + 0.34);
+      const targetBulge = stackTopY + 0.048;
+
+      for (let i = 0; i < bagFrontPos.count; i++) {
+        const x = bagFrontBaseXZ[i * 2];
+        const z = bagFrontBaseXZ[i * 2 + 1];
+        const nx = x / BAG_HW; // -1..1
+        const nz = z / BAG_HD; // -1 (open mouth) .. +1 (bottom heat-seal)
+
+        /* Welded side seams (|nx| -> 1) and bottom seam (nz -> +1) stay pinned flat at y = 0.008 */
+        const sideT = Math.max(0, (Math.abs(nx) - 0.76) / 0.24);
+        const pinX = clamp(1 - sideT * sideT, 0, 1);
+        const botT = Math.max(0, (nz - 0.76) / 0.24);
+        const pinBot = clamp(1 - botT * botT, 0, 1);
+        const seamPin = pinX * pinBot;
+
+        /* Traveling bulge where the sliding sticker stack sits underneath the front film */
+        const dxS = Math.max(0, (Math.abs(x) - 1.24) / 0.56);
+        const dzS = Math.max(0, (Math.abs(z - stackRelZ) - 1.24) / 0.58);
+        const ux = clamp(1 - Math.pow(dxS, 2.2), 0, 1);
+        const uz = clamp(1 - Math.pow(dzS, 2.2), 0, 1);
+        const stackMask = ux * uz;
+        const bulgeY = targetBulge * stackMask * seamPin;
+
+        /* Open mouth arch at nz = -1 (free to lift in the middle, pinned at the two side seams) */
+        const archX = Math.pow(Math.max(0, 1 - nx * nx), 0.72);
+        const mouthDecay = Math.pow(clamp((1 - nz) * 0.5, 0, 1), 1.65);
+        const mouthY = mouthOpen * mouthLiftH * archX * mouthDecay;
+
+        /* Smoothly blend mouth arch and traveling stack bulge without hard kinks */
+        const combined = Math.max(bulgeY, mouthY) + Math.min(bulgeY, mouthY) * 0.14;
+
+        /* Organic thin-film tension ripple */
+        const ripple =
+          (Math.sin(nx * 4.2 + nz * 3.0 - stackRelZ * 0.35 + time * 0.6) * 0.009 +
+           Math.cos(nx * 6.4 - nz * 4.2) * 0.005) * seamPin * (0.35 + 0.65 * Math.max(stackMask, mouthOpen * mouthDecay));
+
+        bagFrontPos.setY(i, 0.010 + combined + ripple);
+      }
+      bagFrontPos.needsUpdate = true;
+      bagFrontGeo.computeVertexNormals();
+    }
+
+    const bagNormalTex = createCellophaneNormalTex();
+    const bagFrontTex = createCellophaneSurfaceTex(false);
+    const bagBackTex = createCellophaneSurfaceTex(true);
+    const bagFlapOuterTex = createFlapOuterTexture();
+    const bagFlapInnerTex = createFlapInnerTexture();
+    const glossSweepTex = createGlossSweepTex();
+
     const bagGroup = new THREE.Group();
-    const bagShellMat = new THREE.MeshPhysicalMaterial({
-      color: 0xdce8fb,
-      roughness: 0.08,
-      metalness: 0.02,
-      transmission: 0.22,
+
+    const bagBackMat = new THREE.MeshPhysicalMaterial({
+      map: bagBackTex,
+      normalMap: bagNormalTex,
+      normalScale: new THREE.Vector2(0.24, 0.24),
+      color: 0xf4f8ff,
+      roughness: 0.14,
+      metalness: 0.0,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.12,
+      envMap: bagEnvMap,
+      envMapIntensity: 0.9,
       transparent: true,
-      opacity: 0.0,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.08,
+      opacity: 0.94,
       side: THREE.DoubleSide,
       depthWrite: false
     });
-    const bagBox = new THREE.Mesh(new THREE.BoxGeometry(3.48, 1.0, 3.48), bagShellMat);
-    bagGroup.add(bagBox);
+    const bagBackGeo = new THREE.PlaneGeometry(BAG_W, BAG_D, 6, 6);
+    bagBackGeo.rotateX(-Math.PI / 2);
+    const bagBackMesh = new THREE.Mesh(bagBackGeo, bagBackMat);
+    bagBackMesh.position.y = 0.004;
+    bagBackMesh.renderOrder = 1;
+    bagGroup.add(bagBackMesh);
 
-    const bagWireMat = new THREE.LineBasicMaterial({ color: 0x0852db, transparent: true, opacity: 0 });
-    const bagEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.5, 1.02, 3.5)), bagWireMat);
-    bagGroup.add(bagEdges);
-
-    /* ZC Cobalt Header Strip along top-back of the translucent pack bag */
-    const headerCanvas = document.createElement('canvas');
-    headerCanvas.width = 512; headerCanvas.height = 96;
-    const hctx = headerCanvas.getContext('2d');
-    const hgrad = hctx.createLinearGradient(0, 0, 512, 0);
-    hgrad.addColorStop(0, '#0641b2');
-    hgrad.addColorStop(0.55, '#0852db');
-    hgrad.addColorStop(1, '#06b6d4');
-    hctx.fillStyle = hgrad;
-    hctx.fillRect(0, 0, 512, 96);
-    hctx.fillStyle = '#ffffff';
-    hctx.font = 'bold 34px Arial, sans-serif';
-    hctx.textAlign = 'center';
-    hctx.textBaseline = 'middle';
-    hctx.fillText('ZC VINILOS · PACK ORIGINAL', 256, 48);
-    const headerTex = new THREE.CanvasTexture(headerCanvas);
-    headerTex.colorSpace = THREE.SRGBColorSpace;
-    const bagHeaderMat = new THREE.MeshStandardMaterial({
-      map: headerTex,
-      roughness: 0.28,
-      metalness: 0.15,
+    const bagFrontMat = new THREE.MeshPhysicalMaterial({
+      map: bagFrontTex,
+      normalMap: bagNormalTex,
+      normalScale: new THREE.Vector2(0.50, 0.50),
+      color: 0xffffff,
+      roughness: 0.05,
+      metalness: 0.02,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
+      reflectivity: 0.96,
+      envMap: bagEnvMap,
+      envMapIntensity: 1.6,
       transparent: true,
-      opacity: 0
+      opacity: 0.96,
+      side: THREE.DoubleSide,
+      depthWrite: false
     });
-    const bagHeader = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.032, 0.48), bagHeaderMat);
-    bagHeader.position.set(0, 0.02, -1.98);
-    bagGroup.add(bagHeader);
+    const bagFrontMesh = new THREE.Mesh(bagFrontGeo, bagFrontMat);
+    bagFrontMesh.renderOrder = 4;
+    bagGroup.add(bagFrontMesh);
 
-    bagGroup.visible = false;
+    /* Articulated Dual-Sided Top Adhesive Flap (hinged at top-back edge z = -BAG_HD) */
+    const flapPivot = new THREE.Group();
+    flapPivot.position.set(0, 0.008, -BAG_HD);
+
+    const flapGeo = new THREE.PlaneGeometry(BAG_W, FLAP_LEN, 8, 2);
+    flapGeo.rotateX(-Math.PI / 2);
+    flapGeo.translate(0, 0, FLAP_LEN * 0.5);
+
+    const bagFlapOuterMat = new THREE.MeshPhysicalMaterial({
+      map: bagFlapOuterTex,
+      normalMap: bagNormalTex,
+      normalScale: new THREE.Vector2(0.22, 0.22),
+      roughness: 0.12,
+      metalness: 0.04,
+      clearcoat: 0.95,
+      clearcoatRoughness: 0.08,
+      envMap: bagEnvMap,
+      envMapIntensity: 1.15,
+      transparent: true,
+      opacity: 0.98,
+      side: THREE.FrontSide,
+      depthWrite: false
+    });
+    const bagFlapOuterMesh = new THREE.Mesh(flapGeo, bagFlapOuterMat);
+    bagFlapOuterMesh.position.y = 0.002;
+    bagFlapOuterMesh.renderOrder = 5;
+    flapPivot.add(bagFlapOuterMesh);
+
+    const bagFlapInnerMat = new THREE.MeshPhysicalMaterial({
+      map: bagFlapInnerTex,
+      normalMap: bagNormalTex,
+      normalScale: new THREE.Vector2(0.20, 0.20),
+      roughness: 0.14,
+      metalness: 0.02,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.10,
+      envMap: bagEnvMap,
+      envMapIntensity: 0.95,
+      transparent: true,
+      opacity: 0.94,
+      side: THREE.BackSide,
+      depthWrite: false
+    });
+    const bagFlapInnerMesh = new THREE.Mesh(flapGeo, bagFlapInnerMat);
+    bagFlapInnerMesh.position.y = -0.002;
+    bagFlapInnerMesh.renderOrder = 1;
+    flapPivot.add(bagFlapInnerMesh);
+
+    bagGroup.add(flapPivot);
+
+    /* Specular Gloss Light-Sweep Plane across Front Film */
+    const glossSweepMat = new THREE.MeshBasicMaterial({
+      map: glossSweepTex,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const glossSweepGeo = new THREE.PlaneGeometry(1.75, BAG_D * 0.92);
+    glossSweepGeo.rotateX(-Math.PI / 2);
+    const glossSweepMesh = new THREE.Mesh(glossSweepGeo, glossSweepMat);
+    glossSweepMesh.renderOrder = 6;
+    bagGroup.add(glossSweepMesh);
+
+    bagGroup.visible = true;
     packScene.add(bagGroup);
 
     const fallbackPackGeo = extrudeStickerShape(
@@ -7669,21 +8112,22 @@ Ahora te paso mis archivos por acá.`);
       PACK_BEVEL
     );
 
-    /* Plain JS Physics State for Slow, Clear Automatic 3D Pack Assembly */
+    /* Plain JS Physics State for Physically Realistic Open-Mouth Insertion & Sealing */
     const ps = {
       scrollTarget: 0,
       scrollSmooth: 0,
       scrollVel: 0,
       autoPlaying: false,
       autoElapsed: 0,
-      autoDuration: 5.8,
+      autoDuration: 5.4,
       visible: true,
       pointerX: 0,
       pointerY: 0,
-      bagY: 4.5,
-      bagVy: 0,
-      bagOpacity: 0,
-      layers: [], // [{ idx, uIdx, name, isHolo, src, restRot, fan, mesh, geo, tex, x,y,z,vx,vy,vz, rx,ry,rz,vrx,vry,vrz, scale }]
+      bagHeight: 0.20,
+      bagZ: 0.85,
+      flapAngle: -Math.PI + 0.03,
+      flapV: 0,
+      layers: [],
       geoBySrc: new Map(),
       texByKey: new Map()
     };
@@ -7691,9 +8135,9 @@ Ahora te paso mis archivos por acá.`);
     function startAutoPlay() {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const n = ps.layers.length;
-      const floatGap = Math.max(0.42, Math.min(0.72, 3.6 / Math.max(3, n)));
-      const spreadX = window.innerWidth <= 640 ? 1.55 : 2.35;
-      const spreadZ = window.innerWidth <= 640 ? 0.55 : 0.85;
+      const floatGap = Math.max(0.32, Math.min(0.58, 2.9 / Math.max(3, n)));
+      const spreadX = window.innerWidth <= 640 ? 1.35 : 1.95;
+      const waitWorldZ = -2.45;
 
       if (reducedMotion) {
         ps.autoPlaying = false;
@@ -7701,7 +8145,9 @@ Ahora te paso mis archivos por acá.`);
         ps.scrollTarget = 1;
         ps.scrollSmooth = 1;
         ps.scrollVel = 0;
-        ps.bagOpacity = 1;
+        ps.bagZ = 0;
+        ps.flapAngle = -0.10;
+        ps.flapV = 0;
         window.ZC_BRIDGE?.syncPackProgress(1);
         return;
       }
@@ -7711,15 +8157,15 @@ Ahora te paso mis archivos por acá.`);
       ps.scrollTarget = 0;
       ps.scrollSmooth = 0;
       ps.scrollVel = 0;
-      ps.bagY = 3.2;
-      ps.bagVy = 0;
-      ps.bagOpacity = 0;
+      ps.bagZ = 0.85;
+      ps.flapAngle = -Math.PI + 0.03;
+      ps.flapV = 0;
       ps.layers.forEach((l, i) => {
         l.x = l.fan * spreadX;
-        l.y = 0.25 + i * floatGap;
-        l.z = Math.abs(l.fan) * spreadZ;
+        l.y = 0.28 + i * floatGap;
+        l.z = waitWorldZ - Math.abs(l.fan) * 0.45;
         l.vx = 0; l.vy = 0; l.vz = 0;
-        l.rx = 0; l.ry = l.fan * 0.32; l.rz = 0;
+        l.rx = 0; l.ry = l.fan * 0.28; l.rz = 0;
         l.vrx = 0; l.vry = 0; l.vrz = 0;
         l.mesh.position.set(l.x, l.y, l.z);
         l.mesh.rotation.set(l.rx, l.ry, l.rz);
@@ -7786,10 +8232,10 @@ Ahora te paso mis archivos por acá.`);
         mesh.receiveShadow = true;
 
         const fan = n > 1 ? ((i / (n - 1)) - 0.5) * 2 : 0;
-        const restRot = ((i % 2 === 0 ? 1 : -1) * (0.025 + (i % 4) * 0.018));
-        const initX = fan * 2.1;
-        const initY = 0.2 + i * 0.62;
-        const initZ = Math.abs(fan) * 0.55;
+        const restRot = ((i % 2 === 0 ? 1 : -1) * (0.022 + (i % 4) * 0.014));
+        const initX = fan * 1.7;
+        const initY = 0.28 + i * 0.45;
+        const initZ = -2.45 - Math.abs(fan) * 0.45;
         mesh.position.set(initX, initY, initZ);
         stickersGroup.add(mesh);
 
@@ -7826,14 +8272,10 @@ Ahora te paso mis archivos por acá.`);
         }
       });
 
-      /* Resize translucent bag height dynamically to wrap paper-thin sticker stack */
-      const stackH = Math.max(0.14, n * PACK_CONTACT_STEP + 0.08);
-      ps.bagHeight = stackH;
-      bagBox.geometry.dispose();
-      bagBox.geometry = new THREE.BoxGeometry(3.48, stackH, 3.48);
-      bagEdges.geometry.dispose();
-      bagEdges.geometry = new THREE.EdgesGeometry(new THREE.BoxGeometry(3.5, stackH + 0.015, 3.5));
-      bagHeader.position.set(0, 0, -1.98);
+      const stackTopY = 0.026 + (n - 1) * PACK_CONTACT_STEP + PACK_LAYER_H * 0.5 + PACK_BEVEL;
+      ps.bagHeight = stackTopY;
+      updateBagFrontGeometry(-3.4, stackTopY, 0.55, 0);
+      glossSweepMesh.position.y = stackTopY + 0.068;
     }
 
     function setScrollProgress(p) {
@@ -7891,16 +8333,14 @@ Ahora te paso mis archivos por acá.`);
       if (!ps.visible || $('#viewCart')?.classList.contains('is-view-hidden')) return;
       packElapsed += dt;
 
-      /* Slow, deliberate automatic pack assembly timeline (no scroll required) */
+      /* Brisk-Start 4-Stage Physical Bagging Timeline (starts gathering immediately, keeps bagging pace intact) */
       if (ps.autoPlaying) {
         ps.autoElapsed += dt;
         const rawT = clamp(ps.autoElapsed / ps.autoDuration, 0, 1);
-        /* Calm initial showcase -> unhurried curved convergence -> sequential stack -> pouch seal */
-        const eased = rawT < 0.20
-          ? (rawT / 0.20) * 0.12
-          : 0.12 + easeInOutCubic((rawT - 0.20) / 0.80) * 0.88;
-        ps.scrollTarget = eased;
-        window.ZC_BRIDGE?.syncPackProgress(eased);
+        /* C1 cubic curve with immediate initial motion (no 1s dead pause) and smooth zero-velocity finish */
+        const eased = 0.82 * rawT + 1.36 * rawT * rawT - 1.18 * rawT * rawT * rawT;
+        ps.scrollTarget = clamp(eased, 0, 1);
+        window.ZC_BRIDGE?.syncPackProgress(ps.scrollTarget);
         if (rawT >= 1) {
           ps.autoPlaying = false;
           ps.scrollTarget = 1;
@@ -7908,39 +8348,60 @@ Ahora te paso mis archivos por acá.`);
         }
       }
 
-      /* Smooth progress + velocity for gentle aerodynamic air-drag tilt */
       const prevSmooth = ps.scrollSmooth;
-      ps.scrollSmooth += (ps.scrollTarget - ps.scrollSmooth) * Math.min(1, dt * 5.2);
+      ps.scrollSmooth += (ps.scrollTarget - ps.scrollSmooth) * Math.min(1, dt * 7.2);
       ps.scrollVel = (ps.scrollSmooth - prevSmooth) / Math.max(0.004, dt);
       const p = ps.scrollSmooth;
 
       const n = ps.layers.length;
-      const stackT = easeInOutCubic((p - 0.50) / 0.34);
-      const finishT = easeOutCubic((p - 0.82) / 0.16);
+      const stackTopY = ps.bagHeight || 0.20;
+      const stackCenterY = Math.max(0.04, 0.026 + ((n - 1) * PACK_CONTACT_STEP) * 0.5);
 
-      const floatGap = Math.max(0.42, Math.min(0.72, 3.6 / Math.max(3, n)));
-      const spreadX = window.innerWidth <= 640 ? 1.55 : 2.35;
-      const spreadZ = window.innerWidth <= 640 ? 0.55 : 0.85;
+      /* Phase Curves */
+      const stackPhaseT = easeInOutCubic((p - 0.16) / 0.28);  // 0.16..0.44: gather & stack outside open mouth
+      const insertT     = easeInOutCubic((p - 0.44) / 0.28);  // 0.44..0.72: slide smoothly INSIDE open pouch
+      const flapT       = easeInOutCubic((p - 0.72) / 0.16);  // 0.72..0.88: adhesive flap folds 180° to seal
+      const sweepT      = clamp((p - 0.86) / 0.14, 0, 1);     // 0.86..1.00: specular gloss sweep + settle
 
-      /* Calm spring-damper integration per physical sticker */
-      const stiffness = 88;
-      const damping = 13.5;
+      /* Pouch position: waits slightly forward (+0.85) so waiting stack + pouch frame cleanly, then centers to 0 */
+      const bagGoalZ = lerp(0.85, 0.0, insertT);
+      ps.bagZ += (bagGoalZ - ps.bagZ) * Math.min(1, dt * 7.5);
+      bagGroup.position.set(0, 0, ps.bagZ);
+
+      /* Pedestal disc gently glides beneath the pouch to stay centered with it */
+      discBase.position.z = ps.bagZ;
+      discGlow.position.z = ps.bagZ;
+
+      const floatGap = Math.max(0.32, Math.min(0.58, 2.9 / Math.max(3, n)));
+      const spreadX = window.innerWidth <= 640 ? 1.35 : 1.95;
+
+      /* Waiting stack sits right outside the open mouth (relZ = -3.42), then glides inside to relZ = +0.10 */
+      const stackRelZGoal = lerp(-3.42, 0.10, insertT);
+      const stackWorldZBase = ps.bagZ + stackRelZGoal;
+
+      const stiffness = 92;
+      const damping = 14.0;
+      let avgStackWorldZ = 0;
 
       for (let i = 0; i < n; i++) {
         const l = ps.layers[i];
-        const stagger = n > 1 ? (i / (n - 1)) * 0.20 : 0;
-        const localGather = easeInOutCubic((p - 0.12 - stagger * 0.85) / 0.42);
-        const localStack = easeInOutCubic((p - 0.46 - stagger * 0.95) / 0.34);
+        const stagger = n > 1 ? (i / (n - 1)) * 0.14 : 0;
+        const localGather = easeInOutCubic((p - 0.01 - stagger * 0.65) / 0.28);
+        const localStack  = easeInOutCubic((p - 0.12 - stagger * 0.75) / 0.26);
+        /* Tiny subtle friction lag during horizontal insertion so layers feel like real vinyl sheets */
+        const localInsert = easeInOutCubic((p - 0.44 - (n - 1 - i) * 0.005) / 0.27);
+        const layerRelZ = lerp(-3.42, 0.10, localInsert);
 
-        /* Target position: Exploded Fan -> Curved Arc Convergence -> Exact Non-Clipping Contact Stack */
-        const arcZ = Math.sin(localGather * Math.PI) * (l.fan * 0.65);
-        const tx = l.fan * spreadX * (1 - localGather);
-        const tz = (Math.abs(l.fan) * spreadZ * (1 - localGather)) + arcZ;
-        const floatY = 0.25 + i * floatGap + Math.sin(packElapsed * 1.45 + i * 0.75) * 0.07 * (1 - localStack);
-        const contactY = i * PACK_CONTACT_STEP;
+        const arcX = l.fan * spreadX * (1 - localGather);
+        const fanZ = -Math.abs(l.fan) * 0.48 * (1 - localGather);
+        const tx = arcX;
+        const tz = ps.bagZ + layerRelZ + fanZ;
+
+        const floatY = 0.30 + i * floatGap + Math.sin(packElapsed * 1.45 + i * 0.75) * 0.06 * (1 - localStack);
+        const contactY = 0.026 + i * PACK_CONTACT_STEP;
         const ty = lerp(floatY, contactY, localStack);
 
-        const tryRot = lerp(l.fan * 0.32, l.restRot * (1 - finishT * 0.4), localStack);
+        const tryRot = lerp(l.fan * 0.28, l.restRot * (1 - insertT * 0.55), localStack);
 
         /* Spring-damper linear physics */
         const ax = (tx - l.x) * stiffness - l.vx * damping;
@@ -7953,26 +8414,27 @@ Ahora te paso mis archivos por acá.`);
         l.y += l.vy * dt;
         l.z += l.vz * dt;
 
-        /* Aerodynamic air-drag tilt from vertical/horizontal velocity */
-        const goalRx = clamp(-l.vy * 0.048 + l.vz * 0.036, -0.32, 0.32);
-        const goalRz = clamp(-l.vx * 0.048, -0.32, 0.32);
+        /* Subtle aerodynamic pitch when dropping into stack; stays flat when sliding inside bag */
+        const slideFlat = 1 - insertT * 0.88;
+        const goalRx = clamp((-l.vy * 0.045 + l.vz * 0.018) * slideFlat, -0.26, 0.26);
+        const goalRz = clamp(-l.vx * 0.045 * slideFlat, -0.26, 0.26);
 
-        l.vrx += ((goalRx - l.rx) * 85 - l.vrx * 13) * dt;
-        l.vry += ((tryRot - l.ry) * 82 - l.vry * 13) * dt;
-        l.vrz += ((goalRz - l.rz) * 85 - l.vrz * 13) * dt;
+        l.vrx += ((goalRx - l.rx) * 90 - l.vrx * 14) * dt;
+        l.vry += ((tryRot - l.ry) * 86 - l.vry * 14) * dt;
+        l.vrz += ((goalRz - l.rz) * 90 - l.vrz * 14) * dt;
         l.rx += l.vrx * dt;
         l.ry += l.vry * dt;
         l.rz += l.vrz * dt;
 
-        /* Enforce floor & non-penetration clamp when settled in contact */
-        if (localStack > 0.94 && l.y < contactY - 0.002) {
+        if (localStack > 0.92 && l.y < contactY - 0.002) {
           l.y = contactY;
-          if (l.vy < 0) l.vy *= -0.14;
+          if (l.vy < 0) l.vy *= -0.12;
         }
 
         l.mesh.position.set(l.x, l.y, l.z);
         l.mesh.rotation.set(l.rx, l.ry, l.rz);
         l.mesh.scale.setScalar(1);
+        avgStackWorldZ += l.z;
 
         const edgeMat = l.mesh.material[1];
         if (edgeMat) {
@@ -7980,47 +8442,74 @@ Ahora te paso mis archivos por acá.`);
         }
       }
 
-      /* Translucent Polypropylene Pack Bag Physics (drops in cleanly at the end) */
-      const stackCenterY = Math.max(0.04, ((n - 1) * PACK_CONTACT_STEP) * 0.5);
-      const bagRestY = Math.max((ps.bagHeight || 0.2) * 0.5 - 0.02, stackCenterY);
-      const showBag = finishT > 0.02;
-      bagGroup.visible = showBag || ps.bagOpacity > 0.01;
-      const bagTargetY = showBag ? bagRestY + (1 - finishT) * 2.2 : bagRestY + 2.8;
-      const bagTargetOp = showBag ? finishT : 0;
-      ps.bagVy += ((bagTargetY - ps.bagY) * 72 - ps.bagVy * 12) * dt;
-      ps.bagY += ps.bagVy * dt;
-      ps.bagOpacity += (bagTargetOp - ps.bagOpacity) * Math.min(1, dt * 6.5);
-      bagGroup.position.set(0, ps.bagY, 0);
-      bagShellMat.opacity = ps.bagOpacity * 0.24;
-      bagWireMat.opacity = ps.bagOpacity * 0.36;
-      bagHeaderMat.opacity = ps.bagOpacity * 0.96;
+      /* Compute actual physical stack Z relative to pouch for real-time cellophane inflation */
+      const actualStackRelZ = n > 0 ? (avgStackWorldZ / n) - ps.bagZ : stackRelZGoal;
 
-      /* Subtle cobalt ring highlight on studio disc */
-      discGlow.material.opacity = 0.22 + finishT * 0.26;
+      /* Open mouth arches wider right before/during entry, then relaxes closed once stack clears mouth */
+      const mouthOpenBase = lerp(0.45, 1.0, stackPhaseT);
+      const mouthCloseFactor = 1 - easeInOutCubic((insertT - 0.68) / 0.30);
+      const mouthOpen = clamp(mouthOpenBase * mouthCloseFactor, 0, 1);
 
-      /* Camera Choreography: 3/4 Isometric Stack -> Overhead Top-Down View at the End */
-      const centerMidY = lerp(Math.max(0.65, (n * floatGap) * 0.40), stackCenterY, stackT);
-      const topDownT = easeInOutCubic((p - 0.68) / 0.30);
+      updateBagFrontGeometry(actualStackRelZ, stackTopY, mouthOpen, packElapsed);
+
+      /* Articulated Dual-Sided Adhesive Flap:
+         Starts laid flat behind open mouth (-PI + 0.03), then flips 180 deg forward to seal on top of front film */
+      const hingeY = lerp(0.008, Math.min(0.11, stackTopY * 0.35) + 0.022, flapT);
+      flapPivot.position.set(0, hingeY, -BAG_HD);
+      const tipFrontH = stackTopY * 0.58 + 0.052;
+      const closedFlapAngle = -Math.atan2(Math.max(0.018, tipFrontH - hingeY), FLAP_LEN);
+      const flapGoal = lerp(-Math.PI + 0.03, closedFlapAngle, flapT);
+      ps.flapV += ((flapGoal - ps.flapAngle) * 86 - ps.flapV * 13.5) * dt;
+      ps.flapAngle += ps.flapV * dt;
+      flapPivot.rotation.x = ps.flapAngle;
+
+      /* Ensure open flap renders cleanly behind stickers when open and above front film when sealing */
+      const isFlapFolding = ps.flapAngle > -Math.PI * 0.5;
+      bagFlapOuterMesh.renderOrder = isFlapFolding ? 5 : 1;
+      bagFlapInnerMesh.renderOrder = isFlapFolding ? 5 : 1;
+
+      /* Specular cellophane sheen sweep once sealed + gentle ambient shimmer */
+      const sweepWave = Math.sin(sweepT * Math.PI);
+      const idleGlint = p >= 0.98 ? (0.12 + 0.06 * Math.sin(packElapsed * 1.35)) : 0;
+      glossSweepMat.opacity = Math.max(sweepWave * 0.44, idleGlint) * easeOutCubic(flapT);
+      glossSweepMesh.position.x = p >= 0.98
+        ? Math.sin(packElapsed * 0.55) * 0.65 + ps.pointerX * 0.45
+        : lerp(-1.60, 1.60, sweepT);
+      glossSweepMesh.position.z = lerp(-0.35, 0.35, sweepT);
+
+      /* Subtle cobalt ring highlight on studio pedestal */
+      discGlow.material.opacity = 0.32 + flapT * 0.32;
+
+      /* Camera Choreography:
+         - Stages 1-3: Side-3/4 angle looking clearly into the open mouth & watching stickers glide INSIDE
+         - Stages 4-5: Smooth ascent into Overhead Top-Down View showcasing the sealed pouch with stickers inside */
+      const topDownT = easeInOutCubic((p - 0.70) / 0.28);
       const isNarrow = window.innerWidth <= 640;
-      const isoDist = (isNarrow ? 7.8 : 6.6) + Math.min(1.4, n * 0.09) * (1 - stackT);
-      const topHorizDist = isNarrow ? 0.68 : 0.52;
-      const horizDist = lerp(isoDist, topHorizDist, topDownT);
 
-      const isoElev = lerp(isNarrow ? 5.2 : 4.5, isNarrow ? 3.8 : 3.2, stackT);
-      const topElev = isNarrow ? 7.6 : 6.4;
-      const elevY = lerp(isoElev, topElev, topDownT) - ps.pointerY * lerp(0.50, 0.18, topDownT);
+      /* Side-3/4 angle (-0.76 rad = -43 deg) so the mouth opening & horizontal insertion read unmistakably */
+      const entryAngle = lerp(-0.78, -0.58, insertT);
+      const orbitAngle = lerp(entryAngle, 0.0, topDownT) + ps.pointerX * lerp(0.18, 0.07, topDownT);
 
-      const orbitAngle = lerp(lerp(-0.50, -0.10, stackT), 0, topDownT) + ps.pointerX * lerp(0.22, 0.08, topDownT);
-      const targetZ = -0.18 * finishT * topDownT;
+      const entryDist = (isNarrow ? 8.3 : 7.1) + Math.min(0.8, n * 0.04) * (1 - stackPhaseT);
+      const topHorizDist = isNarrow ? 0.56 : 0.42;
+      const horizDist = lerp(entryDist, topHorizDist, topDownT);
+
+      /* Slightly lower during slide-in so you can look right under the lifted cellophane lip, then rise to top-down */
+      const entryElev = lerp(isNarrow ? 4.3 : 3.8, isNarrow ? 3.4 : 2.9, stackPhaseT * (1 - topDownT));
+      const topElev = isNarrow ? 7.8 : 6.6;
+      const elevY = lerp(entryElev, topElev, topDownT) - ps.pointerY * lerp(0.42, 0.16, topDownT);
+
+      const lookY = lerp(Math.max(0.45, (n * floatGap) * 0.28), stackCenterY, clamp(stackPhaseT * 1.15, 0, 1));
+      const lookZ = lerp(lerp(-0.55, -0.25, stackPhaseT), -0.08, clamp(insertT * 0.8 + topDownT * 0.2, 0, 1));
 
       camDesired.set(
         Math.sin(orbitAngle) * horizDist,
-        centerMidY + elevY,
-        Math.cos(orbitAngle) * horizDist
+        lookY + elevY,
+        lookZ + Math.cos(orbitAngle) * horizDist
       );
-      targetDesired.set(0, centerMidY, targetZ);
+      targetDesired.set(0, lookY, lookZ);
       packCamera.position.lerp(camDesired, Math.min(1, dt * 3.8));
-      camTarget.lerp(targetDesired, Math.min(1, dt * 4.2));
+      camTarget.lerp(targetDesired, Math.min(1, dt * 4.4));
       packCamera.lookAt(camTarget);
 
       packRenderer.render(packScene, packCamera);
