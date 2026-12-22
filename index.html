@@ -22,39 +22,58 @@
 
   <style>
     :root {
-      /* Warm siliconized-paper neutral ramp + Single Cobalt accent */
-      --paper-0: #ffffff;
-      --paper-50: #f6f4ef;
-      --paper-100: #efece4;
-      --paper-150: #e5e1d7;
-      --paper-200: #d6d1c5;
+      /* Cool-Tech Neutral Ramp (Constant Hue H = 260, zero hue drift) */
+      --paper-0: oklch(1 0 0);
+      --paper-50: oklch(0.969 0.008 260);
+      --paper-100: oklch(0.942 0.014 260);
+      --paper-150: oklch(0.913 0.02 260);
+      --paper-200: oklch(0.866 0.024 260);
 
-      --ink-950: #111318;
-      --ink-800: #232730;
-      --ink-600: #4e535e;
-      --ink-500: #666b78;
-      --ink-400: #9da2ae;
-      --ink-300: #c5c9d2;
+      --ink-950: oklch(0.177 0.032 260);
+      --ink-800: oklch(0.248 0.04 260);
+      --ink-600: oklch(0.39 0.036 260);
+      --ink-500: oklch(0.448 0.032 260);
+      --ink-400: oklch(0.76 0.02 260);
+      --ink-300: oklch(0.84 0.016 260);
 
-      --cobalt-50: #edf3fd;
-      --cobalt-100: #dce8fb;
-      --cobalt-200: #b8d0f7;
-      --cobalt-600: #0852db;
-      --cobalt-700: #0641b2;
-      --cobalt-800: #05338c;
+      /* Single Cobalt Accent Ramp (Constant Hue H = 262, sRGB-safe defaults) */
+      --cobalt-50: oklch(0.962 0.016 262);
+      --cobalt-100: oklch(0.925 0.032 262);
+      --cobalt-200: oklch(0.848 0.068 262);
+      --cobalt-600: oklch(0.495 0.219 262);
+      --cobalt-700: oklch(0.425 0.188 262);
+      --cobalt-800: oklch(0.355 0.155 262);
 
-      --green-50: #eaf5ee;
-      --green-100: #d2ebd9;
-      --green-700: #1b6b3a;
-      --green-800: #14532d;
+      /* Semantic Status Ramps (Constant Hue per scale) */
+      --green-50: oklch(0.962 0.018 152);
+      --green-100: oklch(0.916 0.038 152);
+      --green-700: oklch(0.468 0.112 152);
+      --green-800: oklch(0.39 0.096 152);
 
-      --amber-50: #f9f1e6;
-      --amber-700: #9a5512;
-      --amber-800: #7c430e;
+      --amber-50: oklch(0.958 0.02 58);
+      --amber-700: oklch(0.515 0.122 58);
+      --amber-800: oklch(0.435 0.104 58);
 
-      --red-50: #fbecec;
-      --red-600: #b4232c;
-      --red-700: #8f1b22;
+      --red-50: oklch(0.952 0.018 24);
+      --red-600: oklch(0.485 0.18 24);
+      --red-700: oklch(0.425 0.158 24);
+
+      /* Tech & Holographic Arcade Tokens (sRGB-safe defaults) */
+      --tech-obsidian: oklch(0.145 0.025 260);
+      --tech-surface: oklch(0.198 0.036 260);
+      --tech-surface-2: oklch(0.245 0.044 260);
+      --tech-cyan: oklch(0.715 0.143 215);
+      --tech-cyan-glow: oklch(0.715 0.143 215 / 0.28);
+      --tech-cobalt-glow: oklch(0.495 0.219 262 / 0.34);
+
+      --arcade-pink: oklch(0.656 0.241 354);
+      --arcade-yellow: oklch(0.894 0.163 95);
+      --arcade-amber: oklch(0.769 0.188 70);
+      --arcade-blue-mid: oklch(0.546 0.245 262);
+      --arcade-sky-text: oklch(0.828 0.111 230);
+      --arcade-sky-border: oklch(0.746 0.16 233 / 0.45);
+      --arcade-cabinet: oklch(0.175 0.032 260);
+      --arcade-stage-3d: oklch(0.195 0.048 262);
 
       /* Surfaces */
       --color-bg-page: var(--paper-50);
@@ -65,7 +84,7 @@
       --color-bg-inverted: var(--ink-950);
       --color-bg-inverted-hover: var(--ink-800);
 
-      /* Text (3 roles) */
+      /* Text (3 roles, verified L gap & APCA/WCAG AA) */
       --color-text-primary: var(--ink-950);
       --color-text-secondary: var(--ink-600);
       --color-text-muted: var(--ink-500);
@@ -76,9 +95,9 @@
       --color-text-on-status: var(--paper-0);
 
       /* Hairline Borders */
-      --color-border-subtle: rgba(17, 19, 24, 0.08);
-      --color-border-strong: rgba(17, 19, 24, 0.16);
-      --color-border-on-inverted: rgba(255, 255, 255, 0.14);
+      --color-border-subtle: oklch(0.177 0.032 260 / 0.08);
+      --color-border-strong: oklch(0.177 0.032 260 / 0.16);
+      --color-border-on-inverted: oklch(1 0 0 / 0.14);
 
       /* Single Interactive Accent (Cobalt) */
       --color-accent-solid: var(--cobalt-600);
@@ -102,16 +121,16 @@
 
       --color-danger-solid: var(--red-600);
       --color-danger-soft: var(--red-50);
-      --color-danger-text: var(--red-600);
+      --color-danger-text: var(--red-700);
       --color-danger-text-strong: var(--red-700);
 
       /* Neutral Soft Elevation */
-      --scrim-backdrop: rgba(17, 19, 24, 0.48);
-      --shadow-focus: 0 0 0 2px rgba(8, 82, 219, 0.28);
-      --shadow-card: 0 1px 2px rgba(17, 19, 24, 0.05);
-      --shadow-hover: 0 4px 12px rgba(17, 19, 24, 0.08);
-      --shadow-nav: 0 -2px 12px rgba(17, 19, 24, 0.06);
-      --shadow-modal: 0 16px 40px rgba(17, 19, 24, 0.16);
+      --scrim-backdrop: oklch(0.177 0.032 260 / 0.48);
+      --shadow-focus: 0 0 0 2px oklch(0.495 0.219 262 / 0.28);
+      --shadow-card: 0 1px 2px oklch(0.177 0.032 260 / 0.05);
+      --shadow-hover: 0 4px 12px oklch(0.177 0.032 260 / 0.08);
+      --shadow-nav: 0 -2px 12px oklch(0.177 0.032 260 / 0.06);
+      --shadow-modal: 0 16px 40px oklch(0.177 0.032 260 / 0.16);
 
       /* Nested Radii */
       --radius-panel: 16px;
@@ -122,22 +141,39 @@
       /* Typography (400 / 500 / 600 only) */
       --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
       --text-heading: clamp(1.375rem, 2.4vw, 1.875rem);
       --text-body: 0.9375rem;
       --text-sm: 0.8125rem;
 
       /* Unified Motion */
       --ease: cubic-bezier(0.2, 0, 0, 1);
+      --ease-tech: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
       --dur-fast: 150ms;
       --dur-base: 200ms;
       --bottom-nav-h: 64px;
     }
 
+    @media (color-gamut: p3) {
+      :root {
+        --cobalt-600: oklch(0.51 0.255 262);
+        --cobalt-700: oklch(0.435 0.215 262);
+        --tech-cyan: oklch(0.74 0.175 215);
+        --tech-cyan-glow: oklch(0.74 0.175 215 / 0.3);
+        --tech-cobalt-glow: oklch(0.51 0.255 262 / 0.36);
+        --arcade-pink: oklch(0.67 0.285 354);
+        --arcade-yellow: oklch(0.905 0.195 95);
+        --arcade-amber: oklch(0.785 0.205 70);
+      }
+    }
+
     @media (prefers-contrast: more) {
       :root {
-        --color-border-subtle: rgba(17, 19, 24, 0.24);
-        --color-border-strong: rgba(17, 19, 24, 0.44);
+        --color-border-subtle: oklch(0.177 0.032 260 / 0.24);
+        --color-border-strong: oklch(0.177 0.032 260 / 0.44);
         --color-text-secondary: var(--ink-800);
+        --color-text-muted: var(--ink-800);
         --color-accent-solid: var(--cobalt-700);
         --color-accent-hover: var(--cobalt-800);
         --color-accent-text: var(--cobalt-800);
@@ -238,7 +274,7 @@
       bottom: 0;
       width: 10px;
       height: 10px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 50%, var(--color-bg-surface) 50%);
+      background: linear-gradient(135deg, oklch(1 0 0 / 0.36) 50%, var(--color-bg-surface) 50%);
     }
     .brand-name {
       font-family: var(--font-display);
@@ -385,59 +421,59 @@
        FULL-BLEED DIMMED PHOTOGRAPHIC HERO + TRANSPARENT HEADER OVERLAY
        ===================================================================== */
     body.is-hero-top .ml-header {
-      background: linear-gradient(180deg, rgba(7, 11, 20, 0.72) 0%, rgba(7, 11, 20, 0.28) 72%, rgba(7, 11, 20, 0) 100%);
+      background: linear-gradient(180deg, oklch(0.145 0.025 260 / 0.72) 0%, oklch(0.145 0.025 260 / 0.28) 72%, oklch(0.145 0.025 260 / 0) 100%);
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
       border-bottom-color: transparent;
       box-shadow: none;
-      color: #ffffff;
+      color: var(--paper-0);
     }
     body.is-hero-top .brand-circle::after {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 50%, rgba(7, 11, 20, 0.72) 50%);
+      background: linear-gradient(135deg, oklch(1 0 0 / 0.42) 50%, oklch(0.145 0.025 260 / 0.72) 50%);
     }
-    body.is-hero-top .brand-name { color: #ffffff; }
+    body.is-hero-top .brand-name { color: var(--paper-0); }
     body.is-hero-top .ml-search input {
-      background: rgba(255, 255, 255, 0.13);
-      border-color: rgba(255, 255, 255, 0.24);
-      color: #ffffff;
+      background: oklch(1 0 0 / 0.13);
+      border-color: oklch(1 0 0 / 0.24);
+      color: var(--paper-0);
     }
-    body.is-hero-top .ml-search input::placeholder { color: rgba(241, 245, 249, 0.74); }
+    body.is-hero-top .ml-search input::placeholder { color: oklch(0.968 0.007 260 / 0.74); }
     body.is-hero-top .ml-search input:focus {
-      background: rgba(7, 11, 20, 0.72);
-      border-color: rgba(255, 255, 255, 0.52);
+      background: oklch(0.145 0.025 260 / 0.72);
+      border-color: oklch(1 0 0 / 0.52);
     }
-    body.is-hero-top .ml-search-ico { color: rgba(241, 245, 249, 0.78); }
+    body.is-hero-top .ml-search-ico { color: oklch(0.968 0.007 260 / 0.78); }
     body.is-hero-top .header-desktop-links a,
-    body.is-hero-top .header-desktop-links button { color: rgba(241, 245, 249, 0.88); }
+    body.is-hero-top .header-desktop-links button { color: oklch(0.968 0.007 260 / 0.88); }
     body.is-hero-top .header-desktop-links a:hover,
     body.is-hero-top .header-desktop-links button:hover,
     body.is-hero-top .header-desktop-links a.is-nav-active,
-    body.is-hero-top .header-desktop-links button.is-nav-active { color: #ffffff; }
+    body.is-hero-top .header-desktop-links button.is-nav-active { color: var(--paper-0); }
     body.is-hero-top .header-desktop-links a.is-nav-active::after,
-    body.is-hero-top .header-desktop-links button.is-nav-active::after { background: #ffffff; }
-    body.is-hero-top .nav-arcade-link { color: #ffffff !important; }
+    body.is-hero-top .header-desktop-links button.is-nav-active::after { background: var(--paper-0); }
+    body.is-hero-top .nav-arcade-link { color: var(--paper-0) !important; }
     body.is-hero-top .header-icon-btn,
     body.is-hero-top .header-cart-btn {
-      background: rgba(255, 255, 255, 0.13);
-      border-color: rgba(255, 255, 255, 0.24);
-      color: #ffffff;
+      background: oklch(1 0 0 / 0.13);
+      border-color: oklch(1 0 0 / 0.24);
+      color: var(--paper-0);
     }
     body.is-hero-top .header-icon-btn:hover,
     body.is-hero-top .header-cart-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
-      border-color: rgba(255, 255, 255, 0.44);
-      color: #ffffff;
+      background: oklch(1 0 0 / 0.24);
+      border-color: oklch(1 0 0 / 0.44);
+      color: var(--paper-0);
     }
-    body.is-hero-top .ml-location-row { color: rgba(226, 232, 240, 0.88); }
-    body.is-hero-top .ml-loc-ship { color: #dbeafe; }
+    body.is-hero-top .ml-location-row { color: oklch(0.929 0.013 260 / 0.88); }
+    body.is-hero-top .ml-loc-ship { color: oklch(0.932 0.032 262); }
     body.is-hero-top .ml-loc-arcade {
-      background: rgba(255, 255, 255, 0.13);
-      border-color: rgba(255, 255, 255, 0.28);
-      color: #ffffff;
+      background: oklch(1 0 0 / 0.13);
+      border-color: oklch(1 0 0 / 0.28);
+      color: var(--paper-0);
     }
     body.is-hero-top .ml-loc-arcade:hover {
-      background: rgba(255, 255, 255, 0.22);
-      border-color: rgba(255, 255, 255, 0.48);
+      background: oklch(1 0 0 / 0.22);
+      border-color: oklch(1 0 0 / 0.48);
     }
 
     .hero-full {
@@ -451,7 +487,7 @@
       justify-content: center;
       padding: calc(var(--header-h, 104px) + 40px) 0 64px;
       background-color: var(--tech-obsidian);
-      color: #ffffff;
+      color: var(--paper-0);
     }
     .hero-bg-stage {
       position: absolute;
@@ -475,8 +511,8 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 68% 58% at 50% 50%, rgba(7, 11, 20, 0.56) 0%, rgba(7, 11, 20, 0.34) 58%, rgba(7, 11, 20, 0.74) 100%),
-        linear-gradient(180deg, rgba(7, 11, 20, 0.46) 0%, rgba(7, 11, 20, 0.14) 36%, rgba(7, 11, 20, 0.66) 100%);
+        radial-gradient(ellipse 68% 58% at 50% 50%, oklch(0.145 0.025 260 / 0.56) 0%, oklch(0.145 0.025 260 / 0.34) 58%, oklch(0.145 0.025 260 / 0.74) 100%),
+        linear-gradient(180deg, oklch(0.145 0.025 260 / 0.46) 0%, oklch(0.145 0.025 260 / 0.14) 36%, oklch(0.145 0.025 260 / 0.66) 100%);
     }
     .hero-content {
       position: relative;
@@ -499,33 +535,33 @@
       font-weight: 600;
       line-height: 0.98;
       letter-spacing: -0.035em;
-      color: #ffffff;
+      color: var(--paper-0);
       max-width: 15ch;
       text-wrap: balance;
-      text-shadow: 0 4px 28px rgba(7, 11, 20, 0.62);
+      text-shadow: 0 4px 28px oklch(0.145 0.025 260 / 0.62);
     }
     .hero-promo-slot {
       font-size: clamp(1.0625rem, 2vw, 1.4375rem);
       font-style: italic;
       font-weight: 500;
       line-height: 1.32;
-      color: #dbeafe;
+      color: oklch(0.932 0.032 262);
       max-width: 44ch;
-      text-shadow: 0 2px 18px rgba(7, 11, 20, 0.66);
+      text-shadow: 0 2px 18px oklch(0.145 0.025 260 / 0.66);
     }
     .hero-promo-title {
       font-weight: 600;
-      color: #ffffff;
+      color: var(--paper-0);
     }
     .hero-promo-desc {
-      color: #dbeafe;
+      color: oklch(0.932 0.032 262);
     }
     .hero-sub {
       font-size: clamp(0.95rem, 1.35vw, 1.0625rem);
       line-height: 1.55;
-      color: rgba(241, 245, 249, 0.94);
+      color: oklch(0.968 0.007 260 / 0.94);
       max-width: 48ch;
-      text-shadow: 0 2px 16px rgba(7, 11, 20, 0.68);
+      text-shadow: 0 2px 16px oklch(0.145 0.025 260 / 0.68);
     }
     .hero-actions {
       display: flex;
@@ -540,11 +576,11 @@
       font-size: 1rem;
       font-weight: 600;
       letter-spacing: 0.01em;
-      box-shadow: 0 12px 30px rgba(7, 11, 20, 0.42);
+      box-shadow: 0 12px 30px oklch(0.145 0.025 260 / 0.42);
     }
     .hero-cta-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 16px 36px rgba(7, 11, 20, 0.5);
+      box-shadow: 0 16px 36px oklch(0.145 0.025 260 / 0.5);
     }
 
     /* =====================================================================
@@ -746,7 +782,7 @@
       right: 0;
       bottom: 12px;
       width: 32px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, var(--color-bg-surface) 100%);
+      background: linear-gradient(90deg, oklch(1 0 0 / 0) 0%, var(--color-bg-surface) 100%);
       pointer-events: none;
       opacity: 0;
       transition: opacity var(--dur-fast) var(--ease);
@@ -798,7 +834,7 @@
       width: 90%;
       height: 90%;
       object-fit: contain;
-      filter: drop-shadow(0 4px 10px rgba(17, 19, 24, 0.08));
+      filter: drop-shadow(0 4px 10px oklch(0.177 0.032 260 / 0.08));
       pointer-events: none;
     }
     .h-card-body { padding: 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
@@ -906,7 +942,7 @@
       border-color: var(--color-accent-solid);
       background: var(--color-accent-solid);
       color: var(--color-text-on-accent);
-      box-shadow: 0 6px 16px rgba(8, 82, 219, 0.22);
+      box-shadow: 0 6px 16px oklch(0.495 0.219 262 / 0.22);
     }
     .cat-tile-name {
       font-size: var(--text-sm);
@@ -936,7 +972,7 @@
       color: var(--color-accent-text-strong);
     }
     .cat-tile.active .cat-tile-count {
-      background: rgba(255, 255, 255, 0.2);
+      background: oklch(1 0 0 / 0.2);
       color: var(--color-text-on-accent);
     }
 
@@ -1008,7 +1044,7 @@
       width: 90%;
       height: 90%;
       object-fit: contain;
-      filter: drop-shadow(0 4px 10px rgba(17, 19, 24, 0.08));
+      filter: drop-shadow(0 4px 10px oklch(0.177 0.032 260 / 0.08));
     }
     .ml-soldout-pill {
       position: absolute;
@@ -1131,7 +1167,7 @@
     .card-add-count {
       padding: 2px 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.2);
+      background: oklch(1 0 0 / 0.2);
       font-size: 0.75rem;
       font-weight: 600;
       line-height: 1.1;
@@ -1306,7 +1342,7 @@
     .custom-hero-sub { font-size: 1rem; color: var(--color-text-secondary); max-width: 56ch; line-height: 1.5; }
 
     .custom-types-section { padding: 28px 0 8px; }
-    .custom-types-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .custom-types-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .custom-type-card {
       position: relative;
       background: var(--color-bg-surface);
@@ -1315,7 +1351,8 @@
       overflow: hidden;
       box-shadow: var(--shadow-card);
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
+      align-items: stretch;
       text-align: left;
       cursor: pointer;
       transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
@@ -1339,14 +1376,16 @@
     }
     .custom-type-media {
       position: relative;
-      aspect-ratio: 4 / 3;
+      width: 172px;
+      flex-shrink: 0;
+      aspect-ratio: 1 / 1;
       background: var(--color-bg-surface-alt);
-      border-bottom: 1px solid var(--color-border-subtle);
+      border-right: 1px solid var(--color-border-subtle);
       display: grid;
       place-items: center;
       padding: 16px;
     }
-    .custom-type-media svg { width: 88%; height: 88%; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(17, 19, 24, 0.08)); }
+    .custom-type-media svg { width: 88%; height: 88%; object-fit: contain; filter: drop-shadow(0 4px 10px oklch(0.177 0.032 260 / 0.08)); }
     .custom-type-check {
       position: absolute;
       top: 12px;
@@ -1511,7 +1550,7 @@
     .ref-card::before { content: ''; position: absolute; top: 12px; left: 12px; width: 16px; height: 12px; border-radius: 2px; background: var(--paper-200); }
     .scale-sticker-rect {
       position: relative;
-      border: 1.5px dashed rgba(255, 255, 255, 0.85);
+      border: 1.5px dashed oklch(1 0 0 / 0.85);
       background: var(--color-accent-solid);
       border-radius: var(--radius-badge);
       display: grid;
@@ -1530,7 +1569,7 @@
       bottom: 0;
       width: 10px;
       height: 10px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 50%, var(--color-bg-page) 50%);
+      background: linear-gradient(135deg, oklch(1 0 0 / 0.4) 50%, var(--color-bg-page) 50%);
     }
     .scale-caption { font-size: var(--text-sm); color: var(--color-text-secondary); max-width: 24ch; }
     .scale-caption strong { display: block; color: var(--color-text-primary); font-size: 0.875rem; }
@@ -1812,7 +1851,7 @@
       background: var(--color-bg-surface-alt);
       border: 1px solid var(--color-border-subtle);
     }
-    .qv-stage img { width: 90%; height: 90%; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(17, 19, 24, 0.12)); }
+    .qv-stage img { width: 90%; height: 90%; object-fit: contain; filter: drop-shadow(0 6px 14px oklch(0.177 0.032 260 / 0.12)); }
     .qv-price-below {
       margin-top: 12px;
       padding: 12px 16px;
@@ -2074,43 +2113,18 @@
        SCROLLCRAFT & FUTURISTIC PRECISION LAB UPGRADE (Motion Design)
        Cool-Tech Surfaces · Optical Focus Blur Reveals · Sticky 3D Pack Reel
        ===================================================================== */
-    :root {
-      --paper-0: #ffffff;
-      --paper-50: #f2f5fa;
-      --paper-100: #e7edf6;
-      --paper-150: #dce4f0;
-      --paper-200: #cbd5e4;
-
-      --ink-950: #0a1020;
-      --ink-800: #172036;
-      --ink-600: #475569;
-      --ink-500: #64748b;
-
-      --tech-obsidian: #070b14;
-      --tech-surface: #0e1526;
-      --tech-surface-2: #151f36;
-      --tech-cyan: #06b6d4;
-      --tech-cyan-glow: rgba(6, 182, 212, 0.28);
-      --tech-cobalt-glow: rgba(8, 82, 219, 0.34);
-
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      --ease-tech: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
-      --color-border-subtle: rgba(10, 16, 32, 0.08);
-      --color-border-strong: rgba(10, 16, 32, 0.16);
-    }
 
     /* Frosted Tech Sticky Header + Laser Scroll Progress Beam */
     .ml-header {
-      background: rgba(255, 255, 255, 0.86);
+      background: oklch(1 0 0 / 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(10, 16, 32, 0.09);
+      border-bottom: 1px solid oklch(0.177 0.032 260 / 0.09);
       transition: box-shadow 220ms var(--ease-tech), background-color 220ms var(--ease-tech), border-color 220ms var(--ease-tech), color 220ms var(--ease-tech);
     }
     .ml-header.is-scrolled {
-      background: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 8px 28px rgba(10, 16, 32, 0.06);
+      background: oklch(1 0 0 / 0.94);
+      box-shadow: 0 8px 28px oklch(0.177 0.032 260 / 0.06);
     }
     .scroll-progress-track {
       position: absolute;
@@ -2175,8 +2189,8 @@
     }
     .ml-card:hover, .h-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(8, 82, 219, 0.24);
-      box-shadow: 0 12px 28px rgba(10, 16, 32, 0.09);
+      border-color: oklch(0.495 0.219 262 / 0.24);
+      box-shadow: 0 12px 28px oklch(0.177 0.032 260 / 0.09);
     }
     .ml-card-media::after,
     .h-card-media::after {
@@ -2185,14 +2199,14 @@
       inset: 0;
       opacity: 0;
       pointer-events: none;
-      background: radial-gradient(circle 130px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.56), transparent 72%);
+      background: radial-gradient(circle 130px at var(--mx, 50%) var(--my, 50%), oklch(1 0 0 / 0.56), transparent 72%);
       transition: opacity 220ms var(--ease-tech);
     }
     .ml-card-media.is-holo::after,
     .h-card-media.is-holo::after {
       background:
-        radial-gradient(circle 150px at var(--mx, 50%) var(--my, 50%), rgba(6, 182, 212, 0.28), rgba(8, 82, 219, 0.14) 42%, transparent 74%),
-        linear-gradient(125deg, transparent 28%, rgba(255, 255, 255, 0.42) 50%, transparent 72%);
+        radial-gradient(circle 150px at var(--mx, 50%) var(--my, 50%), oklch(0.715 0.143 215 / 0.28), oklch(0.495 0.219 262 / 0.14) 42%, transparent 74%),
+        linear-gradient(125deg, transparent 28%, oklch(1 0 0 / 0.42) 50%, transparent 72%);
     }
     .ml-card:hover .ml-card-media::after,
     .h-card:hover .h-card-media::after {
@@ -2237,9 +2251,9 @@
       margin-top: 0;
       background-color: var(--color-bg-page);
       background-image:
-        radial-gradient(56% 58% at 50% 42%, rgba(8, 82, 219, 0.075) 0%, transparent 68%),
-        linear-gradient(rgba(10, 16, 32, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(10, 16, 32, 0.03) 1px, transparent 1px);
+        radial-gradient(56% 58% at 50% 42%, oklch(0.495 0.219 262 / 0.075) 0%, transparent 68%),
+        linear-gradient(oklch(0.177 0.032 260 / 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, oklch(0.177 0.032 260 / 0.03) 1px, transparent 1px);
       background-size: 100% 100%, 36px 36px, 36px 36px;
       color: var(--color-text-primary);
       border-bottom: 1px solid var(--color-border-subtle);
@@ -2260,8 +2274,8 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(46% 50% at 50% 48%, rgba(8, 82, 219, 0.08) 0%, transparent 72%),
-        radial-gradient(32% 36% at 72% 28%, rgba(6, 182, 212, 0.06) 0%, transparent 68%);
+        radial-gradient(46% 50% at 50% 48%, oklch(0.495 0.219 262 / 0.08) 0%, transparent 72%),
+        radial-gradient(32% 36% at 72% 28%, oklch(0.715 0.143 215 / 0.06) 0%, transparent 68%);
       will-change: transform;
     }
 
@@ -2317,7 +2331,7 @@
       background:
         radial-gradient(64% 58% at 50% 48%, var(--color-bg-surface) 0%, var(--color-bg-surface-alt) 72%, var(--color-bg-subtle-hover) 100%);
       border: 1px solid var(--color-border-subtle);
-      box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-card), inset 0 1px 0 oklch(1 0 0 / 0.9);
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -2329,8 +2343,8 @@
       width: min(68%, 460px);
       aspect-ratio: 1 / 1;
       border-radius: 50%;
-      border: 1px dashed rgba(8, 82, 219, 0.14);
-      background: radial-gradient(circle, rgba(8, 82, 219, 0.045) 0%, transparent 70%);
+      border: 1px dashed oklch(0.495 0.219 262 / 0.14);
+      background: radial-gradient(circle, oklch(0.495 0.219 262 / 0.045) 0%, transparent 70%);
       pointer-events: none;
     }
 
@@ -2459,8 +2473,8 @@
     /* Futuristic Polish on Emprendedores Dark Card */
     .b2b-card {
       background: var(--tech-obsidian);
-      background-image: radial-gradient(45% 80% at 92% 14%, rgba(8, 82, 219, 0.24) 0%, transparent 72%);
-      border-color: rgba(255, 255, 255, 0.12);
+      background-image: radial-gradient(45% 80% at 92% 14%, oklch(0.495 0.219 262 / 0.24) 0%, transparent 72%);
+      border-color: oklch(1 0 0 / 0.12);
     }
 
     @media (max-width: 959px) {
@@ -2510,8 +2524,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #06b6d4, #ec4899, #feda45);
-      box-shadow: 0 0 0 2px rgba(8, 82, 219, 0.14);
+      background: linear-gradient(135deg, var(--tech-cyan), var(--arcade-pink), var(--arcade-yellow));
+      box-shadow: 0 0 0 2px oklch(0.495 0.219 262 / 0.14);
       flex-shrink: 0;
     }
     .ml-loc-arcade {
@@ -2520,8 +2534,8 @@
       gap: 6px;
       padding: 3px 10px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(8, 82, 219, 0.1), rgba(236, 72, 153, 0.12));
-      border: 1px solid rgba(8, 82, 219, 0.22);
+      background: linear-gradient(90deg, oklch(0.495 0.219 262 / 0.1), oklch(0.656 0.241 354 / 0.12));
+      border: 1px solid oklch(0.495 0.219 262 / 0.22);
       color: var(--color-accent-text-strong);
       font-size: 0.75rem;
       font-weight: 600;
@@ -2531,7 +2545,7 @@
     .ml-loc-arcade:hover {
       transform: translateY(-1px);
       border-color: var(--color-accent-solid);
-      background: linear-gradient(90deg, rgba(8, 82, 219, 0.16), rgba(236, 72, 153, 0.18));
+      background: linear-gradient(90deg, oklch(0.495 0.219 262 / 0.16), oklch(0.656 0.241 354 / 0.18));
     }
     .ml-loc-right {
       display: inline-flex;
@@ -2549,22 +2563,22 @@
       padding: 28px;
       overflow: hidden;
       background:
-        radial-gradient(48% 58% at 10% 10%, rgba(254, 218, 69, 0.24) 0%, transparent 62%),
-        radial-gradient(46% 58% at 92% 14%, rgba(236, 72, 153, 0.18) 0%, transparent 64%),
-        radial-gradient(52% 62% at 50% 100%, rgba(6, 182, 212, 0.18) 0%, transparent 65%),
-        linear-gradient(155deg, #ffffff 0%, #f1f6ff 52%, #fef7fb 100%);
-      border: 1.5px solid rgba(8, 82, 219, 0.16);
-      box-shadow: 0 18px 46px rgba(10, 16, 32, 0.08);
+        radial-gradient(48% 58% at 10% 10%, oklch(0.894 0.163 95 / 0.24) 0%, transparent 62%),
+        radial-gradient(46% 58% at 92% 14%, oklch(0.656 0.241 354 / 0.18) 0%, transparent 64%),
+        radial-gradient(52% 62% at 50% 100%, oklch(0.715 0.143 215 / 0.18) 0%, transparent 65%),
+        linear-gradient(155deg, var(--paper-0) 0%, oklch(0.968 0.014 262) 52%, oklch(0.978 0.012 354) 100%);
+      border: 1.5px solid oklch(0.495 0.219 262 / 0.16);
+      box-shadow: 0 18px 46px oklch(0.177 0.032 260 / 0.08);
     }
     .arcade-shell::before {
       content: '';
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background-image: radial-gradient(rgba(8, 82, 219, 0.075) 1px, transparent 1px);
+      background-image: radial-gradient(oklch(0.495 0.219 262 / 0.075) 1px, transparent 1px);
       background-size: 20px 20px;
-      mask-image: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.08) 100%);
-      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.08) 100%);
+      mask-image: linear-gradient(180deg, oklch(0 0 0 / 0.55) 0%, oklch(0 0 0 / 0.08) 100%);
+      -webkit-mask-image: linear-gradient(180deg, oklch(0 0 0 / 0.55) 0%, oklch(0 0 0 / 0.08) 100%);
     }
 
     .arcade-header {
@@ -2583,19 +2597,19 @@
       gap: 7px;
       padding: 4px 12px;
       border-radius: 999px;
-      background: #0a1020;
-      color: #ffffff;
+      background: var(--ink-950);
+      color: var(--paper-0);
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 500;
       margin-bottom: 8px;
-      box-shadow: 0 4px 12px rgba(10, 16, 32, 0.16);
+      box-shadow: 0 4px 12px oklch(0.177 0.032 260 / 0.16);
     }
     .arcade-eyebrow-spark {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #feda45, #ec4899, #06b6d4);
+      background: linear-gradient(135deg, var(--arcade-yellow), var(--arcade-pink), var(--tech-cyan));
     }
     .arcade-title {
       font-size: clamp(1.625rem, 3vw, 2.25rem);
@@ -2614,8 +2628,8 @@
       gap: 10px;
       padding: 8px 14px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(10, 16, 32, 0.1);
+      background: oklch(1 0 0 / 0.88);
+      border: 1px solid oklch(0.177 0.032 260 / 0.1);
       box-shadow: var(--shadow-card);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -2646,11 +2660,11 @@
 
     /* Left: Game Cabinet & Canvas */
     .arcade-cabinet {
-      background: #0b1120;
+      background: var(--arcade-cabinet);
       border-radius: 20px;
       padding: 12px;
-      border: 1.5px solid rgba(10, 16, 32, 0.18);
-      box-shadow: 0 20px 44px rgba(10, 16, 32, 0.22);
+      border: 1.5px solid oklch(0.177 0.032 260 / 0.18);
+      box-shadow: 0 20px 44px oklch(0.177 0.032 260 / 0.22);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -2663,9 +2677,9 @@
       flex-wrap: wrap;
       padding: 6px 10px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #ffffff;
+      background: oklch(1 0 0 / 0.06);
+      border: 1px solid oklch(1 0 0 / 0.1);
+      color: var(--paper-0);
     }
     .arcade-hud-group {
       display: inline-flex;
@@ -2681,51 +2695,51 @@
     .arcade-stat-lbl {
       font-family: var(--font-mono);
       font-size: 0.68rem;
-      color: #94a3b8;
+      color: oklch(0.765 0.028 260);
       text-transform: uppercase;
     }
     .arcade-stat-val {
       font-family: var(--font-display);
       font-size: 1.15rem;
       font-weight: 600;
-      color: #ffffff;
+      color: var(--paper-0);
       font-variant-numeric: tabular-nums;
     }
     .arcade-combo-badge {
       padding: 2px 9px;
       border-radius: 999px;
-      background: rgba(6, 182, 212, 0.2);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #7dd3fc;
+      background: oklch(0.715 0.143 215 / 0.2);
+      border: 1px solid oklch(0.746 0.16 233 / 0.45);
+      color: var(--arcade-sky-text);
       font-family: var(--font-mono);
       font-size: 0.74rem;
       font-weight: 600;
       transition: transform 160ms var(--ease-spring), background-color 180ms var(--ease-tech), color 180ms var(--ease-tech);
     }
     .arcade-combo-badge.is-hot {
-      background: linear-gradient(90deg, #feda45, #ec4899);
+      background: linear-gradient(90deg, var(--arcade-yellow), var(--arcade-pink));
       border-color: transparent;
-      color: #0a1020;
+      color: var(--ink-950);
     }
     .arcade-timer-pill {
       padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
+      background: oklch(1 0 0 / 0.1);
       font-family: var(--font-mono);
       font-size: 0.8rem;
       font-weight: 600;
-      color: #ffffff;
+      color: var(--paper-0);
       font-variant-numeric: tabular-nums;
     }
     .arcade-timer-pill.is-urgent {
-      background: rgba(239, 68, 68, 0.26);
-      color: #fca5a5;
+      background: oklch(0.637 0.237 25 / 0.26);
+      color: oklch(0.808 0.114 20);
     }
     .arcade-lives {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      color: #fb7185;
+      color: oklch(0.712 0.194 13);
     }
     .arcade-heart {
       width: 15px;
@@ -2740,15 +2754,15 @@
       width: 30px;
       height: 30px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #cbd5e1;
+      background: oklch(1 0 0 / 0.08);
+      border: 1px solid oklch(1 0 0 / 0.12);
+      color: oklch(0.869 0.022 260);
       display: grid;
       place-items: center;
       transition: background-color 150ms var(--ease), color 150ms var(--ease);
     }
-    .arcade-sound-btn:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
-    .arcade-sound-btn.is-muted { color: #64748b; }
+    .arcade-sound-btn:hover { background: oklch(1 0 0 / 0.16); color: var(--paper-0); }
+    .arcade-sound-btn.is-muted { color: oklch(0.58 0.032 260); }
 
     /* Overlay Screens inside Canvas */
     .arcade-overlay {
@@ -2759,7 +2773,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(10, 16, 32, 0.64);
+      background: oklch(0.177 0.032 260 / 0.64);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       transition: opacity 220ms var(--ease-tech);
@@ -2769,12 +2783,12 @@
       width: min(440px, 100%);
       max-height: 100%;
       overflow-y: auto;
-      background: rgba(255, 255, 255, 0.96);
+      background: oklch(1 0 0 / 0.96);
       color: var(--color-text-primary);
       border-radius: 18px;
       padding: 20px;
       text-align: center;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36);
+      box-shadow: 0 22px 48px oklch(0 0 0 / 0.36);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2822,24 +2836,24 @@
       font-weight: 600;
       flex-shrink: 0;
     }
-    .arcade-legend-dot--classic { background: #dce8fb; color: #05338c; }
-    .arcade-legend-dot--holo { background: linear-gradient(135deg, #0852db, #ec4899, #06b6d4); color: #ffffff; }
-    .arcade-legend-dot--fever { background: #fef08a; color: #854d0e; }
-    .arcade-legend-dot--bad { background: #fee2e2; color: #b91c1c; }
+    .arcade-legend-dot--classic { background: var(--cobalt-100); color: var(--cobalt-800); }
+    .arcade-legend-dot--holo { background: linear-gradient(135deg, var(--cobalt-600), var(--arcade-pink), var(--tech-cyan)); color: var(--paper-0); }
+    .arcade-legend-dot--fever { background: oklch(0.945 0.129 101); color: oklch(0.42 0.114 62); }
+    .arcade-legend-dot--bad { background: oklch(0.936 0.032 24); color: oklch(0.44 0.175 24); }
 
     .arcade-play-btn {
       width: 100%;
       padding: 13px 20px;
       border-radius: 12px;
-      background: linear-gradient(95deg, #0852db 0%, #2563eb 52%, #06b6d4 100%);
-      color: #ffffff;
+      background: linear-gradient(95deg, var(--cobalt-600) 0%, var(--arcade-blue-mid) 52%, var(--tech-cyan) 100%);
+      color: var(--paper-0);
       font-family: var(--font-display);
       font-size: 1rem;
       font-weight: 600;
-      box-shadow: 0 10px 24px rgba(8, 82, 219, 0.34);
+      box-shadow: 0 10px 24px oklch(0.495 0.219 262 / 0.34);
       transition: transform 160ms var(--ease-spring), box-shadow 160ms var(--ease-tech);
     }
-    .arcade-play-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 28px rgba(8, 82, 219, 0.42); }
+    .arcade-play-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 28px oklch(0.495 0.219 262 / 0.42); }
     .arcade-play-btn:active { transform: scale(0.98); }
 
     .arcade-result-kicker {
@@ -2872,7 +2886,7 @@
     .arcade-picker-wrap {
       width: 100%;
       text-align: left;
-      background: #f5f9ff;
+      background: oklch(0.976 0.01 262);
       border: 1px solid var(--color-accent-border);
       border-radius: 12px;
       padding: 10px;
@@ -2895,7 +2909,7 @@
     .arcade-pick-btn {
       padding: 6px 4px;
       border-radius: 10px;
-      background: #ffffff;
+      background: var(--paper-0);
       border: 1.5px solid var(--color-border-subtle);
       display: flex;
       flex-direction: column;
@@ -2907,7 +2921,7 @@
     .arcade-pick-btn.is-picked {
       border-color: var(--color-accent-solid);
       background: var(--color-accent-subtle);
-      box-shadow: 0 0 0 2px rgba(8, 82, 219, 0.16);
+      box-shadow: 0 0 0 2px oklch(0.495 0.219 262 / 0.16);
     }
     .arcade-pick-btn img {
       width: 40px;
@@ -2934,8 +2948,8 @@
 
     /* Right Panel: Prize Ladder & Rules */
     .arcade-sidebar {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(10, 16, 32, 0.1);
+      background: oklch(1 0 0 / 0.9);
+      border: 1px solid oklch(0.177 0.032 260 / 0.1);
       border-radius: 20px;
       padding: 20px;
       display: flex;
@@ -2965,9 +2979,9 @@
       transition: transform 200ms var(--ease-spring), border-color 200ms var(--ease-tech), background-color 200ms var(--ease-tech), box-shadow 200ms var(--ease-tech);
     }
     .arcade-tier.is-unlocked {
-      background: #ffffff;
+      background: var(--paper-0);
       border-color: var(--color-accent-solid);
-      box-shadow: 0 8px 20px rgba(8, 82, 219, 0.14);
+      box-shadow: 0 8px 20px oklch(0.495 0.219 262 / 0.14);
       transform: translateX(3px);
     }
     .arcade-tier-medal {
@@ -2981,9 +2995,9 @@
       font-size: 0.85rem;
       flex-shrink: 0;
     }
-    .arcade-tier-medal--1 { background: #e0ecff; color: #05338c; }
-    .arcade-tier-medal--2 { background: linear-gradient(135deg, #0852db, #ec4899); color: #ffffff; }
-    .arcade-tier-medal--3 { background: linear-gradient(135deg, #f59e0b, #feda45); color: #0a1020; }
+    .arcade-tier-medal--1 { background: oklch(0.935 0.032 262); color: var(--cobalt-800); }
+    .arcade-tier-medal--2 { background: linear-gradient(135deg, var(--cobalt-600), var(--arcade-pink)); color: var(--paper-0); }
+    .arcade-tier-medal--3 { background: linear-gradient(135deg, var(--arcade-amber), var(--arcade-yellow)); color: var(--ink-950); }
     .arcade-tier-info { flex: 1; min-width: 0; }
     .arcade-tier-pts {
       font-family: var(--font-mono);
@@ -3014,7 +3028,7 @@
     }
     .arcade-tier.is-unlocked .arcade-tier-check {
       background: var(--color-success-solid);
-      color: #ffffff;
+      color: var(--paper-0);
     }
 
     .arcade-claimed-box {
@@ -3089,7 +3103,7 @@
       min-height: 360px;
       border-radius: 14px;
       overflow: hidden;
-      background: #0b142b;
+      background: var(--arcade-stage-3d);
       user-select: none;
       -webkit-user-select: none;
     }
@@ -3110,9 +3124,9 @@
       z-index: 3;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(10, 16, 32, 0.78);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #ffffff;
+      background: oklch(0.177 0.032 260 / 0.78);
+      border: 1px solid oklch(0.746 0.16 233 / 0.45);
+      color: var(--paper-0);
       font-family: var(--font-display);
       font-size: 0.92rem;
       font-weight: 600;
@@ -3128,10 +3142,10 @@
       transform: translateX(-50%) translateY(0) scale(1);
     }
     .stack3d-callout.is-perfect {
-      background: linear-gradient(95deg, #0852db, #ec4899, #feda45);
+      background: linear-gradient(95deg, var(--cobalt-600), var(--arcade-pink), var(--arcade-yellow));
       border-color: transparent;
-      color: #ffffff;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      color: var(--paper-0);
+      text-shadow: 0 1px 4px oklch(0 0 0 / 0.3);
     }
     .stack3d-tap-hint {
       position: absolute;
@@ -3141,9 +3155,9 @@
       z-index: 3;
       padding: 5px 13px;
       border-radius: 999px;
-      background: rgba(7, 11, 20, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #cbd5e1;
+      background: oklch(0.145 0.025 260 / 0.72);
+      border: 1px solid oklch(1 0 0 / 0.16);
+      color: oklch(0.869 0.022 260);
       font-size: 0.74rem;
       pointer-events: none;
       white-space: nowrap;
@@ -3162,11 +3176,11 @@
       gap: 10px;
       padding: 6px 8px 6px 14px;
       border-radius: 999px;
-      background: rgba(10, 16, 32, 0.86);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #e2e8f0;
+      background: oklch(0.177 0.032 260 / 0.86);
+      border: 1px solid oklch(0.746 0.16 233 / 0.45);
+      color: oklch(0.929 0.013 260);
       font-size: 0.76rem;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 26px oklch(0 0 0 / 0.4);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
@@ -3175,7 +3189,7 @@
       padding: 5px 12px;
       border-radius: 999px;
       background: var(--cobalt-600);
-      color: #ffffff;
+      color: var(--paper-0);
       font-weight: 600;
       font-size: 0.75rem;
     }
@@ -3466,7 +3480,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(110deg, transparent 28%, rgba(255, 255, 255, 0.24) 50%, transparent 72%);
+      background: linear-gradient(110deg, transparent 28%, oklch(1 0 0 / 0.24) 50%, transparent 72%);
       transform: translateX(-115%);
       transition: transform 520ms var(--ease-paper);
       pointer-events: none;
@@ -3486,8 +3500,8 @@
     }
     .ml-card:hover, .h-card:hover {
       --lift: -4px;
-      border-color: rgba(8, 82, 219, 0.28);
-      box-shadow: 0 14px 30px rgba(10, 16, 32, 0.1);
+      border-color: oklch(0.495 0.219 262 / 0.28);
+      box-shadow: 0 14px 30px oklch(0.177 0.032 260 / 0.1);
     }
     .ml-card-media img, .h-card-media img {
       transition: transform 320ms var(--ease-paper), filter 320ms var(--ease-paper);
@@ -3495,7 +3509,7 @@
     .ml-card:hover .ml-card-media img,
     .h-card:hover .h-card-media img {
       transform: translate3d(0, -3px, 0) scale(1.055);
-      filter: drop-shadow(0 10px 18px rgba(10, 16, 32, 0.16));
+      filter: drop-shadow(0 10px 18px oklch(0.177 0.032 260 / 0.16));
     }
 
     /* Filter / Tab Staggered Micro-Cascade (< 260ms total budget) */
@@ -3529,15 +3543,15 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 52px;
-      height: 52px;
-      padding: 4px;
-      border-radius: 12px;
-      background: #ffffff;
-      border: 1.5px solid rgba(8, 82, 219, 0.28);
-      box-shadow: 0 12px 26px rgba(10, 16, 32, 0.22);
+      width: 78px;
+      height: 78px;
+      padding: 6px;
+      border-radius: 16px;
+      background: var(--paper-0);
+      border: 2px solid var(--color-accent-solid);
+      box-shadow: 0 18px 38px oklch(0.177 0.032 260 / 0.28), 0 0 0 4px oklch(0.495 0.219 262 / 0.18);
       pointer-events: none;
-      z-index: 140;
+      z-index: 200;
       will-change: transform, opacity;
       display: grid;
       place-items: center;
@@ -3546,6 +3560,25 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      filter: drop-shadow(0 4px 8px oklch(0.177 0.032 260 / 0.16));
+    }
+    .zc-fly-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--color-accent-solid);
+      color: var(--color-text-on-accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--paper-0);
+      box-shadow: 0 4px 10px oklch(0.177 0.032 260 / 0.22);
     }
 
     /* Pack Progress Bar Unlock Shimmer */
@@ -3558,7 +3591,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(105deg, transparent 25%, rgba(27, 107, 58, 0.14) 50%, transparent 75%);
+      background: linear-gradient(105deg, transparent 25%, oklch(0.468 0.112 152 / 0.14) 50%, transparent 75%);
       transform: translateX(-100%);
       animation: zcUnlockSweep 680ms var(--ease-paper) forwards;
       pointer-events: none;
@@ -3633,8 +3666,8 @@
       padding: 18px 0;
       border-top: 1px solid var(--color-border-subtle);
       border-bottom: 1px solid var(--color-border-subtle);
-      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, oklch(0 0 0) 8%, oklch(0 0 0) 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, oklch(0 0 0) 8%, oklch(0 0 0) 92%, transparent 100%);
     }
     .clients-marquee-track {
       display: flex;
@@ -4075,18 +4108,7 @@
         <div class="studio-col studio-controls">
           <div>
             <div class="control-label">
-              <span><span class="step-badge">1</span>Acabado del sticker</span>
-              <span id="materialNote" class="control-note">Precio base</span>
-            </div>
-            <div class="seg-group soft grid-2" id="materialOptions" role="tablist">
-              <span class="seg-item active" role="tab" tabindex="0" data-action="set-mat" data-mat="clasico">Sticker clásico</span>
-              <span class="seg-item" role="tab" tabindex="0" data-action="set-mat" data-mat="holografico">Holográfico</span>
-            </div>
-          </div>
-
-          <div>
-            <div class="control-label">
-              <span><span class="step-badge">2</span>Tamaño (lado mayor)</span>
+              <span><span class="step-badge">1</span>Tamaño (lado mayor)</span>
               <span class="tnum" id="studioSizeVal">7 cm</span>
             </div>
             <div class="seg-group soft grid-4" id="sizePresets" role="tablist">
@@ -4113,7 +4135,7 @@
 
           <div>
             <div class="control-label">
-              <span><span class="step-badge">3</span><span id="studioQtyLabel">Cantidad</span></span>
+              <span><span class="step-badge">2</span><span id="studioQtyLabel">Cantidad</span></span>
               <span class="tnum" id="studioQtyVal">10 u.</span>
             </div>
             <div class="seg-group soft grid-4" id="qtyPresets" role="tablist">
@@ -4159,7 +4181,7 @@
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
             </span>
             <h3>Elegís formato y medida</h3>
-            <p>Seleccioná clásico, holográfico, logos o pack mix y probá la referencia en termo o tarjeta</p>
+            <p>Seleccioná stickers clásicos o holográficos, elegí la medida y probá la referencia en termo o tarjeta</p>
           </div>
           <div class="step-card">
             <span class="step-card-ico">
@@ -4190,7 +4212,7 @@
           </details>
           <details class="faq-item">
             <summary>¿Puedo combinar varios diseños en un mismo pedido?<span class="faq-plus"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
-            <div class="faq-answer">Sí. Elegí la opción Pack Mix o subí todos tus archivos juntos: el descuento por volumen (15%, 25% o 35% OFF) se calcula sobre la suma total de stickers.</div>
+            <div class="faq-answer">Sí. Subí todos tus archivos juntos: el descuento por volumen (15%, 25% o 35% OFF) se calcula sobre la suma total de stickers.</div>
           </details>
           <details class="faq-item">
             <summary>¿Los personalizados tienen la misma garantía de 6 meses?<span class="faq-plus"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
@@ -4224,7 +4246,7 @@
             <p class="arcade-sub" id="arcadeSectionSub">Cada piso toma la silueta real de los stickers de la tienda. Mantené el equilibrio y desbloqueá hasta 3 stickers de regalo</p>
           </div>
           <div class="arcade-record-pill">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#0852db" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-solid)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
             <div>
               <span class="arcade-record-label" id="arcadeRecordLabel">Tu récord 3D</span>
               <strong class="arcade-record-val tnum" id="arcadeHighScore">0 pts</strong>
@@ -5718,7 +5740,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       {
         id: 'clasico',
         title: 'Stickers Clásicos',
-        desc: 'Troquelados con colores plenos que bancan agua, sol y lavados diarios',
+        desc: 'Troquelados con colores plenos que bancan agua, sol y lavados diarios · Precio base',
         mat: 'clasico',
         recQty: 10,
         recSize: 7,
@@ -5739,7 +5761,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       {
         id: 'holografico',
         title: 'Stickers Holográficos',
-        desc: 'Efecto arcoíris tornasolado que brilla y cambia de color con la luz',
+        desc: 'Efecto arcoíris tornasolado que brilla y cambia de color con la luz · +$200 c/u',
         mat: 'holografico',
         recQty: 10,
         recSize: 7,
@@ -5756,47 +5778,6 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
             <rect x="58" y="28" width="104" height="104" rx="24" fill="url(#ctHolo)"/>
             <path d="M116 46 L90 88 H113 L103 118 L134 74 H111 Z" fill="#feda45"/>
             <path d="M58 58 L162 110" stroke="rgba(255,255,255,0.34)" stroke-width="14" stroke-linecap="round"/>
-          </g>
-        </svg>`
-      },
-      {
-        id: 'emprendedores',
-        title: 'Logos Emprendedores',
-        desc: 'Ideales para packaging, bolsas, frascos y cajas con precios mayoristas',
-        mat: 'clasico',
-        recQty: 50,
-        recSize: 5,
-        svg: `<svg viewBox="0 0 220 165" fill="none">
-          <rect x="34" y="34" width="152" height="104" rx="18" fill="#fbece4" stroke="#aa4f13" stroke-width="3"/>
-          <circle cx="80" cy="86" r="30" fill="#ffffff"/>
-          <circle cx="80" cy="86" r="24" fill="#aa4f13"/>
-          <text x="80" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="14" fill="#ffffff">LOGO</text>
-          <circle cx="144" cy="70" r="24" fill="#ffffff"/>
-          <circle cx="144" cy="70" r="19" fill="#0b162d"/>
-          <text x="144" y="75" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="12" fill="#feda45">x50</text>
-          <rect x="120" y="106" width="48" height="12" rx="6" fill="#0852db"/>
-        </svg>`
-      },
-      {
-        id: 'mix',
-        title: 'Pack Mix Varios Diseños',
-        desc: 'Subí varios diseños distintos y sumá descuento por la cantidad total',
-        mat: 'clasico',
-        recQty: 25,
-        recSize: 7,
-        svg: `<svg viewBox="0 0 220 165" fill="none">
-          <g transform="rotate(-14 68 92)">
-            <rect x="26" y="42" width="76" height="76" rx="18" fill="#ffffff"/>
-            <rect x="33" y="49" width="62" height="62" rx="13" fill="#bc1d3c"/>
-          </g>
-          <g transform="rotate(12 152 90)">
-            <rect x="116" y="42" width="76" height="76" rx="18" fill="#ffffff"/>
-            <rect x="123" y="49" width="62" height="62" rx="13" fill="#197276"/>
-          </g>
-          <g transform="rotate(-2 110 78)">
-            <rect x="66" y="26" width="88" height="88" rx="22" fill="#ffffff"/>
-            <rect x="74" y="34" width="72" height="72" rx="16" fill="#feda45"/>
-            <text x="110" y="77" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="18" fill="#0b162d">MIX</text>
           </g>
         </svg>`
       }
@@ -5865,12 +5846,9 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       const s = state.studio;
       const has = s.designs.length > 0;
       const totalUnits = has ? s.designs.reduce((a, d) => a + d.qty, 0) : s.defaultQty;
-      const notes = {
-        clasico: 'Precio base · Colores plenos',
-        holografico: '+$200 c/u · Brillo tornasol'
-      };
-      $('#materialNote').textContent = notes[s.mat] || '';
-      $$('#materialOptions .seg-item').forEach(el => el.classList.toggle('active', el.dataset.mat === s.mat));
+      if ($('#materialNote')) {
+        $('#materialNote').textContent = s.mat === 'holografico' ? '+$200 c/u · Brillo tornasol' : 'Precio base · Colores plenos';
+      }
       $$('#sizePresets .seg-item').forEach(el => el.classList.toggle('active', Number(el.dataset.size) === s.size));
       $$('#qtyPresets .seg-item').forEach(el => el.classList.toggle('active', Number(el.dataset.qty) === s.defaultQty));
 
@@ -6068,45 +6046,69 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       if (!silent) toast(item.qty > 1 ? `Sumaste ${item.qty} u. al carrito` : 'Sumado al carrito');
     }
 
-    function animateFlyToCart(sourceEl, imgSrc) {
-      if (!sourceEl || !imgSrc || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function animateFlyToCart(sourceEl, imgSrc, qty = 1) {
+      if (!sourceEl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const desktopCart = $('.header-cart-btn');
       const mobileCart = $('.bnav-item[data-action="open-cart"]');
       const targetEl = (desktopCart && desktopCart.offsetParent !== null) ? desktopCart : mobileCart;
       if (!targetEl) return;
 
-      const card = sourceEl.closest('.ml-card, .h-card');
-      const originEl = card ? (card.querySelector('img') || sourceEl) : sourceEl;
+      const card = sourceEl.closest('.ml-card, .h-card, .quickview-box');
+      const originImg = card ? card.querySelector('.ml-card-media img, .h-card-media img, .qv-stage img, img') : null;
+      const resolvedSrc = originImg?.currentSrc || originImg?.src || imgSrc;
+      if (!resolvedSrc) return;
+
+      const originEl = originImg || sourceEl;
       const sRect = originEl.getBoundingClientRect();
       const tRect = targetEl.getBoundingClientRect();
       if (!sRect.width || !tRect.width) return;
 
+      const half = 39;
       const flyer = document.createElement('div');
       flyer.className = 'zc-fly-sticker';
-      flyer.innerHTML = `<img src="${esc(imgSrc)}" alt="" />`;
+      flyer.innerHTML = `<img src="${esc(resolvedSrc)}" alt="" /><span class="zc-fly-badge">+${qty}</span>`;
       document.body.appendChild(flyer);
 
-      const startX = sRect.left + sRect.width / 2 - 26;
-      const startY = sRect.top + sRect.height / 2 - 26;
-      const endX = tRect.left + tRect.width / 2 - 26;
-      const endY = tRect.top + tRect.height / 2 - 26;
-      const ctrlX = (startX + endX) / 2 + (endX > startX ? -36 : 36);
-      const ctrlY = Math.min(startY, endY) - 72;
+      const startX = sRect.left + sRect.width / 2 - half;
+      const startY = sRect.top + sRect.height / 2 - half;
+      const endX = tRect.left + tRect.width / 2 - half;
+      const endY = tRect.top + tRect.height / 2 - half;
 
-      const dur = 420;
+      /* Keep the curved flight arc clearly visible inside the viewport */
+      const vw = window.innerWidth;
+      const midX = (startX + endX) / 2;
+      const lateralPull = endX > startX ? -70 : 70;
+      const ctrlX = Math.max(24, Math.min(vw - 102, midX + lateralPull));
+      const ctrlY = endY < startY
+        ? Math.max(36, Math.min(startY - 64, (startY + endY) * 0.38))
+        : Math.max(28, startY - 120);
+
+      const dur = 940;
       const t0 = performance.now();
       const step = (now) => {
         const raw = Math.min(1, (now - t0) / dur);
-        /* Emphasized decelerate curve */
-        const t = 1 - Math.pow(1 - raw, 3);
+        /* Smooth ease-in-out curve so the user tracks lift, flight, and landing */
+        const t = raw < 0.5
+          ? 2 * raw * raw
+          : 1 - Math.pow(-2 * raw + 2, 2) / 2;
         const inv = 1 - t;
         const x = inv * inv * startX + 2 * inv * t * ctrlX + t * t * endX;
         const y = inv * inv * startY + 2 * inv * t * ctrlY + t * t * endY;
-        const scale = 1 - t * 0.64;
-        const rot = (endX >= startX ? 1 : -1) * Math.sin(t * Math.PI) * 14;
-        const op = raw > 0.78 ? Math.max(0, 1 - (raw - 0.78) / 0.22) : 1;
+
+        /* Brief pop-up on lift (0..0.18), sustained visibility mid-flight, gentle shrink at cart */
+        let scale;
+        if (raw < 0.18) {
+          scale = 0.88 + (raw / 0.18) * 0.30;
+        } else {
+          const ft = (raw - 0.18) / 0.82;
+          scale = 1.18 - ft * ft * 0.78;
+        }
+        const rot = (endX >= startX ? 1 : -1) * Math.sin(raw * Math.PI) * 18;
+        const op = raw > 0.86 ? Math.max(0, 1 - (raw - 0.86) / 0.14) : 1;
+
         flyer.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
         flyer.style.opacity = op.toFixed(3);
+
         if (raw < 1) {
           requestAnimationFrame(step);
         } else {
@@ -6114,6 +6116,13 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
           targetEl.classList.remove('zc-cart-bump');
           void targetEl.offsetWidth;
           targetEl.classList.add('zc-cart-bump');
+          ['#cartBadge', '#headerCartBadge'].forEach(sel => {
+            const b = $(sel);
+            if (!b) return;
+            b.classList.remove('sc-pop');
+            void b.offsetWidth;
+            b.classList.add('sc-pop');
+          });
         }
       };
       requestAnimationFrame(step);
@@ -6142,7 +6151,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         sourceBtn.classList.remove('is-confirmed');
         void sourceBtn.offsetWidth;
         sourceBtn.classList.add('is-confirmed');
-        animateFlyToCart(sourceBtn, thumb);
+        animateFlyToCart(sourceBtn, thumb, qty);
       }
     }
 
@@ -6481,13 +6490,9 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         if (chosen) {
           state.studio.presetType = chosen.id;
           state.studio.mat = chosen.mat;
-          state.studio.defaultQty = chosen.recQty;
-          state.studio.size = chosen.recSize;
           renderCustomTypeCards();
           updateStudio();
-          const st = $('#estudio');
-          if (st) st.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          toast(`Elegiste: ${chosen.title}`);
+          toast(`Seleccionaste: ${chosen.title}`);
         }
       }
       else if (act === 'wa-custom-quote') {
@@ -6499,8 +6504,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
 Diseños cargados: ${s.designs.length} (${s.designs.map(d => `${d.name} x${d.qty}`).join(', ')})` : '';
         openWA(`Hola ZC Vinilos, Quiero pedir stickers personalizados:
 
-Opción: ${tObj.title}
-Acabado: ${ml}
+Tipo: ${tObj.title}
 Medida: ${fmtCm(s.size)} cm
 Cantidad total: ${totalUnits} u. (${ars(unit)} c/u)
 Total estimado: ${ars(total)}${dLine}
@@ -6608,7 +6612,8 @@ Ahora te paso mis archivos por acá.`);
       else if (act === 'qv-add-qty') {
         const p = getProducts().find(x => x.id === state.qv.productId);
         const qty = Math.max(1, Number(btn.dataset.qty) || 1);
-        if (p) await addCatalogProductToCart(p, state.qv.size, qty);
+        const qvOrigin = $('#qvStage img') || btn;
+        if (p) await addCatalogProductToCart(p, state.qv.size, qty, qvOrigin);
         closeOverlays();
       }
       else if (act === 'wa-restock') openWA(`Hola ZC Vinilos, Vi que "${btn.dataset.name}" figura agotado. ¿Me avisan cuando vuelva a entrar?`);
@@ -6634,15 +6639,18 @@ Ahora te paso mis archivos por acá.`);
       else if (act === 'design-rm') { state.studio.designs.splice(Number(btn.dataset.idx), 1); updateStudio(); }
       else if (act === 'clear-studio-designs') { state.studio.designs = []; updateStudio(); }
       else if (act === 'add-custom-cart') {
-        const { unit } = updateStudio();
+        const { unit, totalUnits } = updateStudio();
         const s = state.studio;
         const ml = s.mat === 'holografico' ? 'Holográfico' : 'Sticker clásico';
         const szTxt = fmtCm(s.size);
         if (s.designs.length) {
           s.designs.forEach(d => addToCart({ key: `custom_${d.id}_${s.mat}_${s.size}`, kind: 'custom', name: `Personalizado: ${d.name}`, meta: `${ml}, ${szTxt} cm`, price: unit, qty: d.qty, thumb: d.thumb }, true));
+          animateFlyToCart(btn, s.designs[0].thumb, totalUnits);
           toast(`${s.designs.length} ${s.designs.length === 1 ? 'diseño sumado' : 'diseños sumados'} al carrito`);
         } else {
-          addToCart({ key: `custom_wa_${s.mat}_${s.size}`, kind: 'custom', name: 'Personalizado (por WhatsApp)', meta: `${ml}, ${szTxt} cm`, price: unit, qty: s.defaultQty, thumb: makeStickerSVG('TU DISEÑO', `${szTxt} cm`, '#0852db', '#b3157c', 'ZC') });
+          const fallbackThumb = makeStickerSVG('TU DISEÑO', `${szTxt} cm`, '#0852db', '#b3157c', 'ZC');
+          addToCart({ key: `custom_wa_${s.mat}_${s.size}`, kind: 'custom', name: 'Personalizado (por WhatsApp)', meta: `${ml}, ${szTxt} cm`, price: unit, qty: s.defaultQty, thumb: fallbackThumb });
+          animateFlyToCart(btn, fallbackThumb, s.defaultQty);
         }
       }
 
@@ -8562,6 +8570,7 @@ Ahora te paso mis archivos por acá.`);
       gs.maxStreak = 0;
       gs.safeBonus = 0;
       gs.shake = 0;
+      gs.failElapsed = 0;
       gs.skyT = 0;
       gs.lastWonTier = null;
       gs.selectedPrizeId = 'surprise';
@@ -8594,24 +8603,49 @@ Ahora te paso mis archivos por acá.`);
       $('#stack3dTapHint')?.classList.add('hidden');
 
       if (absDelta > act.safeRadius) {
+        gs.mode = 'failing';
+        gs.failElapsed = 0;
         guideGroup.visible = false;
+        controls.enabled = false;
+        stageWrap.classList.remove('is-playing');
+
+        /* Let the misplaced sticker visibly tip over the edge and plummet past the tower */
         gs.fallen.push({
           x: act.x, y: act.y, z: act.z,
-          vx: isX ? dirSign * (2.2 + absDelta * 0.45) : 0,
-          vy: 0.9,
-          vz: isX ? 0 : dirSign * (2.2 + absDelta * 0.45),
+          vx: isX ? dirSign * (1.75 + Math.min(absDelta, 2.4) * 0.35) : 0,
+          vy: 0.45,
+          vz: isX ? 0 : dirSign * (1.75 + Math.min(absDelta, 2.4) * 0.35),
           rx: 0, ry: 0, rz: 0,
-          vrx: isX ? 0.4 : dirSign * 4.6,
-          vry: 1.1,
-          vrz: isX ? -dirSign * 4.6 : 0.4,
-          life: 2.4,
+          vrx: isX ? 0.45 : dirSign * 4.4,
+          vry: 0.95,
+          vrz: isX ? -dirSign * 4.4 : 0.45,
+          life: 3.4,
+          isMissPiece: true,
           mesh: act.mesh
         });
+
+        /* Make the top layers shudder on impact */
+        if (top) {
+          top.wobble = 1.35;
+          top.wobbleAxis = isX ? 'z' : 'x';
+          top.wobbleDir = isX ? -dirSign : dirSign;
+        }
+        if (gs.stack.length > 1) {
+          const prevLayer = gs.stack[gs.stack.length - 2];
+          prevLayer.wobble = 0.85;
+          prevLayer.wobbleAxis = isX ? 'z' : 'x';
+          prevLayer.wobbleDir = isX ? -dirSign : dirSign;
+        }
+
+        /* Gently pull camera back & tilt slightly lower so the player watches it fall */
+        const fallFocusY = Math.max(0.35, top.y - 1.15);
+        gs.camGoalTarget.set(top.x * 0.35, fallFocusY, top.z * 0.35);
+        gs.camGoalPos.set(7.8 + top.x * 0.35, top.y + 4.3, 7.8 + top.z * 0.35);
+
         gs.active = null;
-        gs.shake = 0.28;
+        gs.shake = 0.34;
         playSound('miss');
-        showCallout('¡SE DESEQUILIBRÓ!', false);
-        endRound();
+        showCallout('¡SE CAYÓ!', false);
         return;
       }
 
@@ -8910,9 +8944,11 @@ Ahora te paso mis archivos por acá.`);
         }
       }
 
+      const towerTopY = gs.stack.length ? gs.stack[gs.stack.length - 1].y : 0;
+      const fallFloorY = Math.min(-10, towerTopY - 12);
       for (let i = gs.fallen.length - 1; i >= 0; i--) {
         const sc = gs.fallen[i];
-        sc.vy -= 14.5 * dt;
+        sc.vy -= 13.5 * dt;
         sc.x += sc.vx * dt;
         sc.y += sc.vy * dt;
         sc.z += sc.vz * dt;
@@ -8922,9 +8958,17 @@ Ahora te paso mis archivos por acá.`);
         sc.life -= dt;
         sc.mesh.position.set(sc.x, sc.y, sc.z);
         sc.mesh.rotation.set(sc.rx, sc.ry, sc.rz);
-        if (sc.life <= 0 || sc.y < -14) {
+        if (sc.life <= 0 || sc.y < fallFloorY) {
           disposeMesh(sc.mesh, true);
           gs.fallen.splice(i, 1);
+        }
+      }
+
+      if (gs.mode === 'failing') {
+        gs.failElapsed = (gs.failElapsed || 0) + dt;
+        const missStillFalling = gs.fallen.some(f => f.isMissPiece);
+        if (gs.failElapsed >= 1.65 || (gs.failElapsed >= 1.15 && !missStillFalling)) {
+          endRound();
         }
       }
 
@@ -8958,7 +9002,7 @@ Ahora te paso mis archivos por acá.`);
         }
       }
 
-      if (gs.mode === 'playing') {
+      if (gs.mode === 'playing' || gs.mode === 'failing') {
         const lerpF = Math.min(1, dt * 4.2);
         camera.position.lerp(gs.camGoalPos, lerpF);
         controls.target.lerp(gs.camGoalTarget, lerpF);
@@ -9004,7 +9048,8 @@ Ahora te paso mis archivos por acá.`);
         syncHUD();
       },
       onDeactivate() {
-        if (gs.mode === 'playing') {
+        if (gs.mode === 'playing' || gs.mode === 'failing') {
+          gs.failElapsed = 0;
           gs.mode = 'idle';
           guideGroup.visible = false;
           stageWrap.classList.remove('is-playing');
