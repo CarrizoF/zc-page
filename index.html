@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ZC Vinilos | Stickers Clásicos y Holográficos en Punta Alta y Bahía Blanca</title>
   <meta name="description" content="Stickers y calcos clásicos y holográficos resistentes al agua y sol. Catálogo, personalizados por volumen y garantía 6 meses en Punta Alta, Bahía Blanca y envíos a todo el país." />
-  <meta name="theme-color" content="#F6F4EF" />
+  <meta name="theme-color" content="#F2F5FA" />
 
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_AR" />
@@ -18,7 +18,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -2053,6 +2053,712 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
+
+    /* =====================================================================
+       SCROLLCRAFT & FUTURISTIC PRECISION LAB UPGRADE (Motion Design)
+       Cool-Tech Surfaces · Optical Focus Blur Reveals · Sticky 3D Pack Reel
+       ===================================================================== */
+    :root {
+      --paper-0: #ffffff;
+      --paper-50: #f2f5fa;
+      --paper-100: #e7edf6;
+      --paper-150: #dce4f0;
+      --paper-200: #cbd5e4;
+
+      --ink-950: #0a1020;
+      --ink-800: #172036;
+      --ink-600: #475569;
+      --ink-500: #64748b;
+
+      --tech-obsidian: #070b14;
+      --tech-surface: #0e1526;
+      --tech-surface-2: #151f36;
+      --tech-cyan: #06b6d4;
+      --tech-cyan-glow: rgba(6, 182, 212, 0.28);
+      --tech-cobalt-glow: rgba(8, 82, 219, 0.34);
+
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease-tech: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+      --color-border-subtle: rgba(10, 16, 32, 0.08);
+      --color-border-strong: rgba(10, 16, 32, 0.16);
+    }
+
+    /* Frosted Tech Sticky Header + Laser Scroll Progress Beam */
+    .ml-header {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(10, 16, 32, 0.09);
+      transition: box-shadow 220ms var(--ease-tech), background-color 220ms var(--ease-tech);
+    }
+    .ml-header.is-scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 28px rgba(10, 16, 32, 0.06);
+    }
+    .scroll-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: transparent;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .scroll-progress-bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--cobalt-600) 0%, var(--tech-cyan) 100%);
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    /* Subtle Tech Precision Grid on Hero */
+    .hero-full {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--color-bg-page);
+      background-image:
+        radial-gradient(60% 70% at 86% 18%, rgba(8, 82, 219, 0.09) 0%, transparent 65%),
+        radial-gradient(45% 55% at 14% 88%, rgba(6, 182, 212, 0.08) 0%, transparent 68%),
+        linear-gradient(rgba(10, 16, 32, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10, 16, 32, 0.032) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    .hero-copy,
+    .hero-gallery-item--main,
+    .hero-gallery-side {
+      will-change: transform, opacity, filter;
+    }
+    .hero-gallery-item {
+      position: relative;
+      transition: transform 320ms var(--ease-tech), box-shadow 320ms var(--ease-tech), border-color 240ms var(--ease-tech);
+    }
+    .hero-gallery-item:hover {
+      border-color: rgba(8, 82, 219, 0.34);
+      box-shadow: 0 14px 32px rgba(10, 16, 32, 0.12);
+    }
+    .hero-promo-slot {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(8, 82, 219, 0.16);
+      border-left: 3px solid var(--color-accent-solid);
+    }
+    .hero-promo-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* Pack Banner Upgrade */
+    .promo-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pack-reel-jump-btn {
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-color: var(--color-accent-border);
+      color: var(--color-accent-text);
+      background: var(--color-accent-subtle);
+    }
+    .pack-reel-jump-btn:hover {
+      background: var(--color-accent-solid);
+      border-color: var(--color-accent-solid);
+      color: var(--color-text-on-accent);
+    }
+
+    /* Optical Focus-Blur Scroll Reveals (Motion Design: Blur + Lift + Scale) */
+    .sc-motion-on [data-sc-reveal] {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translate3d(0, 22px, 0) scale(0.985);
+      transition:
+        opacity 520ms var(--ease-tech) var(--sc-delay, 0ms),
+        filter 560ms var(--ease-tech) var(--sc-delay, 0ms),
+        transform 560ms var(--ease-tech) var(--sc-delay, 0ms);
+      will-change: opacity, filter, transform;
+    }
+    .sc-motion-on [data-sc-reveal="in"] {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Tactile Futuristic Specular Card Sheen (Desktop fine pointer) */
+    .ml-card, .h-card {
+      position: relative;
+      transition: transform 240ms var(--ease-tech), border-color 180ms var(--ease-tech), box-shadow 240ms var(--ease-tech);
+    }
+    .ml-card:hover, .h-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(8, 82, 219, 0.24);
+      box-shadow: 0 12px 28px rgba(10, 16, 32, 0.09);
+    }
+    .ml-card-media::after,
+    .h-card-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      background: radial-gradient(circle 130px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.56), transparent 72%);
+      transition: opacity 220ms var(--ease-tech);
+    }
+    .ml-card-media.is-holo::after,
+    .h-card-media.is-holo::after {
+      background:
+        radial-gradient(circle 150px at var(--mx, 50%) var(--my, 50%), rgba(6, 182, 212, 0.28), rgba(8, 82, 219, 0.14) 42%, transparent 74%),
+        linear-gradient(125deg, transparent 28%, rgba(255, 255, 255, 0.42) 50%, transparent 72%);
+    }
+    .ml-card:hover .ml-card-media::after,
+    .h-card:hover .h-card-media::after {
+      opacity: 1;
+    }
+    .ml-card-media img,
+    .h-card-media img {
+      transition: transform 320ms var(--ease-tech);
+    }
+    .ml-card:hover .ml-card-media img,
+    .h-card:hover .h-card-media img {
+      transform: scale(1.045);
+    }
+
+    /* Tactile Spring Micro-Feedback on Cart Badge Pop */
+    .sc-pop {
+      animation: scBadgePop 320ms var(--ease-spring);
+    }
+    @keyframes scBadgePop {
+      0% { transform: scale(0.86); }
+      55% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    .cart-reel-btn {
+      margin-top: 12px;
+      border-color: var(--color-accent-border);
+      color: var(--color-accent-text);
+      background: var(--color-accent-subtle);
+    }
+    .cart-reel-btn:hover {
+      background: var(--color-accent-soft);
+      border-color: var(--color-accent-solid);
+    }
+
+    /* =====================================================================
+       STICKY 3D PACK ASSEMBLY REEL (Obsidian Precision Tech Showcase)
+       ===================================================================== */
+    .pack-reel-section {
+      position: relative;
+      height: 270vh;
+      margin-top: 40px;
+      background: var(--tech-obsidian);
+      color: var(--paper-0);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .pack-reel-sticky {
+      position: sticky;
+      top: var(--header-h, 96px);
+      height: calc(100dvh - var(--header-h, 96px));
+      min-height: 540px;
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+      isolation: isolate;
+    }
+    .pack-reel-grid-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 35%, transparent 100%);
+    }
+    .pack-reel-glow {
+      position: absolute;
+      inset: -15%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(38% 42% at 32% 48%, rgba(8, 82, 219, 0.28) 0%, transparent 72%),
+        radial-gradient(32% 38% at 68% 36%, rgba(6, 182, 212, 0.16) 0%, transparent 70%);
+      will-change: transform, opacity;
+    }
+
+    .pack-reel-shell {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 0 18px;
+      gap: 12px;
+      height: 100%;
+    }
+
+    /* Top HUD */
+    .pack-reel-hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .pack-reel-status-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .pack-reel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--tech-cyan);
+      box-shadow: 0 0 10px var(--tech-cyan);
+    }
+    .pack-reel-dot.is-live {
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    }
+    .pack-reel-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #cbd5e1;
+    }
+
+    .pack-reel-steps {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-control);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .pack-step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-badge);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #94a3b8;
+      transition: background-color 180ms var(--ease-tech), color 180ms var(--ease-tech);
+    }
+    .pack-step-pill span {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      opacity: 0.75;
+    }
+    .pack-step-pill:hover { color: #ffffff; }
+    .pack-step-pill.active {
+      background: rgba(8, 82, 219, 0.88);
+      color: #ffffff;
+    }
+
+    /* Main Split: 3D Viewport + Live Telemetry Card */
+    .pack-reel-main {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .pack-stage-viewport {
+      position: relative;
+      height: 100%;
+      min-height: 310px;
+      max-height: 460px;
+      border-radius: var(--radius-panel);
+      background: rgba(14, 21, 38, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      place-items: center;
+      perspective: 1100px;
+      overflow: hidden;
+    }
+
+    /* Corner registration crosshairs */
+    .reg-mark {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .reg-tl { top: 12px; left: 12px; border-top: 1.5px solid var(--tech-cyan); border-left: 1.5px solid var(--tech-cyan); }
+    .reg-tr { top: 12px; right: 12px; border-top: 1.5px solid var(--tech-cyan); border-right: 1.5px solid var(--tech-cyan); }
+    .reg-bl { bottom: 12px; left: 12px; border-bottom: 1.5px solid var(--tech-cyan); border-left: 1.5px solid var(--tech-cyan); }
+    .reg-br { bottom: 12px; right: 12px; border-bottom: 1.5px solid var(--tech-cyan); border-right: 1.5px solid var(--tech-cyan); }
+
+    .pack-stage-3d {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .pack-base-shadow {
+      position: absolute;
+      inset: 16px;
+      border-radius: 36px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.28) 0%, rgba(8, 82, 219, 0.16) 45%, transparent 74%);
+      transform: translateZ(-36px) scale(1.18);
+      filter: blur(18px);
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .pack-sleeve-frame {
+      position: absolute;
+      inset: -14px;
+      border-radius: 26px;
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(6, 182, 212, 0.04) 55%, rgba(8, 82, 219, 0.12) 100%);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateZ(60px) scale(1.12);
+      will-change: transform, opacity;
+    }
+    .pack-sleeve-seal {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      padding: 3px 8px;
+      border-radius: var(--radius-badge);
+      background: rgba(8, 82, 219, 0.92);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+    }
+
+    .pack-cards-layer {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
+    .pack-3d-sticker {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 3px solid #ffffff;
+      padding: 12px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.36);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform, opacity, filter;
+      overflow: hidden;
+    }
+    .pack-3d-sticker::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.38) 0%, transparent 45%, rgba(6, 182, 212, 0.14) 100%);
+      pointer-events: none;
+    }
+    .pack-3d-sticker.is-holo-layer::after {
+      background: linear-gradient(125deg, rgba(8, 82, 219, 0.2) 0%, rgba(255, 255, 255, 0.46) 44%, rgba(6, 182, 212, 0.24) 72%, rgba(168, 85, 247, 0.18) 100%);
+    }
+    .pack-3d-sticker.is-peeked {
+      border-color: #38bdf8;
+      box-shadow: 0 24px 44px rgba(6, 182, 212, 0.34);
+    }
+    .pack-3d-sticker img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .pack-3d-chip {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(10, 16, 32, 0.78);
+      color: #f8fafc;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      max-width: calc(100% - 16px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pack-scroll-cue {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      font-size: 0.75rem;
+      white-space: nowrap;
+      transition: opacity 220ms var(--ease-tech);
+    }
+    .pack-scroll-cue.is-hidden { opacity: 0; pointer-events: none; }
+
+    /* Right Telemetry & Order Summary */
+    .pack-reel-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .pack-phase-readout {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #38bdf8;
+      letter-spacing: 0.03em;
+    }
+    .pack-reel-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+      color: #ffffff;
+      line-height: 1.08;
+    }
+    .pack-reel-desc {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.48;
+      max-width: 46ch;
+    }
+    .pack-tech-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .pack-spec-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-control);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #94a3b8;
+      font-size: 0.78rem;
+      transition: background-color 200ms var(--ease-tech), border-color 200ms var(--ease-tech), color 200ms var(--ease-tech);
+    }
+    .pack-spec-chip .spec-idx {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #38bdf8;
+    }
+    .pack-spec-chip.is-active {
+      background: rgba(8, 82, 219, 0.24);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #ffffff;
+    }
+
+    .pack-order-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-card);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pack-order-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .pack-metric-label {
+      display: block;
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+    .pack-metric-val {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: #ffffff;
+    }
+    .pack-order-note {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+    .pack-order-note.is-unlocked { color: #4ade80; }
+    .pack-order-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-reel-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+    }
+    .btn-reel-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    /* Bottom Strip: Interactive Chosen Sticker Thumbnails + Progress Rail */
+    .pack-reel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .pack-thumbs-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+      min-width: 0;
+      flex: 1;
+    }
+    .pack-thumbs-strip::-webkit-scrollbar { display: none; }
+    .pack-thumb-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-control);
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid transparent;
+      padding: 4px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      transition: transform 160ms var(--ease-tech), border-color 160ms var(--ease-tech);
+    }
+    .pack-thumb-btn:hover { transform: translateY(-2px); border-color: #38bdf8; }
+    .pack-thumb-btn.is-active { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35); }
+    .pack-thumb-btn img { width: 100%; height: 100%; object-fit: contain; }
+    .pack-thumb-qty {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--cobalt-600);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      display: grid;
+      place-items: center;
+    }
+    .pack-reel-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 170px;
+      flex-shrink: 0;
+    }
+    .pack-reel-progress-track {
+      flex: 1;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .pack-reel-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--cobalt-600), var(--tech-cyan));
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
+    }
+    .pack-reel-pct {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #94a3b8;
+      width: 34px;
+      text-align: right;
+    }
+
+    /* Futuristic Polish on Emprendedores Dark Card */
+    .b2b-card {
+      background: var(--tech-obsidian);
+      background-image: radial-gradient(45% 80% at 92% 14%, rgba(8, 82, 219, 0.24) 0%, transparent 72%);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    @media (max-width: 959px) {
+      .pack-reel-section { height: 245vh; }
+      .pack-reel-sticky {
+        min-height: 0;
+        height: calc(100dvh - var(--header-h, 88px) - var(--bottom-nav-h));
+      }
+      .pack-reel-main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        align-content: center;
+      }
+      .pack-stage-viewport {
+        min-height: 220px;
+        max-height: 270px;
+      }
+      .pack-stage-3d { width: 164px; height: 164px; }
+      .pack-tech-specs { display: none; }
+      .pack-reel-desc { font-size: 0.82rem; }
+      .pack-reel-title { font-size: 1.35rem; }
+      .pack-order-card { padding: 10px 12px; gap: 8px; }
+      .pack-metric-val { font-size: 1.05rem; }
+      .pack-order-actions .btn { flex: 1; padding: 10px 12px; font-size: 0.8125rem; }
+    }
+
+    @media (max-width: 640px) {
+      .pack-reel-shell { padding: 10px 0 10px; gap: 8px; }
+      .pack-reel-steps { width: 100%; justify-content: space-between; }
+      .pack-step-pill { flex: 1; justify-content: center; padding: 5px 4px; font-size: 0.7rem; }
+      .pack-stage-viewport { min-height: 196px; max-height: 230px; }
+      .pack-stage-3d { width: 146px; height: 146px; }
+      .pack-3d-sticker { border-radius: 18px; padding: 8px; }
+      .pack-reel-progress-wrap { width: 104px; }
+      .pack-thumb-btn { width: 38px; height: 38px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sc-motion-on [data-sc-reveal] {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+      .hero-copy, .hero-gallery-item--main, .hero-gallery-side {
+        transform: none !important;
+        filter: none !important;
+        opacity: 1 !important;
+      }
+      .pack-reel-section { height: auto; }
+      .pack-reel-sticky { position: relative; top: auto; height: auto; min-height: 0; padding: 24px 0; }
+    }
+
   </style>
 </head>
 <body>
@@ -2078,6 +2784,7 @@
             <button type="button" class="is-nav-active" data-action="go-home" data-nav-view="home">Inicio</button>
             <a href="#vitrina" data-action="go-home-section" data-target="vitrina">Destacados</a>
             <a href="#catalogo" data-action="go-home-section" data-target="catalogo">Catálogo</a>
+            <a href="#packReelSection" data-action="go-pack-reel">Tu pack 3D</a>
             <button type="button" data-action="go-custom" data-nav-view="custom">Personalizados</button>
             <a href="#emprendedores" data-action="go-home-section" data-target="emprendedores">Emprendedores</a>
             <a href="#faq" data-action="go-home-section" data-target="faq">Dudas</a>
@@ -2104,6 +2811,7 @@
         <span class="ml-loc-ship tnum" id="headerShippingText">Envío gratis desde $35.000</span>
       </div>
     </div>
+    <div class="scroll-progress-track" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
   </header>
 
   <!-- ==================== PESTAÑA 1: INICIO / TIENDA ==================== -->
@@ -2141,7 +2849,7 @@
   <!-- Brand Wash + Pack Progress + 6-Month Warranty Strip -->
   <div class="ml-top-wash">
     <div class="container">
-      <div class="promo-strip" id="packBanner">
+      <div class="promo-strip" id="packBanner" data-sc-reveal>
         <div class="promo-strip-main">
           <span class="promo-dot">
             <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
@@ -2151,15 +2859,20 @@
             <div class="promo-sub" id="packBannerSub">Tocá Agregar para sumar unidades · Tocá una foto para ampliar</div>
           </div>
         </div>
-        <div class="promo-bar">
-          <div class="promo-track"><div class="promo-fill" id="packBannerFill"></div></div>
+        <div class="promo-bar-wrap">
+          <div class="promo-bar">
+            <div class="promo-track"><div class="promo-fill" id="packBannerFill"></div></div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm pack-reel-jump-btn" data-action="go-pack-reel">
+            <span>Ver pack en 3D</span>
+          </button>
         </div>
       </div>
 
       <div class="top-utility-grid">
         <!-- 6-Month Warranty Strip -->
         <div class="trust-strip" aria-label="Garantía">
-          <div class="trust-pill">
+          <div class="trust-pill" data-sc-reveal>
             <span class="trust-ico warranty">
               <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
             </span>
@@ -2171,7 +2884,7 @@
         </div>
 
         <!-- Entry Banner to Dedicated Personalizados Tab -->
-        <div class="home-custom-cta">
+        <div class="home-custom-cta" data-sc-reveal>
           <div class="home-custom-cta-main">
             <span class="home-custom-cta-ico">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -2193,7 +2906,7 @@
   <!-- BLOCK 1: Focused Horizontal Highlights Showcase (Quick Sideways Discovery) -->
   <section class="vitrina-section" id="vitrina" aria-label="Destacados en vitrina horizontal">
     <div class="container">
-      <div class="vitrina-panel">
+      <div class="vitrina-panel" data-sc-reveal>
         <div class="h-shelf" id="shelfPrimary">
           <div class="h-shelf-head">
             <div class="h-shelf-title-wrap">
@@ -2233,7 +2946,7 @@
 
   <!-- BLOCK 2: Full Catalog by Visual Categories + Refinements + Masonry Feed -->
   <main class="container" id="catalogo">
-    <div class="catalog-section-head">
+    <div class="catalog-section-head" data-sc-reveal>
       <div>
         <h2>Catálogo completo</h2>
         <p class="catalog-section-sub">Elegí una categoría y combiná con ofertas, novedades o acabados</p>
@@ -2270,10 +2983,100 @@
     </div>
   </main>
 
+
+  <!-- =======================================================================
+       SCROLLCRAFT STICKY 3D PACK ASSEMBLY REEL (Uses User's Chosen Stickers)
+       ======================================================================= -->
+  <section class="pack-reel-section" id="packReelSection" aria-label="Armado interactivo de tu pack en 3D">
+    <div class="pack-reel-sticky" id="packReelSticky">
+      <div class="pack-reel-grid-bg" aria-hidden="true"></div>
+      <div class="pack-reel-glow" id="packReelGlow" aria-hidden="true"></div>
+
+      <div class="container pack-reel-shell">
+        <!-- Top HUD Bar -->
+        <div class="pack-reel-hud-top">
+          <div class="pack-reel-status-wrap">
+            <span class="pack-reel-dot" id="packReelDot"></span>
+            <span class="pack-reel-kicker" id="packReelModeTag">Vista previa · 5 modelos destacados</span>
+          </div>
+          <div class="pack-reel-steps" role="tablist" aria-label="Fases de armado del pack">
+            <button type="button" class="pack-step-pill active" data-action="reel-jump" data-phase="0.06"><span>01</span>Capas</button>
+            <button type="button" class="pack-step-pill" data-action="reel-jump" data-phase="0.44"><span>02</span>Reunir</button>
+            <button type="button" class="pack-step-pill" data-action="reel-jump" data-phase="0.76"><span>03</span>Apilar</button>
+            <button type="button" class="pack-step-pill" data-action="reel-jump" data-phase="0.96"><span>04</span>Tu pack</button>
+          </div>
+        </div>
+
+        <!-- Main Split Stage: 3D Isometric Stack Left + Telemetry & Checkout Right -->
+        <div class="pack-reel-main">
+          <div class="pack-stage-viewport" id="packStageViewport">
+            <span class="reg-mark reg-tl" aria-hidden="true"></span>
+            <span class="reg-mark reg-tr" aria-hidden="true"></span>
+            <span class="reg-mark reg-bl" aria-hidden="true"></span>
+            <span class="reg-mark reg-br" aria-hidden="true"></span>
+
+            <div class="pack-stage-3d" id="packStage3D">
+              <div class="pack-base-shadow" id="packBaseShadow"></div>
+              <div class="pack-sleeve-frame" id="packSleeveFrame" aria-hidden="true">
+                <span class="pack-sleeve-seal">ZC · Pack listo</span>
+              </div>
+              <div class="pack-cards-layer" id="packCardsLayer"></div>
+            </div>
+
+            <div class="pack-scroll-cue" id="packScrollCue">
+              <span>Deslizá hacia abajo para armar tu pack</span>
+              <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </div>
+          </div>
+
+          <div class="pack-reel-info">
+            <div class="pack-phase-readout tnum" id="packPhaseCode">FASE 01 / 04 · DESPLIEGUE EN CAPAS</div>
+            <h2 class="pack-reel-title" id="packReelTitle">Tus diseños en vista explotada</h2>
+            <p class="pack-reel-desc" id="packReelDesc">Cada sticker se imprime en vinilo troquelado con tintas resistentes al agua y sol. Deslizá para ver cómo se alinean y apilan en tu pack.</p>
+
+            <div class="pack-tech-specs" id="packTechSpecs">
+              <div class="pack-spec-chip" data-spec="0"><span class="spec-idx">01</span><span>Vinilo troquelado</span></div>
+              <div class="pack-spec-chip" data-spec="1"><span class="spec-idx">02</span><span>Tinta UV agua y sol</span></div>
+              <div class="pack-spec-chip" data-spec="2"><span class="spec-idx">03</span><span>Alineación de pack</span></div>
+              <div class="pack-spec-chip" data-spec="3"><span class="spec-idx">04</span><span>Garantía 6 meses</span></div>
+            </div>
+
+            <div class="pack-order-card" id="packOrderCard">
+              <div class="pack-order-metrics">
+                <div>
+                  <span class="pack-metric-label">Stickers elegidos</span>
+                  <strong class="pack-metric-val tnum" id="packReelCount">5 diseños</strong>
+                </div>
+                <div>
+                  <span class="pack-metric-label">Total estimado</span>
+                  <strong class="pack-metric-val tnum" id="packReelTotal">$0</strong>
+                </div>
+              </div>
+              <div class="pack-order-note" id="packReelDiscountNote">Sumá 5 stickers sueltos del catálogo para activar 15% OFF automático</div>
+              <div class="pack-order-actions">
+                <button type="button" class="btn btn-primary" id="packReelPrimaryBtn" data-action="reel-finish">Finalizar pedido por WhatsApp</button>
+                <button type="button" class="btn btn-reel-ghost" data-action="open-cart">Ver detalle en carrito</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Thumbnail Selector + Live Progress Rail -->
+        <div class="pack-reel-footer">
+          <div class="pack-thumbs-strip" id="packThumbsStrip" aria-label="Stickers incluidos en el pack"></div>
+          <div class="pack-reel-progress-wrap">
+            <div class="pack-reel-progress-track"><div class="pack-reel-progress-fill" id="packReelProgressFill"></div></div>
+            <span class="pack-reel-pct tnum" id="packReelPct">0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Entrepreneurs & Resellers Section -->
   <section class="section" id="emprendedores">
     <div class="container">
-      <div class="b2b-card" id="b2bParallaxCard">
+      <div class="b2b-card" id="b2bParallaxCard" data-sc-reveal>
         <div>
           <h2>Stickers con tu logo y packs para revender</h2>
           <p>Sumá stickers resistentes al agua para tu packaging o llevá surtidos mayoristas desde 25 unidades</p>
@@ -2296,7 +3099,7 @@
         <h2 class="clients-band-title">Negocios que confían en ZC Vinilos</h2>
         <span class="clients-band-sub">Punta Alta, Bahía Blanca y la región</span>
       </div>
-      <div class="clients-static-grid" id="clientsGrid"></div>
+      <div class="clients-static-grid" id="clientsGrid" data-sc-reveal></div>
     </div>
   </section>
 
@@ -2366,7 +3169,7 @@
         <button type="button" class="text-link" data-action="scroll-custom-types">Cambiar opción arriba</button>
       </div>
 
-      <div class="studio-card">
+      <div class="studio-card" data-sc-reveal>
         <div class="studio-col">
           <label class="upload-drop" id="studioDropZone" for="studioFileInput">
             <svg class="ico upload-drop-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -2481,7 +3284,7 @@
             <p class="section-sub">Simple, rápido y con revisión gratuita de archivos antes de imprimir</p>
           </div>
         </div>
-        <div class="steps-grid">
+        <div class="steps-grid" data-sc-reveal>
           <div class="step-card">
             <span class="step-card-ico">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -2594,6 +3397,7 @@
           <button class="more-item" data-action="go-home"><span>Inicio y portada</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           <button class="more-item" data-action="go-custom"><span>Stickers personalizados</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           <a class="more-item" href="#vitrina" data-action="go-home-section" data-target="vitrina"><span>Destacados en vitrina</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <button class="more-item" data-action="go-pack-reel"><span>Reel 3D de tu pack elegido</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           <a class="more-item" href="#catalogo" data-action="go-home-section" data-target="catalogo"><span>Catálogo completo</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <a class="more-item" href="#emprendedores" data-action="go-home-section" data-target="emprendedores"><span>Emprendedores y revendedores</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <a class="more-item" href="#clientes" data-action="go-home-section" data-target="clientes"><span>Negocios que confían</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -2644,6 +3448,7 @@
         <div class="tot-line tot-line--success hidden" id="cartPackDiscRow"><span>Descuento pack</span><strong id="cartPackDiscVal">-$0</strong></div>
         <div class="tot-line tot-line--promo hidden" id="cartCouponRow"><span>Cupón</span><strong id="cartCouponVal">-$0</strong></div>
         <div class="tot-line grand"><span>Total</span><span id="cartTotal">$0</span></div>
+        <button type="button" class="btn btn-outline btn-sm btn-full cart-reel-btn" id="cartReelBtn" data-action="go-pack-reel">Ver animación 3D de mi pack antes de pedir</button>
         <button class="btn btn-wa cart-checkout-btn" data-action="checkout-wa">Finalizar pedido por WhatsApp</button>
       </div>
     </div>
@@ -2831,7 +3636,7 @@
     }
 
     const urlMgr = {
-      map: { catalog: [], shelf: [], catStrip: [], hero: [], adminHero: [], logos: [], adminCatalog: [], adminLogos: [], quickview: [] },
+      map: { catalog: [], shelf: [], catStrip: [], hero: [], adminHero: [], logos: [], adminCatalog: [], adminLogos: [], quickview: [], packReel: [] },
       create(scope, blob) { const u = URL.createObjectURL(blob); (this.map[scope] ||= []).push(u); return u; },
       revoke(scope) { (this.map[scope] || []).forEach(u => URL.revokeObjectURL(u)); this.map[scope] = []; }
     };
@@ -3201,6 +4006,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       if (targetView === 'custom') {
         renderCustomTypeCards();
         updateStudio();
+        if (typeof scrollcraft !== 'undefined') { scrollcraft.observeReveals(); scrollcraft.schedule(); }
         if (!opts.noScroll) window.scrollTo({ top: 0, behavior: changed ? 'auto' : 'smooth' });
       } else {
         if (opts.scrollTarget) {
@@ -3598,6 +4404,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       const rem = filtered.length - slice.length;
       $('#catalogLoadMoreWrap').classList.toggle('hidden', rem <= 0);
       if (rem > 0) $('#catalogLoadMoreInfo').textContent = `Mostrando ${slice.length} de ${filtered.length} diseños`;
+      if (typeof scrollcraft !== 'undefined') { scrollcraft.observeReveals(); scrollcraft.rebuildPackReel(); }
     }
 
     function renderLogos() {
@@ -4015,6 +4822,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       $('#cartCouponVal').textContent = '-' + ars(couponDisc);
       $('#cartTotal').textContent = ars(Math.max(0, afterPack - couponDisc));
       $$('[data-action="set-delivery"]').forEach(el => el.classList.toggle('active', el.dataset.delivery === state.delivery));
+      if (typeof scrollcraft !== 'undefined') scrollcraft.rebuildPackReel();
     }
 
     function addToCart(item, silent = false) {
@@ -4023,6 +4831,13 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       else state.cart.push(item);
       saveCart();
       renderCart();
+      ['#cartBadge', '#headerCartBadge'].forEach(sel => {
+        const b = $(sel);
+        if (!b) return;
+        b.classList.remove('sc-pop');
+        void b.offsetWidth;
+        b.classList.add('sc-pop');
+      });
       if (!silent) toast(item.qty > 1 ? `Sumaste ${item.qty} u. al carrito` : 'Sumado al carrito');
     }
 
@@ -4406,6 +5221,36 @@ Ahora te paso mis archivos por acá.`);
         const inp = $('#searchInput');
         if (inp) inp.focus();
       }
+      else if (act === 'go-pack-reel') {
+        e.preventDefault();
+        closeOverlays();
+        switchView('home', { scrollTarget: 'packReelSection' });
+      }
+      else if (act === 'reel-jump') {
+        const sec = $('#packReelSection');
+        const targetP = Math.max(0, Math.min(1, parseFloat(btn.dataset.phase || '0')));
+        if (sec) {
+          const hdrH = $('#top')?.offsetHeight || 96;
+          const totalTravel = Math.max(1, sec.offsetHeight - (window.innerHeight - hdrH));
+          const secTop = sec.getBoundingClientRect().top + window.scrollY - hdrH;
+          window.scrollTo({ top: Math.round(secTop + targetP * totalTravel), behavior: 'smooth' });
+        }
+      }
+      else if (act === 'reel-peek') {
+        const idx = Number(btn.dataset.idx);
+        if (typeof scrollcraft !== 'undefined') scrollcraft.togglePeek(idx);
+      }
+      else if (act === 'reel-finish') {
+        if (!state.cart.length) {
+          $('#catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          toast('Elegí tus stickers del catálogo para armar tu pack');
+        } else {
+          const lines = state.cart.map(c => `- ${c.qty}x ${c.name} (${c.meta}): ${ars(c.price * c.qty)}`);
+          const del = state.delivery === 'retiro' ? 'Retiro en Punta Alta / Bahía Blanca' : 'Envío a domicilio';
+          const packL = !$('#cartPackDiscRow').classList.contains('hidden') ? `\nDescuento pack: ${$('#cartPackDiscVal').textContent}` : '';
+          openWA(`Hola ZC Vinilos, Quiero confirmar este pack:\n\n${lines.join('\n')}${packL}\n\nEntrega: ${del}\nTotal estimado: ${$('#cartTotal').textContent}\n\n(Si sumé personalizados, ahora te paso mis archivos por acá).`);
+        }
+      }
       else if (act === 'open-cart') { setBottomActive('open-cart'); renderCart(); openOverlay('#cartOverlay'); }
       else if (act === 'open-chat') { setBottomActive('open-chat'); openOverlay('#chatOverlay'); $('#chatInput').focus(); }
       else if (act === 'open-more') { setBottomActive('open-more'); openOverlay('#moreOverlay'); }
@@ -4693,6 +5538,430 @@ Ahora te paso mis archivos por acá.`);
       updateRailUI('shelfPrimaryTrack', 'shelfPrimaryWrap', 'shelfPrimaryProgress');
     });
 
+    /* =====================================================================
+       SCROLLCRAFT & DYNAMIC 3D STICKY PACK ASSEMBLY ENGINE (60fps rAF)
+       ===================================================================== */
+    const scrollcraft = (() => {
+      const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const mqFine = window.matchMedia('(pointer: fine)');
+      let reduced = mqReduced.matches;
+      let fine = mqFine.matches;
+      let rafId = 0;
+      let revealIO = null;
+      let stackModels = [];
+      let peekIdx = -1;
+      let lastSignature = '';
+
+      const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t), 3);
+      const easeInOutCubic = (t) => {
+        const x = clamp(t);
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      };
+
+      function getChosenPackModels() {
+        const products = getProducts();
+        const byId = new Map(products.map(p => [p.id, p]));
+        const hasCart = state.cart.length > 0;
+
+        if (!hasCart) {
+          /* Live demo preview with 5 featured catalog items until user picks their own */
+          const demo = products.filter(p => !isProductFullySoldOut(p)).slice(0, 5);
+          return {
+            isLive: false,
+            totalUnits: demo.length,
+            uniqueItems: demo.map(p => ({
+              name: p.name,
+              qty: 1,
+              isHolo: p.material === 'Holográfico',
+              img: p.blob ? urlMgr.create('packReel', p.blob) : (p.src || p.imgPath || '')
+            })),
+            physicalStack: demo.map((p, i) => ({
+              idx: i,
+              name: p.name,
+              isHolo: p.material === 'Holográfico',
+              img: p.blob ? urlMgr.create('packReel', p.blob) : (p.src || p.imgPath || '')
+            }))
+          };
+        }
+
+        const totalUnits = state.cart.reduce((a, b) => a + b.qty, 0);
+        const uniqueItems = state.cart.map(c => {
+          const prod = c.productId ? byId.get(c.productId) : null;
+          const img = (prod && prod.blob) ? urlMgr.create('packReel', prod.blob) : (c.thumb || (prod ? (prod.src || prod.imgPath || '') : ''));
+          return {
+            name: c.name,
+            qty: c.qty,
+            isHolo: String(c.meta || '').toLowerCase().includes('holo'),
+            img
+          };
+        });
+
+        /* Expand into physical stickers (capped at 12 layers for crisp 60fps 3D stacking) */
+        const MAX_LAYERS = 12;
+        const expanded = [];
+        if (totalUnits <= MAX_LAYERS) {
+          uniqueItems.forEach((it, uIdx) => {
+            for (let k = 0; k < it.qty; k++) {
+              expanded.push({ idx: uIdx, name: it.name, isHolo: it.isHolo, img: it.img });
+            }
+          });
+        } else {
+          /* Round-robin distribute across all chosen models up to 12 physical stickers */
+          let cursor = 0;
+          const counts = uniqueItems.map(() => 0);
+          while (expanded.length < MAX_LAYERS) {
+            const it = uniqueItems[cursor % uniqueItems.length];
+            if (counts[cursor % uniqueItems.length] < it.qty) {
+              expanded.push({ idx: cursor % uniqueItems.length, name: it.name, isHolo: it.isHolo, img: it.img });
+              counts[cursor % uniqueItems.length]++;
+            }
+            cursor++;
+            if (cursor > MAX_LAYERS * 6) break;
+          }
+        }
+
+        return { isLive: true, totalUnits, uniqueItems, physicalStack: expanded };
+      }
+
+      function rebuildPackReel() {
+        const layer = $('#packCardsLayer');
+        const thumbsEl = $('#packThumbsStrip');
+        if (!layer || !thumbsEl) return;
+
+        const sig = JSON.stringify(state.cart.map(c => [c.key, c.qty])) + '|' + state.localProducts.length + '|' + state.delivery + '|' + state.couponApplied;
+        if (sig === lastSignature && layer.children.length) {
+          schedule();
+          return;
+        }
+        lastSignature = sig;
+        peekIdx = -1;
+
+        urlMgr.revoke('packReel');
+        const data = getChosenPackModels();
+        stackModels = data.physicalStack;
+
+        /* Update HUD header & order summary */
+        const dot = $('#packReelDot');
+        if (dot) dot.classList.toggle('is-live', data.isLive);
+        if ($('#packReelModeTag')) {
+          $('#packReelModeTag').textContent = data.isLive
+            ? `Tu selección activa · ${data.totalUnits} ${data.totalUnits === 1 ? 'sticker' : 'stickers'}`
+            : `Vista previa · Agregá stickers del catálogo para ver los tuyos`;
+        }
+        if ($('#packReelCount')) {
+          $('#packReelCount').textContent = data.isLive
+            ? `${data.totalUnits} ${data.totalUnits === 1 ? 'sticker' : 'stickers'}`
+            : `${data.totalUnits} diseños demo`;
+        }
+        if ($('#packReelTotal')) {
+          $('#packReelTotal').textContent = data.isLive ? ($('#cartTotal')?.textContent || '$0') : 'Elegí tus diseños';
+        }
+        const noteEl = $('#packReelDiscountNote');
+        if (noteEl) {
+          const minPack = Math.max(2, Number(state.cfg.packMinQty) || 5);
+          const packPct = Math.max(0, Number(state.cfg.packDiscountPct) || 0);
+          const looseQty = state.cart.filter(i => i.kind === 'catalog').reduce((a, b) => a + b.qty, 0);
+          const unlocked = data.isLive && packPct > 0 && looseQty >= minPack;
+          noteEl.classList.toggle('is-unlocked', unlocked);
+          if (unlocked) {
+            noteEl.textContent = `Pack activado: ${packPct}% OFF aplicado en tus ${looseQty} stickers sueltos`;
+          } else if (data.isLive && looseQty > 0 && packPct > 0) {
+            const rem = minPack - looseQty;
+            noteEl.textContent = `Te ${rem === 1 ? 'falta 1 sticker suelto' : 'faltan ' + rem + ' stickers sueltos'} para activar ${packPct}% OFF`;
+          } else {
+            noteEl.textContent = `Llevando ${minPack}+ stickers sueltos tenés ${packPct}% OFF automático al finalizar`;
+          }
+        }
+        const primaryBtn = $('#packReelPrimaryBtn');
+        if (primaryBtn) {
+          primaryBtn.textContent = data.isLive ? 'Finalizar pedido por WhatsApp' : 'Elegir mis stickers del catálogo';
+        }
+
+        /* Build 3D Sticker DOM Nodes (strict bottom-to-top Z order prevents clipping) */
+        const n = stackModels.length;
+        layer.innerHTML = stackModels.map((item, i) => {
+          const angleSeed = ((i % 2 === 0 ? 1 : -1) * (1.2 + (i % 4) * 0.9));
+          const fanAngle = n > 1 ? ((i / (n - 1)) - 0.5) * 2 : 0;
+          return `
+            <div class="pack-3d-sticker ${item.isHolo ? 'is-holo-layer' : ''}"
+                 data-layer-idx="${i}"
+                 data-unique-idx="${item.idx}"
+                 data-rest-rot="${angleSeed.toFixed(1)}"
+                 data-fan="${fanAngle.toFixed(3)}">
+              <img src="${esc(item.img)}" alt="${esc(item.name)}" />
+              <span class="pack-3d-chip">${esc(item.name)}</span>
+            </div>
+          `;
+        }).join('');
+
+        /* Build interactive bottom thumbnail strip */
+        thumbsEl.innerHTML = data.uniqueItems.map((it, uIdx) => `
+          <button type="button" class="pack-thumb-btn" data-action="reel-peek" data-idx="${uIdx}" title="Destacar ${esc(it.name)}">
+            <img src="${esc(it.img)}" alt="${esc(it.name)}" />
+            ${it.qty > 1 ? `<span class="pack-thumb-qty">×${it.qty}</span>` : ''}
+          </button>
+        `).join('');
+
+        schedule();
+      }
+
+      function togglePeek(uIdx) {
+        peekIdx = (peekIdx === uIdx) ? -1 : uIdx;
+        $$('.pack-thumb-btn').forEach(b => b.classList.toggle('is-active', Number(b.dataset.idx) === peekIdx));
+        schedule();
+      }
+
+      function updatePackReelFrame(p) {
+        const stage3d = $('#packStage3D');
+        const layer = $('#packCardsLayer');
+        const shadow = $('#packBaseShadow');
+        const sleeve = $('#packSleeveFrame');
+        const glow = $('#packReelGlow');
+        const cue = $('#packScrollCue');
+        if (!stage3d || !layer) return;
+
+        const isMobile = window.innerWidth <= 640;
+        const cards = Array.from(layer.children);
+        const n = cards.length;
+
+        /* Phase transitions:
+           0.00 - 0.28 : Exploded floating layers + optical depth blur
+           0.28 - 0.64 : Curved convergence & alignment (strict monotonic Z, zero clipping)
+           0.64 - 0.86 : Physical contact stacking + camera tilt up
+           0.86 - 1.00 : Translucent sleeve lock + pack ready */
+        const gatherT = easeInOutCubic((p - 0.20) / 0.44);
+        const stackT = easeInOutCubic((p - 0.56) / 0.30);
+        const finishT = easeOutCubic((p - 0.82) / 0.16);
+
+        /* 3D Camera Orbit: Isometric (52deg / -28deg) -> Front Showcase (14deg / 0deg) */
+        const camRotX = lerp(52, 14, stackT);
+        const camRotZ = lerp(-26, 0, stackT);
+        const camScale = lerp(0.92, 1.04, stackT);
+        stage3d.style.transform = `rotateX(${camRotX.toFixed(2)}deg) rotateZ(${camRotZ.toFixed(2)}deg) scale(${camScale.toFixed(3)})`;
+
+        if (glow) {
+          const gShift = (p - 0.5) * 40;
+          glow.style.transform = `translate3d(${gShift.toFixed(1)}px, ${(p * -24).toFixed(1)}px, 0)`;
+        }
+        if (shadow) {
+          const shScale = lerp(1.24, 0.96, stackT);
+          const shOp = lerp(0.42, 0.85, stackT);
+          shadow.style.transform = `translateZ(-24px) scale(${shScale.toFixed(3)})`;
+          shadow.style.opacity = shOp.toFixed(3);
+        }
+        if (cue) cue.classList.toggle('is-hidden', p > 0.14);
+
+        /* Monotonic Z spacing: starts floating cleanly apart, compresses to 3.5px physical vinyl contact */
+        const floatGap = isMobile ? 22 : 34;
+        const stackGap = isMobile ? 3 : 4;
+        const zGap = lerp(floatGap, stackGap, stackT);
+        const spreadX = isMobile ? 76 : 148;
+        const spreadY = isMobile ? 42 : 68;
+
+        cards.forEach((el, i) => {
+          const fan = parseFloat(el.dataset.fan || '0');
+          const restRot = parseFloat(el.dataset.restRot || '0');
+          const uIdx = Number(el.dataset.uniqueIdx);
+          const isPeeked = peekIdx !== -1 && uIdx === peekIdx;
+
+          /* Per-sticker staggered convergence so they glide sequentially without ever crossing Z planes */
+          const staggerOffset = n > 1 ? (i / (n - 1)) * 0.18 : 0;
+          const localGather = easeInOutCubic((p - 0.12 - staggerOffset) / 0.42);
+
+          /* Curved convergence path (subtle arc) */
+          const curX = fan * spreadX * (1 - localGather);
+          const arcLift = Math.sin(localGather * Math.PI) * (fan * (isMobile ? 12 : 22));
+          const curY = (Math.abs(fan) * spreadY * 0.55 * (1 - localGather)) - arcLift;
+
+          /* Strict monotonic Z order: i * zGap guarantees zero clipping/interpenetration */
+          let curZ = i * zGap;
+          let curRot = lerp(fan * 14, restRot * (1 - finishT * 0.45), stackT);
+          let curScale = 1;
+
+          if (isPeeked) {
+            curZ = (n + 1) * zGap + 34;
+            curRot = 0;
+            curScale = 1.07;
+          }
+          el.classList.toggle('is-peeked', isPeeked);
+
+          /* Optical depth-of-field blur in Phase 1, razor sharp as stickers align */
+          const distFromTop = Math.max(0, (n - 1 - i));
+          const maxBlur = Math.min(4.5, distFromTop * 0.9);
+          const blurPx = isPeeked ? 0 : maxBlur * (1 - localGather);
+
+          el.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, ${curZ.toFixed(1)}px) rotate(${curRot.toFixed(2)}deg) scale(${curScale.toFixed(3)})`;
+          el.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
+          el.style.opacity = String(lerp(0.82, 1, localGather).toFixed(3));
+        });
+
+        /* Translucent Protective Pack Sleeve arrives cleanly at Phase 4 */
+        if (sleeve) {
+          const topZ = n * zGap + 12;
+          sleeve.style.opacity = finishT.toFixed(3);
+          sleeve.style.transform = `translateZ(${(topZ + (1 - finishT) * 44).toFixed(1)}px) scale(${lerp(1.12, 1, finishT).toFixed(3)})`;
+        }
+
+        /* Update Phase Copy, Step Pills & Technical Spec Highlights */
+        let phaseIdx = 0;
+        if (p >= 0.82) phaseIdx = 3;
+        else if (p >= 0.56) phaseIdx = 2;
+        else if (p >= 0.24) phaseIdx = 1;
+
+        const phases = [
+          {
+            code: 'FASE 01 / 04 · DESPLIEGUE EN CAPAS',
+            title: 'Tus diseños en vista explotada',
+            desc: 'Cada sticker se fabrica en vinilo troquelado resistente al agua y sol. Deslizá para ver cómo convergen tus modelos.'
+          },
+          {
+            code: 'FASE 02 / 04 · ALINEACIÓN DE PRECISIÓN',
+            title: 'Reuniendo tus stickers elegidos',
+            desc: 'Cada modelo entra en foco y se alinea sin superposiciones antes de armar tu pack personalizado.'
+          },
+          {
+            code: 'FASE 03 / 04 · APILADO FÍSICO',
+            title: 'Uno arriba del otro, listo para salir',
+            desc: 'Los stickers se posicionan en contacto real formando tu mazo físico, exactamente con los modelos que elegiste.'
+          },
+          {
+            code: 'FASE 04 / 04 · PACK CONFIRMADO',
+            title: 'Tu pack de ZC Vinilos está listo',
+            desc: 'Tocá cualquier miniatura abajo para destacar un diseño, revisá tu descuento pack y confirmá por WhatsApp.'
+          }
+        ];
+        const ph = phases[phaseIdx];
+        if ($('#packPhaseCode')) $('#packPhaseCode').textContent = ph.code;
+        if ($('#packReelTitle')) $('#packReelTitle').textContent = ph.title;
+        if ($('#packReelDesc')) $('#packReelDesc').textContent = ph.desc;
+
+        $$('.pack-step-pill').forEach((pill, i) => pill.classList.toggle('active', i === phaseIdx));
+        $$('.pack-spec-chip').forEach((chip, i) => chip.classList.toggle('is-active', i <= phaseIdx));
+
+        if ($('#packReelProgressFill')) $('#packReelProgressFill').style.transform = `scaleX(${p.toFixed(4)})`;
+        if ($('#packReelPct')) $('#packReelPct').textContent = `${Math.round(p * 100)}%`;
+      }
+
+      function tick() {
+        rafId = 0;
+        const sy = window.scrollY;
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+        /* 1. Header frosted scroll shadow + top laser progress beam */
+        const hdr = $('#top');
+        if (hdr) hdr.classList.toggle('is-scrolled', sy > 12);
+        const progBar = $('#scrollProgressBar');
+        if (progBar) progBar.style.transform = `scaleX(${clamp(sy / docH).toFixed(4)})`;
+
+        if (reduced) {
+          updatePackReelFrame(0.95);
+          return;
+        }
+
+        /* 2. Hero Scroll-Linked Depth & Gentle Exit Blur */
+        const hero = $('#hero');
+        if (hero && !hero.classList.contains('hidden') && state.activeView === 'home') {
+          const heroH = Math.max(1, hero.offsetHeight);
+          const hp = clamp(sy / heroH);
+          const copyEl = hero.querySelector('.hero-copy');
+          const mainPic = hero.querySelector('.hero-gallery-item--main');
+          const sideCol = hero.querySelector('.hero-gallery-side');
+
+          if (copyEl) {
+            const blurVal = hp > 0.15 ? ((hp - 0.15) * 6.5) : 0;
+            copyEl.style.transform = `translate3d(0, ${(hp * -28).toFixed(1)}px, 0)`;
+            copyEl.style.opacity = String(clamp(1 - hp * 0.72, 0.25, 1).toFixed(3));
+            copyEl.style.filter = blurVal > 0.1 ? `blur(${blurVal.toFixed(2)}px)` : 'none';
+          }
+          if (mainPic) {
+            mainPic.style.transform = `translate3d(0, ${(hp * -20).toFixed(1)}px, 0) scale(${(1 + hp * 0.025).toFixed(3)})`;
+          }
+          if (sideCol) {
+            sideCol.style.transform = `translate3d(0, ${(hp * -42).toFixed(1)}px, 0)`;
+          }
+        }
+
+        /* 3. Dynamic Sticky 3D Pack Assembly Reel Progress */
+        const sec = $('#packReelSection');
+        if (sec && state.activeView === 'home') {
+          const hdrH = hdr ? hdr.offsetHeight : 96;
+          const rect = sec.getBoundingClientRect();
+          const travel = Math.max(1, sec.offsetHeight - (window.innerHeight - hdrH));
+          const p = clamp((hdrH - rect.top) / travel);
+          updatePackReelFrame(p);
+        }
+      }
+
+      function schedule() {
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      }
+
+      function observeReveals() {
+        if (reduced || !('IntersectionObserver' in window)) return;
+        document.documentElement.classList.add('sc-motion-on');
+        if (!revealIO) {
+          revealIO = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.setAttribute('data-sc-reveal', 'in');
+                revealIO.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+        }
+
+        /* Auto-tag catalog cards with tight micro-cascade stagger (<320ms budget) */
+        $$('#catalogGrid .ml-card').forEach((card, i) => {
+          if (!card.hasAttribute('data-sc-reveal')) {
+            card.setAttribute('data-sc-reveal', '');
+            card.style.setProperty('--sc-delay', `${Math.min(i % 4, 3) * 45}ms`);
+          }
+        });
+
+        $$('[data-sc-reveal]').forEach(el => {
+          if (el.getAttribute('data-sc-reveal') === 'in') return;
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.96) {
+            el.setAttribute('data-sc-reveal', 'in');
+          } else {
+            revealIO.observe(el);
+          }
+        });
+      }
+
+      function init() {
+        mqReduced.addEventListener?.('change', (e) => {
+          reduced = e.matches;
+          document.documentElement.classList.toggle('sc-motion-on', !reduced);
+          schedule();
+        });
+
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', () => {
+          fine = mqFine.matches;
+          schedule();
+        }, { passive: true });
+
+        /* Pointer-tracked holographic/specular sheen on cards (desktop fine pointer only) */
+        document.addEventListener('pointermove', (e) => {
+          if (reduced || !fine || e.pointerType !== 'mouse') return;
+          const media = e.target.closest('.ml-card-media, .h-card-media');
+          if (!media) return;
+          const r = media.getBoundingClientRect();
+          media.style.setProperty('--mx', `${Math.round(((e.clientX - r.left) / r.width) * 100)}%`);
+          media.style.setProperty('--my', `${Math.round(((e.clientY - r.top) / r.height) * 100)}%`);
+        }, { passive: true });
+
+        observeReveals();
+        rebuildPackReel();
+        schedule();
+      }
+
+      return { init, schedule, observeReveals, rebuildPackReel, togglePeek };
+    })();
+
     /* Init */
     async function init() {
       try {
@@ -4735,6 +6004,7 @@ Ahora te paso mis archivos por acá.`);
       };
       window.addEventListener('hashchange', resolveHashView);
       resolveHashView();
+      scrollcraft.init();
       appendMsg('bot', 'Hola, soy el asistente de ZC Vinilos (Punta Alta y Bahía Blanca). Preguntame por nuestra garantía de 6 meses, stickers, envíos o promos para emprendedores.');
     }
 
