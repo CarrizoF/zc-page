@@ -194,7 +194,7 @@
       background: var(--color-bg-page);
       color: var(--color-text-primary);
       line-height: 1.5;
-      overflow-x: hidden;
+      overflow-x: clip;
       padding-bottom: calc(var(--bottom-nav-h) + 20px + env(safe-area-inset-bottom));
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
@@ -527,7 +527,7 @@
       align-items: center;
       text-align: center;
       gap: 18px;
-      will-change: transform, opacity, filter;
+      will-change: transform, opacity;
     }
     .hero-title {
       font-family: var(--font-display);
@@ -701,8 +701,6 @@
     .seg-group.filter-wrap .seg-item { flex: 0 1 auto; padding: 6px 12px; }
     .seg-group.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; gap: 4px; }
     .seg-group.grid-4 .seg-item { white-space: normal; padding: 8px 6px; line-height: 1.25; }
-    .seg-group.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; gap: 4px; }
-    .seg-group.grid-2 .seg-item { white-space: normal; padding: 8px; }
     .seg-item.is-soldout {
       color: var(--color-text-muted);
       text-decoration: line-through;
@@ -1237,15 +1235,6 @@
     }
     .clients-band-title { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 600; color: var(--color-text-primary); }
     .clients-band-sub { font-size: var(--text-sm); color: var(--color-text-secondary); }
-    .clients-static-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
-      gap: 16px;
-      align-items: center;
-      padding: 20px 0;
-      border-top: 1px solid var(--color-border-subtle);
-      border-bottom: 1px solid var(--color-border-subtle);
-    }
     .client-logo-item {
       display: flex;
       align-items: center;
@@ -1422,21 +1411,6 @@
     .custom-type-price { font-weight: 600; color: var(--color-accent-text); }
     .custom-type-action { display: inline-flex; align-items: center; gap: 4px; font-weight: 500; color: var(--color-text-primary); }
     .custom-type-card.is-selected .custom-type-action { color: var(--color-accent-text); }
-
-    .studio-mode-banner {
-      background: var(--color-accent-subtle);
-      border: 1px solid var(--color-accent-border);
-      border-radius: var(--radius-card);
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 16px;
-    }
-    .studio-mode-banner strong { font-family: var(--font-display); font-size: 0.9375rem; color: var(--color-accent-text-strong); display: block; }
-    .studio-mode-banner span { font-size: var(--text-sm); color: var(--color-text-secondary); display: block; }
 
     .studio-card {
       background: var(--color-bg-surface);
@@ -1808,7 +1782,6 @@
     .drawer-head--brand { background: var(--color-bg-surface); color: var(--color-text-primary); }
     .drawer-head-sub { font-size: 0.75rem; color: var(--color-text-secondary); }
     .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
-    .drawer-foot { padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-border-subtle); background: var(--color-bg-surface-alt); }
     .close-btn {
       width: 32px;
       height: 32px;
@@ -2097,8 +2070,6 @@
       .scale-caption { max-width: 30ch; }
       .form-grid { grid-template-columns: 1fr; }
       .b2b-card { padding: 24px 20px; gap: 20px; }
-      .clients-static-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .clients-static-grid .client-logo-item img { height: 36px; max-width: 132px; }
       .overlay.center { padding: 0; }
       .modal-box, .chat-box, .quickview-box { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0; }
       .auth-box { width: min(340px, 92vw); }
@@ -2165,20 +2136,17 @@
       color: var(--color-text-on-accent);
     }
 
-    /* Optical Focus-Blur Scroll Reveals (Motion Design: Blur + Lift + Scale) */
+    /* GPU-Composited Scroll Reveals (opacity + transform only, 60fps mobile) */
     .sc-motion-on [data-sc-reveal] {
       opacity: 0;
-      filter: blur(8px);
-      transform: translate3d(0, 22px, 0) scale(0.985);
+      transform: translate3d(0, 18px, 0) scale(0.988);
       transition:
-        opacity 520ms var(--ease-tech) var(--sc-delay, 0ms),
-        filter 560ms var(--ease-tech) var(--sc-delay, 0ms),
-        transform 560ms var(--ease-tech) var(--sc-delay, 0ms);
-      will-change: opacity, filter, transform;
+        opacity 480ms var(--ease-tech) var(--sc-delay, 0ms),
+        transform 520ms var(--ease-tech) var(--sc-delay, 0ms);
+      will-change: opacity, transform;
     }
     .sc-motion-on [data-sc-reveal="in"] {
       opacity: 1;
-      filter: blur(0px);
       transform: translate3d(0, 0, 0) scale(1);
     }
 
@@ -2229,17 +2197,6 @@
       0% { transform: scale(0.86); }
       55% { transform: scale(1.18); }
       100% { transform: scale(1); }
-    }
-
-    .cart-reel-btn {
-      margin-top: 12px;
-      border-color: var(--color-accent-border);
-      color: var(--color-accent-text);
-      background: var(--color-accent-subtle);
-    }
-    .cart-reel-btn:hover {
-      background: var(--color-accent-soft);
-      border-color: var(--color-accent-solid);
     }
 
     /* =====================================================================
@@ -2735,21 +2692,6 @@
       background: oklch(0.637 0.237 25 / 0.26);
       color: oklch(0.808 0.114 20);
     }
-    .arcade-lives {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      color: oklch(0.712 0.194 13);
-    }
-    .arcade-heart {
-      width: 15px;
-      height: 15px;
-      transition: transform 180ms var(--ease-tech), opacity 180ms var(--ease-tech);
-    }
-    .arcade-heart.is-lost {
-      opacity: 0.22;
-      transform: scale(0.8);
-    }
     .arcade-sound-btn {
       width: 30px;
       height: 30px;
@@ -3081,7 +3023,6 @@
       .arcade-section { padding: 28px 0 8px; }
       .arcade-shell { padding: 14px; border-radius: 18px; }
       .arcade-cabinet { padding: 8px; border-radius: 16px; }
-      .arcade-stage-wrap { aspect-ratio: 4 / 4.35; min-height: 360px; }
       .arcade-hud { padding: 6px 8px; }
       .arcade-hud-group { gap: 8px; }
       .arcade-stat-val { font-size: 1rem; }
@@ -3420,8 +3361,9 @@
       .cart-checkout-summary {
         padding: 16px;
       }
-      .pack-jump-checkout-btn span {
-        display: none;
+      .pack-jump-checkout-btn {
+        padding: 8px 12px;
+        font-size: 0.78rem;
       }
     }
 
@@ -3775,6 +3717,80 @@
       }
     }
 
+
+    /* =====================================================================
+       IMPECCABLE AUDIT HARDENING: TOUCH TARGETS, VALIDATION & HEADING PARITY
+       ===================================================================== */
+    .cart-checkout-head h1 {
+      font-size: var(--text-heading);
+      line-height: 1.12;
+    }
+    .qty-stepper button {
+      min-width: 30px;
+      min-height: 30px;
+      border-radius: var(--radius-badge);
+      transition: background-color var(--dur-fast) var(--ease);
+    }
+    .qty-stepper button:hover {
+      background: var(--color-bg-subtle-hover);
+    }
+    .del-icon-btn {
+      width: 36px;
+      height: 36px;
+    }
+    .close-btn,
+    .h-nav-btn,
+    .arcade-sound-btn {
+      width: 36px;
+      height: 36px;
+    }
+    .card-add-btn,
+    .card-dec-btn {
+      height: 40px;
+    }
+    .card-dec-btn {
+      width: 40px;
+    }
+    .header-icon-btn {
+      width: 40px;
+      height: 40px;
+    }
+    .fine-size-error {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--color-danger-text);
+    }
+    .admin-sec-note {
+      font-size: 0.75rem;
+      color: var(--color-warning-text);
+      margin-top: 6px;
+    }
+    .tot-line--muted span,
+    .tot-line--muted strong {
+      color: var(--color-text-secondary);
+      font-weight: 500;
+    }
+    @media (pointer: coarse), (max-width: 640px) {
+      .qty-stepper { padding: 2px 4px; gap: 4px; }
+      .qty-stepper button { min-width: 38px; min-height: 38px; }
+      .del-icon-btn,
+      .close-btn,
+      .arcade-sound-btn,
+      .header-icon-btn,
+      .card-dec-btn {
+        min-width: 44px;
+        min-height: 44px;
+        width: 44px;
+        height: 44px;
+      }
+      .card-add-btn {
+        height: 44px;
+      }
+      .pack-thumb-btn {
+        width: 44px;
+        height: 44px;
+      }
+    }
   </style>
   <script type="importmap">
   {
@@ -3850,7 +3866,7 @@
   <!-- Full-Bleed Dimmed Photographic Hero -->
   <section class="hero-full" id="hero" aria-label="Portada ZC Vinilos">
     <div class="hero-bg-stage" id="heroVisualStage" aria-hidden="true">
-      <img class="hero-bg-img" id="heroBgImg" src="" alt="Stickers clásicos y holográficos de ZC Vinilos" />
+      <img class="hero-bg-img" id="heroBgImg" src="hero-fondo.jpg" fetchpriority="high" decoding="async" alt="Stickers clásicos y holográficos de ZC Vinilos" />
     </div>
     <div class="hero-scrim" aria-hidden="true"></div>
 
@@ -4063,14 +4079,6 @@
           <p class="section-sub">Subí tus diseños para chequear nitidez, probá el tamaño real y calculá tu descuento por volumen</p>
         </div>
       </div>
-      <div class="studio-mode-banner" id="studioModeBanner">
-        <div>
-          <strong id="studioModeTitle">Seleccionado: Stickers Clásicos</strong>
-          <span id="studioModeDesc">Colores plenos resistentes al agua y sol</span>
-        </div>
-        <button type="button" class="text-link" data-action="scroll-custom-types">Cambiar opción arriba</button>
-      </div>
-
       <div class="studio-card" data-sc-reveal>
         <div class="studio-col">
           <label class="upload-drop" id="studioDropZone" for="studioFileInput">
@@ -4093,9 +4101,9 @@
           <div class="scale-block">
             <div class="scale-head">
               <h3>Referencia real de tamaño</h3>
-              <div class="seg-group soft compact" role="tablist">
-                <span class="seg-item active" role="tab" tabindex="0" data-action="set-scale-ref" data-ref="termo">Termo</span>
-                <span class="seg-item" role="tab" tabindex="0" data-action="set-scale-ref" data-ref="tarjeta">Tarjeta / DNI</span>
+              <div class="seg-group soft compact" role="tablist" aria-label="Referencia de tamaño">
+                <button type="button" class="seg-item active" role="tab" aria-selected="true" data-action="set-scale-ref" data-ref="termo">Termo</button>
+                <button type="button" class="seg-item" role="tab" aria-selected="false" data-action="set-scale-ref" data-ref="tarjeta">Tarjeta / DNI</button>
               </div>
             </div>
             <div class="scale-stage">
@@ -4111,11 +4119,11 @@
               <span><span class="step-badge">1</span>Tamaño (lado mayor)</span>
               <span class="tnum" id="studioSizeVal">7 cm</span>
             </div>
-            <div class="seg-group soft grid-4" id="sizePresets" role="tablist">
-              <span class="seg-item tnum" role="tab" tabindex="0" data-action="set-size-preset" data-size="5">Chico<br />5 cm</span>
-              <span class="seg-item tnum active" role="tab" tabindex="0" data-action="set-size-preset" data-size="7">Termo<br />7 cm</span>
-              <span class="seg-item tnum" role="tab" tabindex="0" data-action="set-size-preset" data-size="10">Grande<br />10 cm</span>
-              <span class="seg-item tnum" role="tab" tabindex="0" data-action="set-size-preset" data-size="13">XL<br />13 cm</span>
+            <div class="seg-group soft grid-4" id="sizePresets" role="tablist" aria-label="Medidas predefinidas">
+              <button type="button" class="seg-item tnum" role="tab" aria-selected="false" data-action="set-size-preset" data-size="5">Chico<br />5 cm</button>
+              <button type="button" class="seg-item tnum active" role="tab" aria-selected="true" data-action="set-size-preset" data-size="7">Termo<br />7 cm</button>
+              <button type="button" class="seg-item tnum" role="tab" aria-selected="false" data-action="set-size-preset" data-size="10">Grande<br />10 cm</button>
+              <button type="button" class="seg-item tnum" role="tab" aria-selected="false" data-action="set-size-preset" data-size="13">XL<br />13 cm</button>
             </div>
             <div class="fine-size-toggle">
               <button class="text-link" id="toggleFineSizeBtn" data-action="toggle-fine-size">Ajuste exacto (escribir medida)</button>
@@ -4130,6 +4138,7 @@
               </div>
               <input type="range" class="range-input" id="studioSizeRange" min="3" max="15" value="7" step="0.5" aria-label="Deslizador de medida en centímetros" />
               <div class="fine-size-hint">Deslizá entre 3 y 15 cm o escribí cualquier medida de 2 a 50 cm</div>
+              <div class="fine-size-error hidden" id="studioSizeError" role="alert">Ingresá una medida entre 2 y 50 cm</div>
             </div>
           </div>
 
@@ -4138,11 +4147,11 @@
               <span><span class="step-badge">2</span><span id="studioQtyLabel">Cantidad</span></span>
               <span class="tnum" id="studioQtyVal">10 u.</span>
             </div>
-            <div class="seg-group soft grid-4" id="qtyPresets" role="tablist">
-              <span class="seg-item active" role="tab" tabindex="0" data-action="set-qty" data-qty="10">10 u.</span>
-              <span class="seg-item" role="tab" tabindex="0" data-action="set-qty" data-qty="25">25 u.</span>
-              <span class="seg-item" role="tab" tabindex="0" data-action="set-qty" data-qty="50">50 u.</span>
-              <span class="seg-item" role="tab" tabindex="0" data-action="set-qty" data-qty="100">100 u.</span>
+            <div class="seg-group soft grid-4" id="qtyPresets" role="tablist" aria-label="Cantidades predefinidas">
+              <button type="button" class="seg-item active" role="tab" aria-selected="true" data-action="set-qty" data-qty="10">10 u.</button>
+              <button type="button" class="seg-item" role="tab" aria-selected="false" data-action="set-qty" data-qty="25">25 u.</button>
+              <button type="button" class="seg-item" role="tab" aria-selected="false" data-action="set-qty" data-qty="50">50 u.</button>
+              <button type="button" class="seg-item" role="tab" aria-selected="false" data-action="set-qty" data-qty="100">100 u.</button>
             </div>
             <table class="volume-table" aria-label="Tabla de precios por volumen">
               <thead><tr><th>Cantidad</th><th>Precio c/u</th><th>Ahorro</th></tr></thead>
@@ -4242,7 +4251,7 @@
         <div class="arcade-header">
           <div>
             <div class="arcade-eyebrow"><span class="arcade-eyebrow-spark" aria-hidden="true"></span>ZC ARCADE · TORRE 3D</div>
-            <h2 class="arcade-title" id="arcadeSectionHeading">¡Apilá en 3D y ganá stickers gratis!</h2>
+            <h1 class="arcade-title" id="arcadeSectionHeading">¡Apilá en 3D y ganá stickers gratis!</h1>
             <p class="arcade-sub" id="arcadeSectionSub">Cada piso toma la silueta real de los stickers de la tienda. Mantené el equilibrio y desbloqueá hasta 3 stickers de regalo</p>
           </div>
           <div class="arcade-record-pill">
@@ -4418,7 +4427,7 @@
             <span class="pack-reel-kicker" id="packReelModeTag">Vista previa · 5 modelos</span>
           </div>
           <button type="button" class="pack-jump-checkout-btn" data-action="scroll-cart-detail">
-            <span>Ir al detalle del carrito</span>
+            <span>Ver detalle y total</span>
             <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
           </button>
         </div>
@@ -4460,7 +4469,7 @@
       <div class="container">
         <div class="cart-checkout-head">
           <div>
-            <h2 id="cartTitle">Detalle de tu carrito</h2>
+            <h1 id="cartTitle">Detalle de tu carrito</h1>
             <p class="section-sub">Revisá tus stickers, aplicá un cupón y confirmá tu pedido por WhatsApp</p>
           </div>
           <div class="cart-checkout-head-actions">
@@ -4482,15 +4491,16 @@
 
           <aside class="cart-checkout-summary">
             <h3 class="cart-summary-title">Resumen y entrega</h3>
-            <div class="seg-group soft full compact" role="tablist">
-              <span class="seg-item active" role="tab" tabindex="0" data-action="set-delivery" data-delivery="envio">Envío a domicilio</span>
-              <span class="seg-item" role="tab" tabindex="0" data-action="set-delivery" data-delivery="retiro">Retiro Punta Alta / BB</span>
+            <div class="seg-group soft full compact" role="tablist" aria-label="Modalidad de entrega">
+              <button type="button" class="seg-item active" role="tab" aria-selected="true" data-action="set-delivery" data-delivery="envio">Envío a domicilio</button>
+              <button type="button" class="seg-item" role="tab" aria-selected="false" data-action="set-delivery" data-delivery="retiro">Retiro Punta Alta / BB</button>
             </div>
             <div class="coupon-row">
               <input type="text" id="couponInput" placeholder="Cupón (ej: ZCVINILOS10)" aria-label="Cupón" />
               <button class="btn btn-outline btn-sm" data-action="apply-coupon">Aplicar</button>
             </div>
             <div class="tot-line"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
+            <div class="tot-line tot-line--muted" id="cartShippingRow"><span>Envío</span><strong id="cartShippingVal">A coordinar</strong></div>
             <div class="tot-line tot-line--success hidden" id="cartPackDiscRow"><span>Descuento pack</span><strong id="cartPackDiscVal">-$0</strong></div>
             <div class="tot-line tot-line--promo hidden" id="cartCouponRow"><span>Cupón</span><strong id="cartCouponVal">-$0</strong></div>
             <div class="tot-line grand"><span>Total</span><span id="cartTotal">$0</span></div>
@@ -4508,7 +4518,7 @@
       <div>
         <strong class="footer-brand">ZC Vinilos</strong>
         <div class="footer-meta">Punta Alta y Bahía Blanca · <span id="footerHours">Lun a vie 9:00 a 19:00</span></div>
-        <div class="footer-meta"><a href="#" data-action="wa-direct" id="footerPhone">WhatsApp: 2932-550744</a> · <a id="footerInstagramLink" href="https://instagram.com/zcvinilos" target="_blank" rel="noopener"><span id="footerInstagram">@zcvinilos</span></a></div>
+        <div class="footer-meta"><a href="https://wa.me/5492932550744" target="_blank" rel="noopener" data-action="wa-direct" id="footerPhone">WhatsApp: 2932-550744</a> · <a id="footerInstagramLink" href="https://instagram.com/zcvinilos" target="_blank" rel="noopener"><span id="footerInstagram">@zcvinilos</span></a></div>
       </div>
       <button class="admin-stealth" data-action="request-admin" title="Administración"><svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Acceso</span></button>
     </div>
@@ -4609,7 +4619,7 @@
         <button class="chat-sug-btn" data-action="quick-chat" data-q="¿Cómo envío mi logo o archivo?">Enviar logo</button>
       </div>
       <form class="chat-form" id="chatForm">
-        <input type="text" id="chatInput" placeholder="Escribí tu pregunta" autocomplete="off" />
+        <input type="text" id="chatInput" placeholder="Escribí tu pregunta" aria-label="Escribí tu pregunta" autocomplete="off" />
         <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
       </form>
     </div>
@@ -4649,22 +4659,22 @@
       <div class="drawer-body">
         <div id="tab-general">
           <div class="form-grid">
-            <div class="form-group"><label>WhatsApp (con 549)</label><input type="text" id="cfgWhatsapp" /></div>
-            <div class="form-group"><label>Envío gratis desde ($ ARS)</label><input type="number" id="cfgFreeShip" min="0" step="1000" /></div>
-            <div class="form-group"><label>Base personalizado ($ por cm²)</label><input type="number" id="cfgBaseCm2" min="5" step="1" /></div>
-            <div class="form-group"><label>Instagram</label><input type="text" id="cfgInstagram" /></div>
-            <div class="form-group"><label>Horarios</label><input type="text" id="cfgHours" /></div>
-            <div class="form-group"><label>Cupón activo</label><input type="text" id="cfgCouponCode" /></div>
-            <div class="form-group"><label>Descuento cupón (%)</label><input type="number" id="cfgCouponPct" min="0" max="50" /></div>
-            <div class="form-group"><label>Pack: mínimo stickers sueltos</label><input type="number" id="cfgPackMin" min="2" max="50" /></div>
-            <div class="form-group"><label>Pack: descuento (%)</label><input type="number" id="cfgPackPct" min="0" max="50" /></div>
-            <div class="form-group"><label>Upgrade 7 cm (+$ fijo)</label><input type="number" id="cfgAdd7" min="0" step="100" /></div>
-            <div class="form-group"><label>Upgrade 10 cm (+$ fijo)</label><input type="number" id="cfgAdd10" min="0" step="100" /></div>
-            <div class="form-group"><label>Título portada principal</label><input type="text" id="cfgHeroTitle" /></div>
-            <div class="form-group"><label>Subtítulo portada principal</label><input type="text" id="cfgHeroSub" /></div>
-            <div class="form-group"><label>Título de promo en portada (vacío para ocultar)</label><input type="text" id="cfgPromoTitle" placeholder="Ej: Promo Pack 15% OFF" /></div>
-            <div class="form-group"><label>Detalle de promo en portada</label><input type="text" id="cfgPromoDesc" placeholder="Ej: Llevando 5 stickers sueltos o más" /></div>
-            <div class="form-group"><label>Juego ZC Arcade: compra mínima para regalo ($ ARS)</label><input type="number" id="cfgArcadeMin" min="0" step="500" /></div>
+            <div class="form-group"><label for="cfgWhatsapp">WhatsApp (con 549)</label><input type="text" id="cfgWhatsapp" /></div>
+            <div class="form-group"><label for="cfgFreeShip">Envío gratis desde ($ ARS)</label><input type="number" id="cfgFreeShip" min="0" step="1000" /></div>
+            <div class="form-group"><label for="cfgBaseCm2">Base personalizado ($ por cm²)</label><input type="number" id="cfgBaseCm2" min="5" step="1" /></div>
+            <div class="form-group"><label for="cfgInstagram">Instagram</label><input type="text" id="cfgInstagram" /></div>
+            <div class="form-group"><label for="cfgHours">Horarios</label><input type="text" id="cfgHours" /></div>
+            <div class="form-group"><label for="cfgCouponCode">Cupón activo</label><input type="text" id="cfgCouponCode" /></div>
+            <div class="form-group"><label for="cfgCouponPct">Descuento cupón (%)</label><input type="number" id="cfgCouponPct" min="0" max="50" /></div>
+            <div class="form-group"><label for="cfgPackMin">Pack: mínimo stickers sueltos</label><input type="number" id="cfgPackMin" min="2" max="50" /></div>
+            <div class="form-group"><label for="cfgPackPct">Pack: descuento (%)</label><input type="number" id="cfgPackPct" min="0" max="50" /></div>
+            <div class="form-group"><label for="cfgAdd7">Upgrade 7 cm (+$ fijo)</label><input type="number" id="cfgAdd7" min="0" step="100" /></div>
+            <div class="form-group"><label for="cfgAdd10">Upgrade 10 cm (+$ fijo)</label><input type="number" id="cfgAdd10" min="0" step="100" /></div>
+            <div class="form-group"><label for="cfgHeroTitle">Título portada principal</label><input type="text" id="cfgHeroTitle" /></div>
+            <div class="form-group"><label for="cfgHeroSub">Subtítulo portada principal</label><input type="text" id="cfgHeroSub" /></div>
+            <div class="form-group"><label for="cfgPromoTitle">Título de promo en portada (vacío para ocultar)</label><input type="text" id="cfgPromoTitle" placeholder="Ej: Promo Pack 15% OFF" /></div>
+            <div class="form-group"><label for="cfgPromoDesc">Detalle de promo en portada</label><input type="text" id="cfgPromoDesc" placeholder="Ej: Llevando 5 stickers sueltos o más" /></div>
+            <div class="form-group"><label for="cfgArcadeMin">Juego ZC Arcade: compra mínima para regalo ($ ARS)</label><input type="number" id="cfgArcadeMin" min="0" step="500" /></div>
           </div>
           <div class="hero-admin-box">
             <div class="hero-admin-box-head">
@@ -4711,12 +4721,13 @@
             <button class="btn btn-outline btn-sm" data-action="download-chatbot-js">Descargar info-chatbot.js</button>
           </div>
           <div class="form-group form-group--mb">
-            <label>Base de conocimiento (.txt editable)</label>
+            <label for="cfgChatTxt">Base de conocimiento (.txt editable)</label>
             <textarea id="cfgChatTxt" rows="7"></textarea>
           </div>
           <div class="form-group form-group--mb">
-            <label>Gemini API Key (opcional, dejar vacío al subir a GitHub Pages)</label>
-            <input type="password" id="cfgGeminiKey" placeholder="AIza..." />
+            <label for="cfgGeminiKey">Gemini API Key (solo uso local en este navegador)</label>
+            <input type="password" id="cfgGeminiKey" placeholder="AIza..." autocomplete="off" />
+            <div class="admin-sec-note">Se guarda únicamente en tu navegador local. Dejalo vacío antes de exportar o compartir archivos.</div>
           </div>
           <div class="admin-actions-row">
             <button class="btn btn-primary btn-sm" data-action="save-chatbot">Guardar chatbot</button>
@@ -4742,7 +4753,21 @@
   (() => {
     'use strict';
 
-    const ADMIN_PASSWORD = 'zc';
+    const ADMIN_SHA256 = '989c47f899ad08ce5a63c6437ed53d5317f366ed063ef68464efaf1c381ec3df';
+    const ADMIN_FALLBACK_HASH = '98e9acbc';
+    const lsGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+    const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
+    async function verifyAdminKey(raw) {
+      const salted = 'zc_vinilos_admin:' + String(raw || '').trim().toLowerCase();
+      if (window.crypto?.subtle && window.isSecureContext) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salted));
+        const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        return hex === ADMIN_SHA256;
+      }
+      let h = 0x811c9dc5;
+      for (let i = 0; i < salted.length; i++) { h ^= salted.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+      return h.toString(16).padStart(8, '0') === ADMIN_FALLBACK_HASH;
+    }
     const PAGE_SIZE = 16;
     const $ = (s, c = document) => c.querySelector(s);
     const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
@@ -4911,8 +4936,13 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       return raw.map(normalizeProduct);
     };
     const getLogos = () => state.localLogos.length ? state.localLogos : (Array.isArray(window.ZC_CLIENT_LOGOS) && window.ZC_CLIENT_LOGOS.length ? window.ZC_CLIENT_LOGOS : DEMO_LOGOS);
-    const saveCart = () => localStorage.setItem('zc_cart', JSON.stringify(state.cart));
-    const saveCfg = () => localStorage.setItem('zc_config', JSON.stringify(state.cfg));
+    const saveCart = () => {
+      if (lsSet('zc_cart', JSON.stringify(state.cart))) return;
+      /* Graceful fallback if Data URL thumbnails exceed storage quota */
+      const slim = state.cart.map(it => ({ ...it, thumb: String(it.thumb || '').startsWith('data:') && it.thumb.length > 2048 ? '' : it.thumb }));
+      lsSet('zc_cart', JSON.stringify(slim));
+    };
+    const saveCfg = () => lsSet('zc_config', JSON.stringify(state.cfg));
 
     function openWA(text) {
       const phone = String(state.cfg.whatsapp || '5492932550744').replace(/\D/g, '');
@@ -5012,7 +5042,9 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       $('#chatModeLabel').textContent = state.cfg.geminiKey ? 'Modo IA Gemini (local)' : 'Modo local offline (.txt)';
       const cleanPhone = String(state.cfg.whatsapp || '5492932550744').replace(/^549/, '');
       const fmt = cleanPhone.length === 10 ? `${cleanPhone.slice(0,4)}-${cleanPhone.slice(4)}` : cleanPhone;
+      const phoneDigits = String(state.cfg.whatsapp || '5492932550744').replace(/\D/g, '');
       $('#footerPhone').textContent = `WhatsApp: ${fmt}`;
+      $('#footerPhone').href = `https://wa.me/${phoneDigits}`;
       $('#footerHours').textContent = state.cfg.hours || DEFAULT_CFG.hours;
       const ig = state.cfg.instagram || '@zcvinilos';
       const igUrl = `https://instagram.com/${ig.replace(/^@/, '')}`;
@@ -5118,7 +5150,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
               <div class="seg-group soft full compact" role="tablist" aria-label="Medida">
                 ${[5,7,10].map(s => {
                   const out = isSizeSoldOut(p, s);
-                  return `<span class="seg-item tnum ${sz === s && !out ? 'active' : ''} ${out ? 'is-soldout' : ''}" role="tab" tabindex="${out ? '-1' : '0'}" aria-disabled="${out}" data-action="${out ? 'size-soldout' : 'card-size'}" data-id="${esc(p.id)}" data-size="${s}">${s} cm${out ? '<span class="soldout-mini">Agotado</span>' : ''}</span>`;
+                  return `<button type="button" class="seg-item tnum ${sz === s && !out ? 'active' : ''} ${out ? 'is-soldout' : ''}" role="tab" aria-selected="${sz === s && !out}" ${out ? 'aria-disabled="true" tabindex="-1"' : ''} data-action="${out ? 'size-soldout' : 'card-size'}" data-id="${esc(p.id)}" data-size="${s}">${s} cm${out ? '<span class="soldout-mini">Agotado</span>' : ''}</button>`;
                 }).join('')}
               </div>
             `}
@@ -5170,6 +5202,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         if (!el) return;
         const isTarget = k === targetView;
         el.classList.toggle('is-view-hidden', !isTarget);
+        el.setAttribute('aria-hidden', String(!isTarget));
         if (isTarget && changed) {
           el.classList.remove('is-view-entering');
           void el.offsetWidth;
@@ -5201,6 +5234,8 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         if (typeof scrollcraft !== 'undefined') { scrollcraft.observeReveals(); scrollcraft.schedule(); }
         if (!opts.noScroll) window.scrollTo({ top: 0, behavior: changed ? 'auto' : 'smooth' });
       } else if (targetView === 'game') {
+        const savedBest = parseInt(lsGet('zc_stack3d_best') || '0', 10) || 0;
+        if ($('#arcadeHighScore') && savedBest > 0) $('#arcadeHighScore').textContent = `${savedBest} pts`;
         syncArcadeClaimedUI();
         if (!opts.noScroll) window.scrollTo({ top: 0, behavior: changed ? 'auto' : 'smooth' });
         if (typeof scrollcraft !== 'undefined') { scrollcraft.observeReveals(); scrollcraft.schedule(); }
@@ -5455,7 +5490,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         { id: 'packs', label: 'Packs' }
       ];
       $('#shelfFilterTabs').innerHTML = tabs.map(t => `
-        <span class="seg-item ${state.shelfTab === t.id ? 'active' : ''}" role="tab" tabindex="0" data-action="select-shelf-tab" data-tab="${t.id}">${t.label}</span>
+        <button type="button" class="seg-item ${state.shelfTab === t.id ? 'active' : ''}" role="tab" aria-selected="${state.shelfTab === t.id}" data-action="select-shelf-tab" data-tab="${t.id}">${t.label}</button>
       `).join('');
 
       let primaryList = [...list];
@@ -5566,12 +5601,16 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       });
       $('#catStripTrack').innerHTML = catTiles.join('');
       const activeCatEl = $('#activeCatLabel');
-      if (activeCatEl) activeCatEl.textContent = state.cat === 'Todo' ? 'Mostrando todo' : state.cat;
+      if (activeCatEl) {
+        activeCatEl.textContent = state.search.trim()
+          ? `Resultados para «${state.search.trim()}»`
+          : (state.cat === 'Todo' ? 'Mostrando todo' : state.cat);
+      }
 
       /* Full-visibility refinement filter pills */
       const filters = ['Todos', 'Descuentos', 'Más vendido', 'Nuevos', 'Holográfico', 'Packs'];
       $('#materialFilterBar').innerHTML = filters.map(m => `
-        <span class="seg-item ${state.materialFilter === m ? 'active' : ''}" role="tab" tabindex="0" data-action="select-mat-filter" data-mat="${esc(m)}">${esc(m)}</span>
+        <button type="button" class="seg-item ${state.materialFilter === m ? 'active' : ''}" role="tab" aria-selected="${state.materialFilter === m}" data-action="select-mat-filter" data-mat="${esc(m)}">${esc(m)}</button>
       `).join('');
 
       const q = norm(state.search);
@@ -5709,7 +5748,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
               <div class="seg-group soft full" role="tablist">
                 ${[5,7,10].map(s => {
                   const out = isSizeSoldOut(p, s);
-                  return `<span class="seg-item tnum ${state.qv.size === s && !out ? 'active' : ''} ${out ? 'is-soldout' : ''}" role="tab" tabindex="${out ? '-1' : '0'}" aria-disabled="${out}" data-action="${out ? 'size-soldout' : 'qv-size'}" data-size="${s}">${s} cm${out ? '<span class="soldout-mini">Agotado</span>' : ''}</span>`;
+                  return `<button type="button" class="seg-item tnum ${state.qv.size === s && !out ? 'active' : ''} ${out ? 'is-soldout' : ''}" role="tab" aria-selected="${state.qv.size === s && !out}" ${out ? 'aria-disabled="true" tabindex="-1"' : ''} data-action="${out ? 'size-soldout' : 'qv-size'}" data-size="${s}">${s} cm${out ? '<span class="soldout-mini">Agotado</span>' : ''}</button>`;
                 }).join('')}
               </div>
             </div>
@@ -5830,7 +5869,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
     function renderScaleComparator() {
       const sz = state.studio.size, ref = state.studio.scaleRef;
       const szTxt = fmtCm(sz);
-      $$('[data-action="set-scale-ref"]').forEach(el => el.classList.toggle('active', el.dataset.ref === ref));
+      $$('[data-action="set-scale-ref"]').forEach(el => { const on = el.dataset.ref === ref; el.classList.toggle('active', on); el.setAttribute('aria-selected', String(on)); });
       if (ref === 'termo') {
         const px = Math.min(104, Math.max(18, Math.round(sz * 4.1)));
         $('#scaleSilhouette').innerHTML = `<div class="ref-thermo"><div class="scale-sticker-rect" style="width:${px}px;height:${px}px;">${szTxt}</div></div>`;
@@ -5849,8 +5888,8 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       if ($('#materialNote')) {
         $('#materialNote').textContent = s.mat === 'holografico' ? '+$200 c/u · Brillo tornasol' : 'Precio base · Colores plenos';
       }
-      $$('#sizePresets .seg-item').forEach(el => el.classList.toggle('active', Number(el.dataset.size) === s.size));
-      $$('#qtyPresets .seg-item').forEach(el => el.classList.toggle('active', Number(el.dataset.qty) === s.defaultQty));
+      $$('#sizePresets .seg-item').forEach(el => { const on = Number(el.dataset.size) === s.size; el.classList.toggle('active', on); el.setAttribute('aria-selected', String(on)); });
+      $$('#qtyPresets .seg-item').forEach(el => { const on = Number(el.dataset.qty) === s.defaultQty; el.classList.toggle('active', on); el.setAttribute('aria-selected', String(on)); });
 
       $('#studioSizeVal').textContent = `${fmtCm(s.size)} cm`;
       $('#studioSizeRange').value = Math.min(15, Math.max(3, s.size));
@@ -6003,6 +6042,16 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       }
 
       $('#cartSubtotal').textContent = ars(subtotal);
+      const shipRow = $('#cartShippingRow');
+      const shipVal = $('#cartShippingVal');
+      if (shipRow && shipVal) {
+        const isFreeShip = state.delivery === 'retiro' || (subtotal >= minShip && subtotal > 0);
+        shipRow.classList.toggle('tot-line--success', isFreeShip);
+        shipRow.classList.toggle('tot-line--muted', !isFreeShip);
+        shipVal.textContent = state.delivery === 'retiro'
+          ? 'Retiro gratis'
+          : (subtotal >= minShip && subtotal > 0 ? 'Gratis' : 'A coordinar');
+      }
       $('#cartPackDiscRow').classList.toggle('hidden', !packDisc);
       $('#cartPackDiscVal').textContent = '-' + ars(packDisc);
       $('#cartCouponRow').classList.toggle('hidden', !couponDisc);
@@ -6015,7 +6064,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         void ctTotEl.offsetWidth;
         ctTotEl.classList.add('zc-num-tick');
       }
-      $$('[data-action="set-delivery"]').forEach(el => el.classList.toggle('active', el.dataset.delivery === state.delivery));
+      $$('[data-action="set-delivery"]').forEach(el => { const on = el.dataset.delivery === state.delivery; el.classList.toggle('active', on); el.setAttribute('aria-selected', String(on)); });
       const rewardItem = state.cart.find(it => it.kind === 'reward');
       const minOrd = Math.max(0, Number(state.cfg.arcadeMinOrder) || 0);
       const rewardWarn = $('#cartRewardWarn');
@@ -6393,10 +6442,23 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
     function setBottomActive(actionName) {
       $$('.bnav-item').forEach(b => b.classList.toggle('active', b.dataset.action === actionName));
     }
+    const BG_LANDMARKS = () => [$('#top'), ...$$('.view-panel'), $('.footer'), $('.bottom-nav')].filter(Boolean);
+    function setBackgroundInert(flag) {
+      BG_LANDMARKS().forEach(el => {
+        el.inert = flag;
+        if (flag) el.setAttribute('aria-hidden', 'true');
+        else if (!el.classList.contains('is-view-hidden')) el.removeAttribute('aria-hidden');
+      });
+    }
+    function getFocusable(root) {
+      return $$('a[href], button:not(:disabled), input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])', root)
+        .filter(el => el.offsetParent !== null && !el.closest('.hidden'));
+    }
     function closeOverlays() {
       const wasOpen = $$('.overlay.open').length > 0;
       $$('.overlay').forEach(o => o.classList.remove('open'));
       document.body.classList.remove('overlay-open');
+      setBackgroundInert(false);
       if (wasOpen && state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
         state.lastFocusedEl.focus(); state.lastFocusedEl = null;
       }
@@ -6407,8 +6469,9 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       const el = $(id);
       el.classList.add('open');
       document.body.classList.add('overlay-open');
-      const f = el.querySelector('input, button');
-      if (f) setTimeout(() => f.focus(), 40);
+      setBackgroundInert(true);
+      const focusables = getFocusable(el);
+      if (focusables.length) setTimeout(() => focusables[0].focus(), 40);
     }
     function switchAdminTab(tab) {
       $$('.admin-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
@@ -6417,9 +6480,9 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
     function openAdminPanel() { populateAdminFields(); switchAdminTab('general'); openOverlay('#adminOverlay'); }
 
     /* Auth */
-    $('#authForm').addEventListener('submit', e => {
+    $('#authForm').addEventListener('submit', async e => {
       e.preventDefault();
-      if ($('#adminPwdInput').value.trim().toLowerCase() === ADMIN_PASSWORD) {
+      if (await verifyAdminKey($('#adminPwdInput').value)) {
         state.adminUnlocked = true;
         $('#authError').classList.add('hidden');
         $('#adminPwdInput').value = '';
@@ -6729,7 +6792,7 @@ Ahora te paso mis archivos por acá.`);
         saveCfg(); renderMeta(); renderCatalog(); renderCustomTypeCards(); updateStudio(); renderCart(); toast('Configuración guardada');
       }
       else if (act === 'reset-config') { state.cfg = { ...DEFAULT_CFG }; saveCfg(); populateAdminFields(); renderMeta(); renderCatalog(); renderCustomTypeCards(); updateStudio(); renderCart(); toast('Restaurado'); }
-      else if (act === 'save-chatbot') { state.chatTxt = $('#cfgChatTxt').value.trim() || DEFAULT_TXT; state.cfg.geminiKey = $('#cfgGeminiKey').value.trim(); localStorage.setItem('zc_chat_txt_v3', state.chatTxt); saveCfg(); renderMeta(); toast('Chatbot guardado'); }
+      else if (act === 'save-chatbot') { state.chatTxt = $('#cfgChatTxt').value.trim() || DEFAULT_TXT; state.cfg.geminiKey = $('#cfgGeminiKey').value.trim(); lsSet('zc_chat_txt_v3', state.chatTxt); saveCfg(); renderMeta(); toast('Chatbot guardado'); }
       else if (act === 'reset-chatbot-txt') { state.chatTxt = DEFAULT_TXT; $('#cfgChatTxt').value = DEFAULT_TXT; localStorage.setItem('zc_chat_txt_v3', DEFAULT_TXT); toast('Texto restaurado'); }
       else if (act === 'download-txt') downloadFile('info-zc-vinilos.txt', state.chatTxt);
       else if (act === 'download-chatbot-js') downloadFile('info-chatbot.js', `window.ZC_CHATBOT_INFO = ${JSON.stringify(state.chatTxt)};\n`, 'application/javascript');
@@ -6753,19 +6816,53 @@ Ahora te paso mis archivos por acá.`);
 
     /* Inputs & Custom Written Size Handler */
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeOverlays();
-      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="tab"], .ml-card-media, .h-card-media, .volume-table tbody tr')) { e.preventDefault(); e.target.click(); }
+      const openModal = $('.overlay.open');
+      if (e.key === 'Escape' && openModal) { closeOverlays(); return; }
+      if (e.key === 'Tab' && openModal) {
+        const focusables = getFocusable(openModal);
+        if (focusables.length) {
+          const first = focusables[0], last = focusables[focusables.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !openModal.contains(document.activeElement))) {
+            e.preventDefault(); last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault(); first.focus();
+          }
+        }
+        return;
+      }
+      if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && e.target.matches('[role="tab"]')) {
+        const list = e.target.closest('[role="tablist"]');
+        if (list) {
+          const tabs = $$('[role="tab"]:not([aria-disabled="true"])', list);
+          const idx = tabs.indexOf(e.target);
+          if (idx !== -1 && tabs.length > 1) {
+            e.preventDefault();
+            const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+            next.focus();
+            next.click();
+          }
+        }
+        return;
+      }
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="tab"]:not(button), .ml-card-media, .h-card-media, .volume-table tbody tr')) {
+        e.preventDefault(); e.target.click();
+      }
     });
 
     let searchT;
     $('#searchInput').addEventListener('input', e => {
       state.search = e.target.value;
       state.visibleCount = PAGE_SIZE;
-      if (state.activeView !== 'home' && norm(state.search)) switchView('home', { noScroll: true });
+      const cameFromOtherView = state.activeView !== 'home' && Boolean(norm(state.search));
+      if (cameFromOtherView) switchView('home', { noScroll: true });
       renderCatalog();
       clearTimeout(searchT);
       if (state.search.trim().length >= 2) {
-        searchT = setTimeout(() => { if (window.scrollY > 360) $('#catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 280);
+        searchT = setTimeout(() => {
+          if (cameFromOtherView || window.scrollY > 240) {
+            $('#catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 240);
       }
     });
 
@@ -6776,6 +6873,9 @@ Ahora te paso mis archivos por acá.`);
     });
     $('#studioSizeNumber').addEventListener('input', e => {
       const raw = parseFloat(String(e.target.value).replace(',', '.'));
+      const errEl = $('#studioSizeError');
+      const invalid = !Number.isFinite(raw) || raw < 2 || raw > 50;
+      if (errEl) errEl.classList.toggle('hidden', !invalid);
       if (!Number.isFinite(raw) || raw < 2) return;
       state.studio.size = Math.min(50, Math.round(raw * 10) / 10);
       updateStudio(true);
@@ -6784,6 +6884,7 @@ Ahora te paso mis archivos por acá.`);
       const raw = parseFloat(String(e.target.value).replace(',', '.'));
       const clamped = Number.isFinite(raw) ? Math.min(50, Math.max(2, Math.round(raw * 10) / 10)) : state.studio.size;
       state.studio.size = clamped;
+      $('#studioSizeError')?.classList.add('hidden');
       updateStudio(false);
     });
 
@@ -6798,7 +6899,7 @@ Ahora te paso mis archivos por acá.`);
     });
     $('#txtInput').addEventListener('change', async e => {
       const f = e.target.files?.[0]; if (!f) return;
-      state.chatTxt = await f.text(); $('#cfgChatTxt').value = state.chatTxt; localStorage.setItem('zc_chat_txt_v3', state.chatTxt); toast(`Cargado: ${f.name}`); e.target.value = '';
+      state.chatTxt = await f.text(); $('#cfgChatTxt').value = state.chatTxt; lsSet('zc_chat_txt_v3', state.chatTxt); toast(`Cargado: ${f.name}`); e.target.value = '';
     });
     $('#heroImgInput').addEventListener('change', async e => {
       const f = e.target.files?.[0]; if (!f || !isImageFile(f)) return;
@@ -7036,10 +7137,8 @@ Ahora te paso mis archivos por acá.`);
           const bgImg = $('#heroBgImg');
 
           if (copyEl) {
-            const blurVal = hp > 0.18 ? ((hp - 0.18) * 5.5) : 0;
             copyEl.style.transform = `translate3d(0, ${(hp * -32).toFixed(1)}px, 0)`;
             copyEl.style.opacity = String(clamp(1 - hp * 0.85, 0.18, 1).toFixed(3));
-            copyEl.style.filter = blurVal > 0.1 ? `blur(${blurVal.toFixed(2)}px)` : 'none';
           }
           if (bgImg) {
             bgImg.style.transform = `translate3d(0, ${(hp * 34).toFixed(1)}px, 0) scale(${(1.02 + hp * 0.07).toFixed(3)})`;
@@ -7201,29 +7300,18 @@ Ahora te paso mis archivos por acá.`);
     /* Init */
     async function init() {
       try {
-        const c = JSON.parse(localStorage.getItem('zc_config') || 'null');
+        const c = JSON.parse(lsGet('zc_config') || 'null');
         if (c) state.cfg = { ...DEFAULT_CFG, ...c };
-        const ct = JSON.parse(localStorage.getItem('zc_cart') || 'null');
+        const ct = JSON.parse(lsGet('zc_cart') || 'null');
         if (Array.isArray(ct)) {
           state.cart = ct.map(it => ({ ...it, kind: it.kind || (it.key === 'arcade_reward' ? 'reward' : (String(it.key).startsWith('custom_') ? 'custom' : (String(it.key).endsWith('_combo') ? 'combo' : 'catalog'))), thumb: String(it.thumb || '').startsWith('blob:') ? '' : it.thumb }));
         }
-        const txt = localStorage.getItem('zc_chat_txt_v3');
+        const txt = lsGet('zc_chat_txt_v3');
         if (txt) state.chatTxt = txt;
         else if (typeof window.ZC_CHATBOT_INFO === 'string' && window.ZC_CHATBOT_INFO.trim()) state.chatTxt = window.ZC_CHATBOT_INFO;
-
-        state.localProducts = await idbAll('products');
-        state.localLogos = await idbAll('logos');
-        const assets = await idbAll('assets');
-        [0, 1, 2].forEach(idx => {
-          const found = assets.find(a => a.id === `hero_slot_${idx}`);
-          if (found && found.blob) state.heroBlobs[idx] = found.blob;
-        });
-        if (!state.heroBlobs[1]) {
-          const legacy = assets.find(a => a.id === 'hero_banner');
-          if (legacy && legacy.blob) state.heroBlobs[1] = legacy.blob;
-        }
       } catch { /* ignore */ }
 
+      /* First paint immediately without waiting for IndexedDB */
       setupHorizontalRails();
       syncHeaderHeight();
       renderMeta();
@@ -7245,6 +7333,25 @@ Ahora te paso mis archivos por acá.`);
       scrollcraft.init();
       syncArcadeClaimedUI();
       appendMsg('bot', 'Hola, soy el asistente de ZC Vinilos (Punta Alta y Bahía Blanca). Preguntame por nuestra garantía de 6 meses, stickers, envíos o promos para emprendedores.');
+
+      /* Hydrate local owner uploads asynchronously from IndexedDB */
+      try {
+        const [prods, logos, assets] = await Promise.all([idbAll('products'), idbAll('logos'), idbAll('assets')]);
+        let needsCatalog = false, needsLogos = false, needsHero = false;
+        if (prods.length) { state.localProducts = prods; needsCatalog = true; }
+        if (logos.length) { state.localLogos = logos; needsLogos = true; }
+        [0, 1, 2].forEach(idx => {
+          const found = assets.find(a => a.id === `hero_slot_${idx}`);
+          if (found && found.blob) { state.heroBlobs[idx] = found.blob; if (idx === 1) needsHero = true; }
+        });
+        if (!state.heroBlobs[1]) {
+          const legacy = assets.find(a => a.id === 'hero_banner');
+          if (legacy && legacy.blob) { state.heroBlobs[1] = legacy.blob; needsHero = true; }
+        }
+        if (needsCatalog) renderCatalog();
+        else if (needsHero) renderHero();
+        if (needsLogos) renderLogos();
+      } catch { /* ignore */ }
     }
 
     init();
@@ -7573,10 +7680,16 @@ Ahora te paso mis archivos por acá.`);
      (#packReelCanvas inside #packStageViewport)
      ========================================================================= */
   (() => {
-    const reelCanvas = $('#packReelCanvas');
-    const viewport = $('#packStageViewport');
-    const section = $('#packReelSection');
-    if (!reelCanvas || !viewport) return;
+    let packEngine = null;
+    let pendingPackModels = null;
+    let pendingScrollP = 0;
+
+    function mountPackReel3D() {
+      if (packEngine) return packEngine;
+      const reelCanvas = $('#packReelCanvas');
+      const viewport = $('#packStageViewport');
+      const section = $('#packReelSection');
+      if (!reelCanvas || !viewport) return null;
 
     const PACK_WORLD_SIZE = 3.1;
     const PACK_LAYER_H = 0.022;
@@ -7919,7 +8032,7 @@ Ahora te paso mis archivos por acá.`);
     const targetDesired = new THREE.Vector3();
     let packElapsed = 0;
 
-    packRenderer.setAnimationLoop(() => {
+    const packLoop = () => {
       packTimer.update();
       const dt = Math.min(Math.max(packTimer.getDelta(), 0), 0.1);
       if (!ps.visible || $('#viewCart')?.classList.contains('is-view-hidden')) return;
@@ -8069,14 +8182,15 @@ Ahora te paso mis archivos por acá.`);
       }
 
       packRenderer.render(packScene, packCamera);
-    });
+    };
 
-    /* Init Pack Reel 3D */
+    /* Init Pack Reel 3D on first activation */
     handlePackResize();
-    const initialModels = window.ZC_BRIDGE?.getPackModels();
+    const initialModels = pendingPackModels || window.ZC_BRIDGE?.getPackModels();
     if (initialModels?.length) setPackModels(initialModels);
+    ps.scrollTarget = pendingScrollP;
 
-    window.zcPackReel3D = {
+    packEngine = {
       setPackModels,
       setScrollProgress,
       setPeek,
@@ -8092,13 +8206,27 @@ Ahora te paso mis archivos por acá.`);
           ps.bagVy = 0;
           ps.bagOpacity = 0;
         }
-        const models = window.ZC_BRIDGE?.getPackModels();
+        const models = pendingPackModels || window.ZC_BRIDGE?.getPackModels();
         if (models?.length && !ps.layers.length) setPackModels(models);
+        packTimer.reset();
+        packRenderer.setAnimationLoop(packLoop);
       },
       onDeactivate() {
         if (ps.orbitMode) toggleOrbit(false);
         ps.visible = false;
+        packRenderer.setAnimationLoop(null);
       }
+    };
+    return packEngine;
+    }
+
+    window.zcPackReel3D = {
+      setPackModels(m) { pendingPackModels = m; packEngine?.setPackModels(m); },
+      setScrollProgress(p) { pendingScrollP = p; packEngine?.setScrollProgress(p); },
+      setPeek(i) { packEngine?.setPeek(i); },
+      toggleOrbit(f) { packEngine?.toggleOrbit(f); },
+      onActivate(opts = {}) { mountPackReel3D()?.onActivate(opts); },
+      onDeactivate() { packEngine?.onDeactivate(); }
     };
   })();
 
@@ -8106,6 +8234,10 @@ Ahora te paso mis archivos por acá.`);
      SCENE B: THREE.JS r187 TORRE DE STICKERS 3D GAME (#stack3dCanvas)
      ========================================================================= */
   (() => {
+    let stackEngine = null;
+
+    function mountStack3D() {
+      if (stackEngine) return stackEngine;
     const TIERS = [
       { level: 1, minPts: 100, qty: 1, title: '1 Sticker Clásico GRATIS', label: '1 sticker clásico' },
       { level: 2, minPts: 220, qty: 2, title: '2 Stickers GRATIS (Clásico + Holo)', label: '2 stickers (1 clásico + 1 holo)' },
@@ -8882,7 +9014,7 @@ Ahora te paso mis archivos por acá.`);
     const skyColor = new THREE.Color();
     let elapsed = 0;
 
-    renderer.setAnimationLoop(() => {
+    const gameLoop = () => {
       timer.update();
       const dt = Math.min(Math.max(timer.getDelta(), 0), 0.1);
       if (!gs.visible || $('#viewGame')?.classList.contains('is-view-hidden')) return;
@@ -9027,14 +9159,14 @@ Ahora te paso mis archivos por acá.`);
       accentLight.position.set(5.5, controls.target.y + 1.4, -4.5);
 
       renderer.render(scene, camera);
-    });
+    };
 
     refreshStickers();
     buildIdlePreviewTower();
     handleResize();
     syncHUD();
 
-    window.zcStack3D = {
+    stackEngine = {
       start,
       toggleMute,
       pickPrize,
@@ -9046,6 +9178,8 @@ Ahora te paso mis archivos por acá.`);
         gs.visible = true;
         handleResize();
         syncHUD();
+        timer.reset();
+        renderer.setAnimationLoop(gameLoop);
       },
       onDeactivate() {
         if (gs.mode === 'playing' || gs.mode === 'failing') {
@@ -9058,7 +9192,22 @@ Ahora te paso mis archivos por acá.`);
           buildIdlePreviewTower();
         }
         gs.visible = false;
+        renderer.setAnimationLoop(null);
       }
+    };
+    return stackEngine;
+    }
+
+    window.zcStack3D = {
+      start() { mountStack3D()?.start(); },
+      toggleMute() { mountStack3D()?.toggleMute(); },
+      pickPrize(id) { stackEngine?.pickPrize(id); },
+      claimPrize() { stackEngine?.claimPrize(); },
+      enterInspect() { stackEngine?.enterInspect(); },
+      exitInspect() { stackEngine?.exitInspect(); },
+      refreshStickers() { stackEngine?.refreshStickers(); },
+      onActivate() { mountStack3D()?.onActivate(); },
+      onDeactivate() { stackEngine?.onDeactivate(); }
     };
   })();
   </script>
