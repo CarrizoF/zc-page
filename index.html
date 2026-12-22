@@ -194,7 +194,7 @@
       line-height: 1.25;
     }
 
-    #vitrina, #catalogo, #emprendedores, #clientes, #estudio, #faq {
+    #vitrina, #catalogo, #juego, #emprendedores, #clientes, #estudio, #faq {
       scroll-margin-top: calc(var(--header-h, 104px) + 16px);
     }
 
@@ -2732,7 +2732,791 @@
       .pack-reel-section { height: auto; }
       .pack-reel-sticky { position: relative; top: auto; height: auto; min-height: 0; padding: 24px 0; }
     }
+
+    /* =====================================================================
+       ZC ARCADE — COLORFUL INTERACTIVE MINI-GAME SECTION (#juego)
+       ===================================================================== */
+    .nav-arcade-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--color-accent-text) !important;
+      font-weight: 600 !important;
+    }
+    .nav-arcade-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #06b6d4, #ec4899, #feda45);
+      box-shadow: 0 0 0 2px rgba(8, 82, 219, 0.14);
+      flex-shrink: 0;
+    }
+    .ml-loc-arcade {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(8, 82, 219, 0.1), rgba(236, 72, 153, 0.12));
+      border: 1px solid rgba(8, 82, 219, 0.22);
+      color: var(--color-accent-text-strong);
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 160ms var(--ease-tech), background-color 160ms var(--ease-tech), border-color 160ms var(--ease-tech);
+    }
+    .ml-loc-arcade:hover {
+      transform: translateY(-1px);
+      border-color: var(--color-accent-solid);
+      background: linear-gradient(90deg, rgba(8, 82, 219, 0.16), rgba(236, 72, 153, 0.18));
+    }
+    .ml-loc-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .arcade-section {
+      padding: 44px 0 12px;
+    }
+    .arcade-shell {
+      position: relative;
+      border-radius: 24px;
+      padding: 28px;
+      overflow: hidden;
+      background:
+        radial-gradient(48% 58% at 10% 10%, rgba(254, 218, 69, 0.24) 0%, transparent 62%),
+        radial-gradient(46% 58% at 92% 14%, rgba(236, 72, 153, 0.18) 0%, transparent 64%),
+        radial-gradient(52% 62% at 50% 100%, rgba(6, 182, 212, 0.18) 0%, transparent 65%),
+        linear-gradient(155deg, #ffffff 0%, #f1f6ff 52%, #fef7fb 100%);
+      border: 1.5px solid rgba(8, 82, 219, 0.16);
+      box-shadow: 0 18px 46px rgba(10, 16, 32, 0.08);
+    }
+    .arcade-shell::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(8, 82, 219, 0.075) 1px, transparent 1px);
+      background-size: 20px 20px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.08) 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.08) 100%);
+    }
+
+    .arcade-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 20px;
+      margin-bottom: 20px;
+    }
+    .arcade-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #0a1020;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 12px rgba(10, 16, 32, 0.16);
+    }
+    .arcade-eyebrow-spark {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #feda45, #ec4899, #06b6d4);
+    }
+    .arcade-title {
+      font-size: clamp(1.625rem, 3vw, 2.25rem);
+      color: var(--color-text-primary);
+      line-height: 1.08;
+    }
+    .arcade-sub {
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+      margin-top: 4px;
+      max-width: 56ch;
+    }
+    .arcade-record-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(10, 16, 32, 0.1);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .arcade-record-label {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--color-text-secondary);
+      font-weight: 500;
+    }
+    .arcade-record-val {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--color-accent-text-strong);
+      line-height: 1.1;
+    }
+
+    .arcade-layout {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.82fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Left: Game Cabinet & Canvas */
+    .arcade-cabinet {
+      background: #0b1120;
+      border-radius: 20px;
+      padding: 12px;
+      border: 1.5px solid rgba(10, 16, 32, 0.18);
+      box-shadow: 0 20px 44px rgba(10, 16, 32, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .arcade-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    .arcade-hud-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .arcade-stat {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .arcade-stat-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+    .arcade-stat-val {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+    .arcade-combo-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      transition: transform 160ms var(--ease-spring), background-color 180ms var(--ease-tech), color 180ms var(--ease-tech);
+    }
+    .arcade-combo-badge.is-hot {
+      background: linear-gradient(90deg, #feda45, #ec4899);
+      border-color: transparent;
+      color: #0a1020;
+    }
+    .arcade-timer-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+    .arcade-timer-pill.is-urgent {
+      background: rgba(239, 68, 68, 0.26);
+      color: #fca5a5;
+    }
+    .arcade-lives {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #fb7185;
+    }
+    .arcade-heart {
+      width: 15px;
+      height: 15px;
+      transition: transform 180ms var(--ease-tech), opacity 180ms var(--ease-tech);
+    }
+    .arcade-heart.is-lost {
+      opacity: 0.22;
+      transform: scale(0.8);
+    }
+    .arcade-sound-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      display: grid;
+      place-items: center;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    .arcade-sound-btn:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    .arcade-sound-btn.is-muted { color: #64748b; }
+
+    /* Overlay Screens inside Canvas */
+    .arcade-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(10, 16, 32, 0.64);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: opacity 220ms var(--ease-tech);
+    }
+    .arcade-overlay.hidden { display: none !important; }
+    .arcade-modal-card {
+      width: min(440px, 100%);
+      max-height: 100%;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--color-text-primary);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .arcade-modal-title {
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--color-text-primary);
+    }
+    .arcade-modal-desc {
+      font-size: 0.84rem;
+      color: var(--color-text-secondary);
+      line-height: 1.42;
+      max-width: 36ch;
+    }
+    .arcade-legend {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+    }
+    .arcade-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--color-bg-page);
+      border: 1px solid var(--color-border-subtle);
+      font-size: 0.76rem;
+      line-height: 1.25;
+    }
+    .arcade-legend-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .arcade-legend-dot--classic { background: #dce8fb; color: #05338c; }
+    .arcade-legend-dot--holo { background: linear-gradient(135deg, #0852db, #ec4899, #06b6d4); color: #ffffff; }
+    .arcade-legend-dot--fever { background: #fef08a; color: #854d0e; }
+    .arcade-legend-dot--bad { background: #fee2e2; color: #b91c1c; }
+
+    .arcade-play-btn {
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 12px;
+      background: linear-gradient(95deg, #0852db 0%, #2563eb 52%, #06b6d4 100%);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(8, 82, 219, 0.34);
+      transition: transform 160ms var(--ease-spring), box-shadow 160ms var(--ease-tech);
+    }
+    .arcade-play-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 28px rgba(8, 82, 219, 0.42); }
+    .arcade-play-btn:active { transform: scale(0.98); }
+
+    .arcade-result-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .arcade-result-kicker--win { background: var(--color-success-soft); color: var(--color-success-text); }
+    .arcade-result-kicker--try { background: var(--color-warning-soft); color: var(--color-warning-text); }
+
+    .arcade-result-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+    .arcade-res-box {
+      padding: 8px 6px;
+      border-radius: 10px;
+      background: var(--color-bg-page);
+      border: 1px solid var(--color-border-subtle);
+    }
+    .arcade-res-box span { display: block; font-size: 0.68rem; color: var(--color-text-secondary); }
+    .arcade-res-box strong { font-family: var(--font-display); font-size: 1.05rem; color: var(--color-text-primary); }
+
+    .arcade-picker-wrap {
+      width: 100%;
+      text-align: left;
+      background: #f5f9ff;
+      border: 1px solid var(--color-accent-border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .arcade-picker-title {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--color-accent-text-strong);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .arcade-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .arcade-pick-btn {
+      padding: 6px 4px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1.5px solid var(--color-border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: border-color 150ms var(--ease), transform 150ms var(--ease-tech), background-color 150ms var(--ease);
+    }
+    .arcade-pick-btn:hover { border-color: var(--color-accent-border); transform: translateY(-1px); }
+    .arcade-pick-btn.is-picked {
+      border-color: var(--color-accent-solid);
+      background: var(--color-accent-subtle);
+      box-shadow: 0 0 0 2px rgba(8, 82, 219, 0.16);
+    }
+    .arcade-pick-btn img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+    .arcade-pick-name {
+      font-size: 0.66rem;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      line-height: 1.15;
+      text-align: center;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .arcade-result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    /* Right Panel: Prize Ladder & Rules */
+    .arcade-sidebar {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(10, 16, 32, 0.1);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .arcade-side-head h3 { font-size: 1.1rem; color: var(--color-text-primary); }
+    .arcade-side-head p { font-size: 0.8rem; color: var(--color-text-secondary); margin-top: 2px; }
+
+    .arcade-tiers {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .arcade-tier {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: var(--color-bg-page);
+      border: 1.5px solid var(--color-border-subtle);
+      transition: transform 200ms var(--ease-spring), border-color 200ms var(--ease-tech), background-color 200ms var(--ease-tech), box-shadow 200ms var(--ease-tech);
+    }
+    .arcade-tier.is-unlocked {
+      background: #ffffff;
+      border-color: var(--color-accent-solid);
+      box-shadow: 0 8px 20px rgba(8, 82, 219, 0.14);
+      transform: translateX(3px);
+    }
+    .arcade-tier-medal {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .arcade-tier-medal--1 { background: #e0ecff; color: #05338c; }
+    .arcade-tier-medal--2 { background: linear-gradient(135deg, #0852db, #ec4899); color: #ffffff; }
+    .arcade-tier-medal--3 { background: linear-gradient(135deg, #f59e0b, #feda45); color: #0a1020; }
+    .arcade-tier-info { flex: 1; min-width: 0; }
+    .arcade-tier-pts {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--color-accent-text);
+    }
+    .arcade-tier-name {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--color-text-primary);
+      line-height: 1.25;
+    }
+    .arcade-tier-desc {
+      font-size: 0.74rem;
+      color: var(--color-text-secondary);
+    }
+    .arcade-tier-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--color-bg-subtle);
+      color: transparent;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 180ms var(--ease-tech), color 180ms var(--ease-tech);
+    }
+    .arcade-tier.is-unlocked .arcade-tier-check {
+      background: var(--color-success-solid);
+      color: #ffffff;
+    }
+
+    .arcade-claimed-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--color-success-soft);
+      border: 1px solid var(--color-success-soft-strong);
+      font-size: 0.8rem;
+      color: var(--color-success-text);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .arcade-rules-note {
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+      line-height: 1.42;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-border-subtle);
+    }
+
+    /* Reward Cart Item Styling */
+    .cart-reward-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--color-success-soft);
+      color: var(--color-success-text);
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .cart-reward-warn {
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: var(--radius-control);
+      background: var(--color-warning-soft);
+      color: var(--color-warning-text);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 959px) {
+      .arcade-shell { padding: 20px; }
+      .arcade-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .arcade-section { padding: 28px 0 8px; }
+      .arcade-shell { padding: 14px; border-radius: 18px; }
+      .arcade-cabinet { padding: 8px; border-radius: 16px; }
+      .arcade-stage-wrap { aspect-ratio: 4 / 4.35; min-height: 360px; }
+      .arcade-hud { padding: 6px 8px; }
+      .arcade-hud-group { gap: 8px; }
+      .arcade-stat-val { font-size: 1rem; }
+      .arcade-modal-card { padding: 16px 14px; gap: 10px; }
+      .arcade-picker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .arcade-sidebar { padding: 16px; }
+    }
+
+    /* =====================================================================
+       ZC ARCADE — 2-GAME SWITCHER & THREE.JS 3D STACKER STYLES
+       ===================================================================== */
+
+
+    /* Three.js 3D Stage */
+    .arcade-stage-3d {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 360px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0b142b;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .arcade-stage-3d.is-playing {
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+    #stack3dCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .stack3d-callout {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px) scale(0.92);
+      z-index: 3;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(10, 16, 32, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      pointer-events: none;
+      opacity: 0;
+      white-space: nowrap;
+      transition: opacity 180ms var(--ease-tech), transform 220ms var(--ease-spring);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .stack3d-callout.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+    .stack3d-callout.is-perfect {
+      background: linear-gradient(95deg, #0852db, #ec4899, #feda45);
+      border-color: transparent;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+    .stack3d-tap-hint {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+      font-size: 0.74rem;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 200ms var(--ease-tech);
+    }
+    .stack3d-tap-hint.hidden { display: none !important; }
+
+    .stack3d-inspect-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px 6px 14px;
+      border-radius: 999px;
+      background: rgba(10, 16, 32, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e2e8f0;
+      font-size: 0.76rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .stack3d-inspect-bar.hidden { display: none !important; }
+    .stack3d-inspect-back {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--cobalt-600);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .stack3d-inspect-back:hover { background: var(--cobalt-700); }
+
+    .stack3d-orbit-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--color-bg-page);
+      border: 1px solid var(--color-border-strong);
+      color: var(--color-text-primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .stack3d-orbit-btn:hover { background: var(--color-accent-subtle); border-color: var(--color-accent-border); color: var(--color-accent-text); }
+
+    @media (max-width: 640px) {
+      .arcade-stage-3d { aspect-ratio: 4 / 4.35; min-height: 360px; }
+      .stack3d-inspect-bar { width: calc(100% - 20px); justify-content: space-between; }
+    }
+
+    /* Three.js 3D Pack Reel Canvas & Orbit Button */
+    #packReelCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+    .pack-stage-viewport.is-orbiting {
+      touch-action: none;
+      cursor: grab;
+    }
+    .pack-stage-viewport.is-orbiting:active {
+      cursor: grabbing;
+    }
+    .pack-orbit-toggle {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background-color 180ms var(--ease-tech), border-color 180ms var(--ease-tech), color 180ms var(--ease-tech);
+    }
+    .pack-orbit-toggle:hover {
+      background: rgba(8, 82, 219, 0.35);
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #ffffff;
+    }
+    .pack-orbit-toggle.is-active {
+      background: var(--cobalt-600);
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    .pack-peek-label {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 4;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(8, 82, 219, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      max-width: calc(100% - 140px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .pack-peek-label.hidden { display: none !important; }
+
   </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
 
@@ -2758,6 +3542,7 @@
             <a href="#vitrina" data-action="go-home-section" data-target="vitrina">Destacados</a>
             <a href="#catalogo" data-action="go-home-section" data-target="catalogo">Catálogo</a>
             <a href="#packReelSection" data-action="go-pack-reel">Tu pack 3D</a>
+            <a href="#juego" class="nav-arcade-link" data-action="go-home-section" data-target="juego"><span class="nav-arcade-dot" aria-hidden="true"></span>Jugá y ganá</a>
             <button type="button" data-action="go-custom" data-nav-view="custom">Personalizados</button>
             <a href="#emprendedores" data-action="go-home-section" data-target="emprendedores">Emprendedores</a>
             <a href="#faq" data-action="go-home-section" data-target="faq">Dudas</a>
@@ -2781,7 +3566,13 @@
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           Punta Alta y Bahía Blanca · Envíos a todo el país
         </span>
-        <span class="ml-loc-ship tnum" id="headerShippingText">Envío gratis desde $35.000</span>
+        <div class="ml-loc-right">
+          <a href="#juego" class="ml-loc-arcade" id="headerArcadePill" data-action="go-home-section" data-target="juego">
+            <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>
+            <span>Jugá y ganá stickers</span>
+          </a>
+          <span class="ml-loc-ship tnum" id="headerShippingText">Envío gratis desde $35.000</span>
+        </div>
       </div>
     </div>
     <div class="scroll-progress-track" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
@@ -2945,13 +3736,12 @@
         <!-- Main Split Stage: Large 3D Studio Viewport Left + Clean Unified Panel Right -->
         <div class="pack-reel-main">
           <div class="pack-stage-viewport" id="packStageViewport">
-            <div class="pack-stage-3d" id="packStage3D">
-              <div class="pack-base-shadow" id="packBaseShadow"></div>
-              <div class="pack-sleeve-frame" id="packSleeveFrame" aria-hidden="true">
-                <span class="pack-sleeve-seal">ZC · Pack listo</span>
-              </div>
-              <div class="pack-cards-layer" id="packCardsLayer"></div>
-            </div>
+            <canvas id="packReelCanvas" aria-label="Armado interactivo en 3D de tu pack de stickers"></canvas>
+            <span class="pack-peek-label hidden" id="packPeekLabel"></span>
+            <button type="button" class="pack-orbit-toggle" id="packOrbitToggle" data-action="reel-orbit-toggle" aria-pressed="false">
+              <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+              <span>Girar 3D</span>
+            </button>
 
             <div class="pack-scroll-cue" id="packScrollCue">
               <span>Deslizá hacia abajo para armar tu pack</span>
@@ -3001,6 +3791,168 @@
             <div class="pack-reel-progress-track"><div class="pack-reel-progress-fill" id="packReelProgressFill"></div></div>
             <span class="pack-reel-pct tnum" id="packReelPct">0%</span>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       ZC ARCADE — INTERACTIVE COLORFUL MINI-GAME TO WIN STICKERS (#juego)
+       ======================================================================= -->
+  <section class="arcade-section" id="juego" aria-label="ZC Arcade: jugá y ganá stickers">
+    <div class="container">
+      <div class="arcade-shell" data-sc-reveal>
+        <div class="arcade-header">
+          <div>
+            <div class="arcade-eyebrow"><span class="arcade-eyebrow-spark" aria-hidden="true"></span>ZC ARCADE · TORRE 3D</div>
+            <h2 class="arcade-title" id="arcadeSectionHeading">¡Apilá en 3D y ganá stickers gratis!</h2>
+            <p class="arcade-sub" id="arcadeSectionSub">Cada piso toma la silueta real de los stickers de la tienda. Mantené el equilibrio y desbloqueá hasta 3 stickers de regalo</p>
+          </div>
+          <div class="arcade-record-pill">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#0852db" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <div>
+              <span class="arcade-record-label" id="arcadeRecordLabel">Tu récord 3D</span>
+              <strong class="arcade-record-val tnum" id="arcadeHighScore">0 pts</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="arcade-layout">
+          <!-- GAME 1 (DEFAULT): THREE.JS r187 3D STICKER STACKER -->
+          <div class="arcade-cabinet" id="arcadeCabinet3D">
+            <div class="arcade-hud">
+              <div class="arcade-hud-group">
+                <div class="arcade-stat">
+                  <span class="arcade-stat-lbl">Pts</span>
+                  <strong class="arcade-stat-val" id="stack3dScore">0</strong>
+                </div>
+                <span class="arcade-combo-badge" id="stack3dCombo">Piso 0</span>
+              </div>
+              <div class="arcade-hud-group">
+                <span class="arcade-timer-pill" id="stack3dStreak">Racha ×0</span>
+                <button type="button" class="arcade-sound-btn" id="stack3dSoundBtn" data-action="stack3d-mute" aria-label="Activar o silenciar sonido 3D" title="Sonido">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="arcade-stage-3d" id="stack3dStageWrap">
+              <canvas id="stack3dCanvas" aria-label="Juego 3D Torre de Stickers ZC Vinilos en Three.js"></canvas>
+              <div class="stack3d-callout" id="stack3dCallout">¡PERFECTO!</div>
+              <div class="stack3d-tap-hint hidden" id="stack3dTapHint">Tocá la pantalla o presioná Espacio para pegar</div>
+
+              <div class="stack3d-inspect-bar hidden" id="stack3dInspectBar">
+                <span>Arrastrá para girar tu torre 3D</span>
+                <button type="button" class="stack3d-inspect-back" data-action="stack3d-back-res">Ver premio</button>
+              </div>
+
+              <!-- Start Overlay 3D -->
+              <div class="arcade-overlay" id="stack3dStartOverlay">
+                <div class="arcade-modal-card">
+                  <h3 class="arcade-modal-title">Torre de Stickers 3D</h3>
+                  <p class="arcade-modal-desc">Cada piso toma la silueta real del sticker en 3D. Tocá justo al pasar sobre la guía para mantener el equilibrio; ¡4 perfectos amplían el margen!</p>
+                  <div class="arcade-legend">
+                    <div class="arcade-legend-item">
+                      <span class="arcade-legend-dot arcade-legend-dot--classic">+12</span>
+                      <div><strong>Silueta 3D</strong><br />Entero sin cortes</div>
+                    </div>
+                    <div class="arcade-legend-item">
+                      <span class="arcade-legend-dot arcade-legend-dot--holo">+25</span>
+                      <div><strong>Capa Holo</strong><br />Cada 4 pisos</div>
+                    </div>
+                    <div class="arcade-legend-item">
+                      <span class="arcade-legend-dot arcade-legend-dot--fever">★</span>
+                      <div><strong>Perfecto</strong><br />Combo + onda</div>
+                    </div>
+                    <div class="arcade-legend-item">
+                      <span class="arcade-legend-dot arcade-legend-dot--bad">3D</span>
+                      <div><strong>Vista libre</strong><br />Girá tu torre</div>
+                    </div>
+                  </div>
+                  <button type="button" class="arcade-play-btn" id="stack3dStartBtn" data-action="stack3d-start">¡Armar mi torre 3D!</button>
+                </div>
+              </div>
+
+              <!-- End-of-Round / Prize Claim Overlay 3D -->
+              <div class="arcade-overlay hidden" id="stack3dEndOverlay">
+                <div class="arcade-modal-card">
+                  <span class="arcade-result-kicker arcade-result-kicker--win" id="stack3dResKicker">¡Premio desbloqueado!</span>
+                  <h3 class="arcade-modal-title" id="stack3dResTitle">¡Ganaste 1 sticker gratis!</h3>
+                  <p class="arcade-modal-desc" id="stack3dResDesc">Elegí tu diseño favorito y sumalo a $0 en tu carrito.</p>
+
+                  <div class="arcade-result-stats">
+                    <div class="arcade-res-box"><span>Puntaje</span><strong class="tnum" id="stack3dResScore">0</strong></div>
+                    <div class="arcade-res-box"><span>Pisos</span><strong class="tnum" id="stack3dResLayers">0</strong></div>
+                    <div class="arcade-res-box"><span>Perfectos</span><strong class="tnum" id="stack3dResPerfects">0</strong></div>
+                  </div>
+
+                  <div class="arcade-picker-wrap hidden" id="stack3dPickerWrap">
+                    <div class="arcade-picker-title">
+                      <span>Elegí el diseño de tu regalo</span>
+                      <span id="stack3dPickerTierBadge">1 u. gratis</span>
+                    </div>
+                    <div class="arcade-picker-grid" id="stack3dPickerGrid"></div>
+                  </div>
+
+                  <div class="arcade-result-actions">
+                    <button type="button" class="arcade-play-btn hidden" id="stack3dClaimBtn" data-action="stack3d-claim">Sumar regalo a mi carrito ($0)</button>
+                    <button type="button" class="stack3d-orbit-btn" data-action="stack3d-inspect">
+                      <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                      <span>Girar e inspeccionar mi torre 3D</span>
+                    </button>
+                    <button type="button" class="btn btn-outline btn-full" data-action="stack3d-start">Jugar de nuevo</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Prize Ladder & Live Status -->
+          <aside class="arcade-sidebar">
+            <div class="arcade-side-head">
+              <h3>Premios por puntaje</h3>
+              <p>Se iluminan en vivo mientras jugás</p>
+            </div>
+
+            <div class="arcade-tiers" id="arcadeTiersList">
+              <div class="arcade-tier" data-tier="1">
+                <span class="arcade-tier-medal arcade-tier-medal--1">1×</span>
+                <div class="arcade-tier-info">
+                  <span class="arcade-tier-pts tnum">100+ PUNTOS</span>
+                  <div class="arcade-tier-name">1 Sticker Clásico GRATIS</div>
+                  <div class="arcade-tier-desc">A elección del catálogo o sorpresa</div>
+                </div>
+                <span class="arcade-tier-check" aria-hidden="true">✓</span>
+              </div>
+              <div class="arcade-tier" data-tier="2">
+                <span class="arcade-tier-medal arcade-tier-medal--2">2×</span>
+                <div class="arcade-tier-info">
+                  <span class="arcade-tier-pts tnum">220+ PUNTOS</span>
+                  <div class="arcade-tier-name">2 Stickers GRATIS</div>
+                  <div class="arcade-tier-desc">1 Clásico + 1 Holográfico tornasol</div>
+                </div>
+                <span class="arcade-tier-check" aria-hidden="true">✓</span>
+              </div>
+              <div class="arcade-tier" data-tier="3">
+                <span class="arcade-tier-medal arcade-tier-medal--3">3×</span>
+                <div class="arcade-tier-info">
+                  <span class="arcade-tier-pts tnum">350+ PUNTOS</span>
+                  <div class="arcade-tier-name">Pack Sorpresa x3 GRATIS</div>
+                  <div class="arcade-tier-desc">Combo premio mayor ZC Vinilos</div>
+                </div>
+                <span class="arcade-tier-check" aria-hidden="true">✓</span>
+              </div>
+            </div>
+
+            <div class="arcade-claimed-box hidden" id="arcadeClaimedBox">
+              <strong id="arcadeClaimedText">Ya tenés tu regalo cargado en el carrito</strong>
+              <button type="button" class="btn btn-wa btn-sm btn-full" data-action="open-cart">Ver regalo en mi carrito</button>
+            </div>
+
+            <div class="arcade-rules-note" id="arcadeRulesNote">
+              Podés jugar todas las veces que quieras para mejorar tu premio. Válido 1 regalo por pedido en compras desde $5.000.
+            </div>
+          </aside>
         </div>
       </div>
     </div>
@@ -3331,6 +4283,7 @@
           <button class="more-item" data-action="go-custom"><span>Stickers personalizados</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           <a class="more-item" href="#vitrina" data-action="go-home-section" data-target="vitrina"><span>Destacados en vitrina</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <button class="more-item" data-action="go-pack-reel"><span>Reel 3D de tu pack elegido</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          <a class="more-item" href="#juego" data-action="go-home-section" data-target="juego"><span>ZC Arcade · Jugá y ganá stickers</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <a class="more-item" href="#catalogo" data-action="go-home-section" data-target="catalogo"><span>Catálogo completo</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <a class="more-item" href="#emprendedores" data-action="go-home-section" data-target="emprendedores"><span>Emprendedores y revendedores</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <a class="more-item" href="#clientes" data-action="go-home-section" data-target="clientes"><span>Negocios que confían</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -3366,6 +4319,7 @@
           <div class="shipping-track"><div class="shipping-fill" id="shippingFill"></div></div>
         </div>
         <div class="cart-pack-note" id="cartPackPill"></div>
+        <div class="cart-reward-warn hidden" id="cartRewardWarn"></div>
         <div id="cartItemsList"></div>
       </div>
       <div class="drawer-foot">
@@ -3460,6 +4414,7 @@
             <div class="form-group"><label>Subtítulo portada principal</label><input type="text" id="cfgHeroSub" /></div>
             <div class="form-group"><label>Título de promo en portada (vacío para ocultar)</label><input type="text" id="cfgPromoTitle" placeholder="Ej: Promo Pack 15% OFF" /></div>
             <div class="form-group"><label>Detalle de promo en portada</label><input type="text" id="cfgPromoDesc" placeholder="Ej: Llevando 5 stickers sueltos o más" /></div>
+            <div class="form-group"><label>Juego ZC Arcade: compra mínima para regalo ($ ARS)</label><input type="number" id="cfgArcadeMin" min="0" step="500" /></div>
           </div>
           <div class="hero-admin-box">
             <div class="hero-admin-box-head">
@@ -3598,6 +4553,7 @@
       heroSub: 'Clásicos y holográficos resistentes al agua y al sol, con garantía de 6 meses y envíos a todo el país',
       promoTitle: 'Promo Pack 15% OFF',
       promoDesc: 'Llevando 5 stickers sueltos o más, se aplica automático en tu carrito',
+      arcadeMinOrder: 5000,
       geminiKey: ''
     };
 
@@ -3616,15 +4572,34 @@ Ofrecemos precios mayoristas y promos para emprendedores que buscan stickers con
 # Cómo mandar tus archivos o logos
 Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presupuesto por volumen y verificar que salga nítido al instante. Al confirmar por WhatsApp al 2932-550744 nos pasás los originales.`;
 
+    const makeShapedStickerSVG = (shapeType, t1, t2, c1, c2, sym) => {
+      const shapes = {
+        shield: `<path d="M120 18 L204 46 L192 146 C186 186 154 212 120 226 C86 212 54 186 48 146 L36 46 Z" fill="url(#g)" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/><path d="M120 34 L188 57 L178 142 C173 174 147 196 120 208 C93 196 67 174 62 142 L52 57 Z" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>`,
+        mate: `<path d="M150 20 L166 26 L142 96 L126 90 Z" fill="#cbd5e1" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/><path d="M68 88 C52 104 48 140 58 174 C68 204 92 222 120 222 C148 222 172 204 182 174 C192 140 188 104 172 88 Z" fill="url(#g)" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/><ellipse cx="120" cy="88" rx="54" ry="16" fill="#0f172a" stroke="#ffffff" stroke-width="6"/>`,
+        bolt: `<path d="M138 14 L52 132 L110 132 L88 226 L188 104 L128 104 Z" fill="url(#g)" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>`,
+        seal: `<path d="M120 14 L144 34 L176 26 L188 56 L218 68 L210 100 L226 126 L204 150 L212 182 L180 192 L166 222 L134 212 L120 230 L106 212 L74 222 L60 192 L28 182 L36 150 L14 126 L30 100 L22 68 L52 56 L64 26 L96 34 Z" fill="url(#g)" stroke="#ffffff" stroke-width="9" stroke-linejoin="round"/>`,
+        cat: `<path d="M46 34 L94 70 C110 64 130 64 146 70 L194 34 L204 118 C210 172 174 218 120 218 C66 218 30 172 36 118 Z" fill="url(#g)" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>`,
+        pick: `<path d="M120 22 C178 22 212 52 206 106 C200 160 156 208 120 226 C84 208 40 160 34 106 C28 52 62 22 120 22 Z" fill="url(#g)" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>`,
+        flame: `<path d="M124 16 C158 58 192 92 192 142 C192 188 160 222 120 222 C76 222 46 188 46 144 C46 110 66 84 82 64 C80 86 92 96 102 96 C96 64 108 36 124 16 Z" fill="url(#g)" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>`,
+        bubble: `<path d="M36 42 H204 C216 42 224 52 224 64 V156 C224 168 216 178 204 178 H114 L66 220 L74 178 H36 C24 178 16 168 16 156 V64 C16 52 24 42 36 42 Z" fill="url(#g)" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>`
+      };
+      const body = shapes[shapeType] || shapes.seal;
+      const textY = shapeType === 'bubble' ? 104 : shapeType === 'mate' ? 148 : 132;
+      const subY = textY + 26;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>${body}<text x="120" y="${textY - 26}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="22" fill="#feda45">${sym}</text><text x="120" y="${textY}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="18" fill="#ffffff">${t1}</text><text x="120" y="${subY}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="rgba(255,255,255,0.92)">${t2}</text></svg>`
+      );
+    };
+
     const DEMO_PRODUCTS = [
-      { id: 'd1', name: 'Combo Selección Argentina x10', category: 'Combos', material: 'Holográfico', price: 11500, discountPct: 20, isCombo: true, badge: 'bestseller', views: 1240, sold: 86, soldOut: false, soldOutSizes: [], src: makeStickerSVG('CAMPEONES','Pack x10','#0852db','#197276','ARG') },
-      { id: 'd2', name: 'Mate y termo no se negocia', category: 'Para termo', material: 'Sticker', price: 1400, discountPct: 0, badge: 'new', views: 420, sold: 14, soldOut: false, soldOutSizes: [10], src: makeStickerSVG('MATE LIFE','Apto agua','#157b41','#176435','MATE') },
-      { id: 'd3', name: 'Rayo holo tornasol', category: 'Holográficos', material: 'Holográfico', price: 2000, discountPct: 15, badge: 'bestseller', views: 1680, sold: 112, soldOut: false, soldOutSizes: [5], src: makeStickerSVG('HOLO RAYO','Tornasol','#0852db','#b3157c','HOLO') },
-      { id: 'd4', name: 'Pack emprendedor 50 logos', category: 'Emprendedores', material: 'Sticker', price: 14500, discountPct: 0, isCombo: true, badge: 'bestseller', views: 890, sold: 54, soldOut: false, soldOutSizes: [], src: makeStickerSVG('TU LOGO','Pack x50','#aa4f13','#8c4111','x50') },
-      { id: 'd5', name: 'Gato cósmico galaxia', category: 'Holográficos', material: 'Holográfico', price: 2000, discountPct: 10, badge: 'new', views: 310, sold: 21, soldOut: false, soldOutSizes: [10], src: makeStickerSVG('ASTRO CAT','Holográfico','#083387','#b3157c','CAT') },
-      { id: 'd6', name: 'Combo rock nacional x12', category: 'Combos', material: 'Sticker', price: 10200, discountPct: 0, isCombo: true, badge: '', views: 1120, sold: 41, soldOut: true, soldOutSizes: [], src: makeStickerSVG('ROCK ARG','Pack x12','#0b162d','#bc1d3c','x12') },
-      { id: 'd7', name: 'Fuego neón clásico', category: 'Para termo', material: 'Sticker', price: 1600, discountPct: 25, badge: '', views: 275, sold: 9, soldOut: false, soldOutSizes: [], src: makeStickerSVG('FUEGO','Apto sol','#bc1d3c','#aa4f13','HOT') },
-      { id: 'd8', name: 'Frase "Todo vuelve"', category: 'Frases', material: 'Sticker', price: 1500, discountPct: 0, badge: 'new', views: 540, sold: 32, soldOut: false, soldOutSizes: [5], src: makeStickerSVG('TODO VUELVE','Clásico','#197276','#0852db','TXT') }
+      { id: 'd1', name: 'Combo Selección Argentina x10', category: 'Combos', material: 'Holográfico', price: 11500, discountPct: 20, isCombo: true, badge: 'bestseller', views: 1240, sold: 86, soldOut: false, soldOutSizes: [], src: makeShapedStickerSVG('shield','CAMPEONES','Pack x10','#0852db','#197276','ARG') },
+      { id: 'd2', name: 'Mate y termo no se negocia', category: 'Para termo', material: 'Sticker', price: 1400, discountPct: 0, badge: 'new', views: 420, sold: 14, soldOut: false, soldOutSizes: [10], src: makeShapedStickerSVG('mate','MATE LIFE','Apto agua','#157b41','#176435','MATE') },
+      { id: 'd3', name: 'Rayo holo tornasol', category: 'Holográficos', material: 'Holográfico', price: 2000, discountPct: 15, badge: 'bestseller', views: 1680, sold: 112, soldOut: false, soldOutSizes: [5], src: makeShapedStickerSVG('bolt','HOLO','Tornasol','#0852db','#b3157c','⚡') },
+      { id: 'd4', name: 'Pack emprendedor 50 logos', category: 'Emprendedores', material: 'Sticker', price: 14500, discountPct: 0, isCombo: true, badge: 'bestseller', views: 890, sold: 54, soldOut: false, soldOutSizes: [], src: makeShapedStickerSVG('seal','TU LOGO','Pack x50','#aa4f13','#8c4111','x50') },
+      { id: 'd5', name: 'Gato cósmico galaxia', category: 'Holográficos', material: 'Holográfico', price: 2000, discountPct: 10, badge: 'new', views: 310, sold: 21, soldOut: false, soldOutSizes: [10], src: makeShapedStickerSVG('cat','ASTRO CAT','Holográfico','#083387','#b3157c','★') },
+      { id: 'd6', name: 'Combo rock nacional x12', category: 'Combos', material: 'Sticker', price: 10200, discountPct: 0, isCombo: true, badge: '', views: 1120, sold: 41, soldOut: true, soldOutSizes: [], src: makeShapedStickerSVG('pick','ROCK ARG','Pack x12','#0b162d','#bc1d3c','x12') },
+      { id: 'd7', name: 'Fuego neón clásico', category: 'Para termo', material: 'Sticker', price: 1600, discountPct: 25, badge: '', views: 275, sold: 9, soldOut: false, soldOutSizes: [], src: makeShapedStickerSVG('flame','FUEGO','Apto sol','#bc1d3c','#aa4f13','HOT') },
+      { id: 'd8', name: 'Frase "Todo vuelve"', category: 'Frases', material: 'Sticker', price: 1500, discountPct: 0, badge: 'new', views: 540, sold: 32, soldOut: false, soldOutSizes: [5], src: makeShapedStickerSVG('bubble','TODO VUELVE','Clásico','#197276','#0852db','ZC') }
     ];
 
     const DEMO_LOGOS = [
@@ -3793,6 +4768,12 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       const igUrl = `https://instagram.com/${ig.replace(/^@/, '')}`;
       $('#footerInstagram').textContent = ig;
       $('#footerInstagramLink').href = igUrl;
+      const minOrd = Math.max(0, Number(state.cfg.arcadeMinOrder) || 0);
+      if ($('#arcadeRulesNote')) {
+        $('#arcadeRulesNote').textContent = minOrd > 0
+          ? `Podés jugar todas las veces que quieras para mejorar tu premio. Válido 1 regalo por pedido en compras desde ${ars(minOrd)}.`
+          : 'Podés jugar todas las veces que quieras para mejorar tu premio. Válido 1 regalo por pedido.';
+      }
     }
 
     function renderPackProgress() {
@@ -4328,6 +5309,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       $('#catalogLoadMoreWrap').classList.toggle('hidden', rem <= 0);
       if (rem > 0) $('#catalogLoadMoreInfo').textContent = `Mostrando ${slice.length} de ${filtered.length} diseños`;
       if (typeof scrollcraft !== 'undefined') { scrollcraft.observeReveals(); scrollcraft.rebuildPackReel(); }
+      if (window.zcStack3D) window.zcStack3D.refreshStickers();
     }
 
     function renderLogos() {
@@ -4723,24 +5705,30 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       if (!state.cart.length) {
         $('#cartItemsList').innerHTML = `<div class="cart-empty">Tu carrito está vacío. Sumá stickers desde el catálogo o cargá tus diseños.</div>`;
       } else {
-        $('#cartItemsList').innerHTML = state.cart.map((it, i) => `
+        $('#cartItemsList').innerHTML = state.cart.map((it, i) => {
+          const isReward = it.kind === 'reward';
+          return `
           <div class="cart-item">
             <img class="cart-thumb" src="${esc(it.thumb || '')}" alt="" />
             <div class="cart-item-info">
               <div class="cart-item-name">${esc(it.name)}</div>
               <div class="cart-item-meta">${esc(it.meta)}</div>
-              <div class="qty-stepper cart-item-stepper">
-                <button data-action="cart-qty" data-idx="${i}" data-delta="-1">−</button>
-                <span>${it.qty}</span>
-                <button data-action="cart-qty" data-idx="${i}" data-delta="1">+</button>
-              </div>
+              ${isReward
+                ? `<span class="cart-reward-pill">Premio ganado · ${it.qty} ${it.qty === 1 ? 'sticker' : 'stickers'}</span>`
+                : `<div class="qty-stepper cart-item-stepper">
+                    <button data-action="cart-qty" data-idx="${i}" data-delta="-1">−</button>
+                    <span>${it.qty}</span>
+                    <button data-action="cart-qty" data-idx="${i}" data-delta="1">+</button>
+                  </div>`
+              }
             </div>
             <div class="cart-item-right">
-              <strong class="tnum cart-item-price">${ars(it.price * it.qty)}</strong>
+              <strong class="tnum cart-item-price">${isReward ? 'GRATIS' : ars(it.price * it.qty)}</strong>
               <div><button class="cart-rm-btn" data-action="cart-rm" data-idx="${i}">Quitar</button></div>
             </div>
           </div>
-        `).join('');
+        `;
+        }).join('');
       }
 
       $('#cartSubtotal').textContent = ars(subtotal);
@@ -4750,7 +5738,18 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       $('#cartCouponVal').textContent = '-' + ars(couponDisc);
       $('#cartTotal').textContent = ars(total);
       $$('[data-action="set-delivery"]').forEach(el => el.classList.toggle('active', el.dataset.delivery === state.delivery));
+      const rewardItem = state.cart.find(it => it.kind === 'reward');
+      const minOrd = Math.max(0, Number(state.cfg.arcadeMinOrder) || 0);
+      const rewardWarn = $('#cartRewardWarn');
+      if (rewardWarn) {
+        const needsMore = Boolean(rewardItem && minOrd > 0 && subtotal < minOrd);
+        rewardWarn.classList.toggle('hidden', !needsMore);
+        if (needsMore) {
+          rewardWarn.textContent = `Sumá ${ars(minOrd - subtotal)} en productos para validar tu regalo ganado en ZC Arcade`;
+        }
+      }
       if (typeof scrollcraft !== 'undefined') scrollcraft.rebuildPackReel();
+      syncArcadeClaimedUI();
     }
 
     function addToCart(item, silent = false) {
@@ -5010,6 +6009,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       $('#cfgHeroSub').value = state.cfg.heroSub || DEFAULT_CFG.heroSub;
       $('#cfgPromoTitle').value = state.cfg.promoTitle ?? DEFAULT_CFG.promoTitle;
       $('#cfgPromoDesc').value = state.cfg.promoDesc ?? DEFAULT_CFG.promoDesc;
+      if ($('#cfgArcadeMin')) $('#cfgArcadeMin').value = state.cfg.arcadeMinOrder ?? DEFAULT_CFG.arcadeMinOrder;
       renderAdminHeroStatus();
       $('#cfgChatTxt').value = state.chatTxt;
       $('#cfgGeminiKey').value = state.cfg.geminiKey || '';
@@ -5163,7 +6163,16 @@ Ahora te paso mis archivos por acá.`);
           $('#catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           toast('Elegí tus stickers del catálogo para armar tu pack');
         } else {
-          const lines = state.cart.map(c => `- ${c.qty}x ${c.name} (${c.meta}): ${ars(c.price * c.qty)}`);
+          const rewardItem = state.cart.find(c => c.kind === 'reward');
+          const paidSub = state.cart.filter(c => c.kind !== 'reward').reduce((a, b) => a + (Number(b.price) || 0) * (Number(b.qty) || 0), 0);
+          const minOrd = Math.max(0, Number(state.cfg.arcadeMinOrder) || 0);
+          if (rewardItem && paidSub < Math.max(1, minOrd)) {
+            $('#catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return toast(minOrd > 0 ? `Sumá al menos ${ars(minOrd)} en stickers para validar tu regalo` : 'Sumá al menos 1 producto al pedido para llevar tu regalo');
+          }
+          const lines = state.cart.map(c => c.kind === 'reward'
+            ? `- [REGALO ZC ARCADE] ${c.qty}x ${c.name} (${c.meta}): GRATIS`
+            : `- ${c.qty}x ${c.name} (${c.meta}): ${ars(c.price * c.qty)}`);
           const del = state.delivery === 'retiro' ? 'Retiro en Punta Alta / Bahía Blanca' : 'Envío a domicilio';
           const packL = !$('#cartPackDiscRow').classList.contains('hidden') ? `\nDescuento pack: ${$('#cartPackDiscVal').textContent}` : '';
           openWA(`Hola ZC Vinilos, Quiero confirmar este pack:\n\n${lines.join('\n')}${packL}\n\nEntrega: ${del}\nTotal estimado: ${$('#cartTotal').textContent}\n\n(Si sumé personalizados, ahora te paso mis archivos por acá).`);
@@ -5298,11 +6307,28 @@ Ahora te paso mis archivos por acá.`);
       }
       else if (act === 'checkout-wa') {
         if (!state.cart.length) return toast('Agregá al menos un producto al carrito');
-        const lines = state.cart.map(c => `- ${c.qty}x ${c.name} (${c.meta}): ${ars(c.price * c.qty)}`);
+        const rewardItem = state.cart.find(c => c.kind === 'reward');
+        const paidSub = state.cart.filter(c => c.kind !== 'reward').reduce((a, b) => a + (Number(b.price) || 0) * (Number(b.qty) || 0), 0);
+        const minOrd = Math.max(0, Number(state.cfg.arcadeMinOrder) || 0);
+        if (rewardItem && paidSub < Math.max(1, minOrd)) {
+          return toast(minOrd > 0 ? `Sumá al menos ${ars(minOrd)} en stickers para validar tu regalo` : 'Sumá al menos 1 producto al pedido para llevar tu regalo');
+        }
+        const lines = state.cart.map(c => c.kind === 'reward'
+          ? `- [REGALO ZC ARCADE] ${c.qty}x ${c.name} (${c.meta}): GRATIS`
+          : `- ${c.qty}x ${c.name} (${c.meta}): ${ars(c.price * c.qty)}`);
         const del = state.delivery === 'retiro' ? 'Retiro en Punta Alta / Bahía Blanca' : 'Envío a domicilio';
         const packL = !$('#cartPackDiscRow').classList.contains('hidden') ? `\nDescuento pack: ${$('#cartPackDiscVal').textContent}` : '';
         openWA(`Hola ZC Vinilos, Quiero confirmar este pedido:\n\n${lines.join('\n')}${packL}\n\nEntrega: ${del}\nTotal estimado: ${$('#cartTotal').textContent}\n\n(Si sumé personalizados, ahora te paso mis archivos por acá).`);
       }
+
+      /* Pack Reel 3D Orbit Toggle & ZC Arcade 3D */
+      else if (act === 'reel-orbit-toggle') { window.zcPackReel3D?.toggleOrbit(); }
+      else if (act === 'stack3d-start') { window.zcStack3D?.start(); }
+      else if (act === 'stack3d-mute') { window.zcStack3D?.toggleMute(); }
+      else if (act === 'stack3d-pick') { window.zcStack3D?.pickPrize(btn.dataset.id); }
+      else if (act === 'stack3d-claim') { window.zcStack3D?.claimPrize(); }
+      else if (act === 'stack3d-inspect') { window.zcStack3D?.enterInspect(); }
+      else if (act === 'stack3d-back-res') { window.zcStack3D?.exitInspect(); }
 
       /* WA & Chat */
       else if (act === 'wa-direct') { e.preventDefault(); openWA('Hola ZC Vinilos, Tengo una consulta sobre stickers y calcos.'); }
@@ -5341,6 +6367,7 @@ Ahora te paso mis archivos por acá.`);
         state.cfg.heroSub = $('#cfgHeroSub').value.trim() || DEFAULT_CFG.heroSub;
         state.cfg.promoTitle = $('#cfgPromoTitle').value.trim();
         state.cfg.promoDesc = $('#cfgPromoDesc').value.trim();
+        if ($('#cfgArcadeMin')) state.cfg.arcadeMinOrder = Math.max(0, Number($('#cfgArcadeMin').value) || 0);
         saveCfg(); renderMeta(); renderCatalog(); renderCustomTypeCards(); updateStudio(); renderCart(); toast('Configuración guardada');
       }
       else if (act === 'reset-config') { state.cfg = { ...DEFAULT_CFG }; saveCfg(); populateAdminFields(); renderMeta(); renderCatalog(); renderCustomTypeCards(); updateStudio(); renderCart(); toast('Restaurado'); }
@@ -5456,8 +6483,18 @@ Ahora te paso mis archivos por acá.`);
       updateRailUI('shelfPrimaryTrack', 'shelfPrimaryWrap', 'shelfPrimaryProgress');
     });
 
+    function syncArcadeClaimedUI() {
+      const box = $('#arcadeClaimedBox');
+      if (!box) return;
+      const reward = state.cart.find(c => c.kind === 'reward');
+      box.classList.toggle('hidden', !reward);
+      if (reward && $('#arcadeClaimedText')) {
+        $('#arcadeClaimedText').textContent = `Regalo activo: ${reward.name} (${reward.qty} ${reward.qty === 1 ? 'sticker' : 'stickers'} a $0)`;
+      }
+    }
+
     /* =====================================================================
-       SCROLLCRAFT & DYNAMIC 3D STICKY PACK ASSEMBLY ENGINE (60fps rAF)
+       SCROLLCRAFT & THREE.JS 3D PACK ASSEMBLY COORDINATOR
        ===================================================================== */
     const scrollcraft = (() => {
       const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -5466,17 +6503,11 @@ Ahora te paso mis archivos por acá.`);
       let fine = mqFine.matches;
       let rafId = 0;
       let revealIO = null;
-      let stackModels = [];
       let peekIdx = -1;
       let lastSignature = '';
+      let lastPackData = null;
 
       const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
-      const lerp = (a, b, t) => a + (b - a) * t;
-      const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t), 3);
-      const easeInOutCubic = (t) => {
-        const x = clamp(t);
-        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-      };
 
       function getChosenPackModels() {
         const products = getProducts();
@@ -5484,7 +6515,6 @@ Ahora te paso mis archivos por acá.`);
         const hasCart = state.cart.length > 0;
 
         if (!hasCart) {
-          /* Live demo preview with 5 catalog items and real calculated total until user picks their own */
           const demo = products.filter(p => !isProductFullySoldOut(p)).slice(0, 5);
           const minPack = Math.max(2, Number(state.cfg.packMinQty) || 5);
           const packPct = Math.max(0, Number(state.cfg.packDiscountPct) || 0);
@@ -5530,7 +6560,6 @@ Ahora te paso mis archivos por acá.`);
           };
         });
 
-        /* Expand into physical stickers (capped at 12 layers for crisp 60fps 3D stacking) */
         const MAX_LAYERS = 12;
         const expanded = [];
         if (totalUnits <= MAX_LAYERS) {
@@ -5540,7 +6569,6 @@ Ahora te paso mis archivos por acá.`);
             }
           });
         } else {
-          /* Round-robin distribute across all chosen models up to 12 physical stickers */
           let cursor = 0;
           const counts = uniqueItems.map(() => 0);
           while (expanded.length < MAX_LAYERS) {
@@ -5560,33 +6588,42 @@ Ahora te paso mis archivos por acá.`);
       function syncPackSummaryMetrics(data) {
         const dot = $('#packReelDot');
         if (dot) dot.classList.toggle('is-live', data.isLive);
-        if ($('#packReelModeTag')) {
-          $('#packReelModeTag').textContent = data.isLive
-            ? `Tu selección activa · ${data.totalUnits} ${data.totalUnits === 1 ? 'sticker' : 'stickers'}`
-            : `Vista previa · Agregá stickers del catálogo para ver los tuyos`;
+        const modeTag = $('#packReelModeTag');
+        if (modeTag) {
+          modeTag.textContent = data.isLive
+            ? `Tu pack real · ${data.totalUnits} ${data.totalUnits === 1 ? 'unidad' : 'unidades'}`
+            : `Vista previa · ${data.totalUnits} modelos`;
         }
-        if ($('#packReelCount')) {
-          $('#packReelCount').textContent = data.isLive
+        const countEl = $('#packReelCount');
+        if (countEl) {
+          countEl.textContent = data.isLive
             ? `${data.totalUnits} ${data.totalUnits === 1 ? 'sticker' : 'stickers'}`
-            : `${data.totalUnits} diseños demo`;
+            : `${data.totalUnits} diseños`;
         }
-        if ($('#packReelTotal')) {
-          $('#packReelTotal').textContent = ars(data.estimatedTotal);
-        }
+        const totEl = $('#packReelTotal');
+        if (totEl) totEl.textContent = ars(data.estimatedTotal);
+
+        const { minPack, packPct, looseQty, packDisc } = computeCartTotals();
         const noteEl = $('#packReelDiscountNote');
         if (noteEl) {
-          const { minPack, packPct, looseQty } = computeCartTotals();
-          const unlocked = data.isLive && packPct > 0 && looseQty >= minPack;
-          noteEl.classList.toggle('is-unlocked', unlocked);
-          if (unlocked) {
-            noteEl.textContent = `Pack activado: ${packPct}% OFF aplicado en tus ${looseQty} stickers sueltos`;
-          } else if (data.isLive && looseQty > 0 && packPct > 0) {
+          if (!data.isLive) {
+            noteEl.textContent = packPct > 0
+              ? `Sumá ${minPack} stickers sueltos del catálogo para activar ${packPct}% OFF automático`
+              : 'Elegí tus diseños favoritos del catálogo y mirá cómo se arma tu pack en 3D';
+            noteEl.classList.remove('is-unlocked');
+          } else if (packDisc > 0) {
+            noteEl.textContent = `Promo Pack activa: ahorrás ${ars(packDisc)} (-${packPct}% OFF)`;
+            noteEl.classList.add('is-unlocked');
+          } else if (packPct > 0 && looseQty > 0 && looseQty < minPack) {
             const rem = minPack - looseQty;
             noteEl.textContent = `Te ${rem === 1 ? 'falta 1 sticker suelto' : 'faltan ' + rem + ' stickers sueltos'} para activar ${packPct}% OFF`;
+            noteEl.classList.remove('is-unlocked');
           } else {
-            noteEl.textContent = `Llevando ${minPack}+ stickers sueltos tenés ${packPct}% OFF automático al finalizar`;
+            noteEl.textContent = 'Listo para coordinar retiro en Punta Alta / Bahía Blanca o envío a todo el país';
+            noteEl.classList.remove('is-unlocked');
           }
         }
+
         const primaryBtn = $('#packReelPrimaryBtn');
         if (primaryBtn) {
           primaryBtn.textContent = data.isLive ? 'Finalizar pedido por WhatsApp' : 'Elegir mis stickers del catálogo';
@@ -5594,12 +6631,11 @@ Ahora te paso mis archivos por acá.`);
       }
 
       function rebuildPackReel() {
-        const layer = $('#packCardsLayer');
         const thumbsEl = $('#packThumbsStrip');
-        if (!layer || !thumbsEl) return;
+        if (!thumbsEl) return;
 
         const sig = JSON.stringify(state.cart.map(c => [c.key, c.qty, c.price])) + '|' + state.localProducts.length + '|' + state.delivery + '|' + state.couponApplied + '|' + state.cfg.packMinQty + '|' + state.cfg.packDiscountPct + '|' + state.cfg.couponPct;
-        if (sig === lastSignature && layer.children.length) {
+        if (sig === lastSignature && lastPackData) {
           if (state.cart.length) {
             const { total } = computeCartTotals();
             if ($('#packReelTotal')) $('#packReelTotal').textContent = ars(total);
@@ -5612,27 +6648,9 @@ Ahora te paso mis archivos por acá.`);
 
         urlMgr.revoke('packReel');
         const data = getChosenPackModels();
-        stackModels = data.physicalStack;
+        lastPackData = data;
         syncPackSummaryMetrics(data);
 
-        /* Build 3D Sticker DOM Nodes (strict bottom-to-top Z order prevents clipping) */
-        const n = stackModels.length;
-        layer.innerHTML = stackModels.map((item, i) => {
-          const angleSeed = ((i % 2 === 0 ? 1 : -1) * (1.2 + (i % 4) * 0.9));
-          const fanAngle = n > 1 ? ((i / (n - 1)) - 0.5) * 2 : 0;
-          return `
-            <div class="pack-3d-sticker ${item.isHolo ? 'is-holo-layer' : ''}"
-                 data-layer-idx="${i}"
-                 data-unique-idx="${item.idx}"
-                 data-rest-rot="${angleSeed.toFixed(1)}"
-                 data-fan="${fanAngle.toFixed(3)}">
-              <img src="${esc(item.img)}" alt="${esc(item.name)}" />
-              <span class="pack-3d-chip">${esc(item.name)}</span>
-            </div>
-          `;
-        }).join('');
-
-        /* Build interactive bottom thumbnail strip */
         thumbsEl.innerHTML = data.uniqueItems.map((it, uIdx) => `
           <button type="button" class="pack-thumb-btn" data-action="reel-peek" data-idx="${uIdx}" title="Ver ${esc(it.name)}">
             <img src="${esc(it.img)}" alt="${esc(it.name)}" />
@@ -5640,114 +6658,38 @@ Ahora te paso mis archivos por acá.`);
           </button>
         `).join('');
 
+        if ($('#packPeekLabel')) $('#packPeekLabel').classList.add('hidden');
+        window.zcPackReel3D?.setPackModels(data.physicalStack);
         schedule();
       }
 
       function togglePeek(uIdx) {
         peekIdx = (peekIdx === uIdx) ? -1 : uIdx;
         $$('.pack-thumb-btn').forEach(b => b.classList.toggle('is-active', Number(b.dataset.idx) === peekIdx));
-        schedule();
+        const lbl = $('#packPeekLabel');
+        if (lbl) {
+          if (peekIdx !== -1 && lastPackData?.uniqueItems?.[peekIdx]) {
+            lbl.textContent = `Viendo: ${lastPackData.uniqueItems[peekIdx].name}`;
+            lbl.classList.remove('hidden');
+          } else {
+            lbl.classList.add('hidden');
+          }
+        }
+        window.zcPackReel3D?.setPeek(peekIdx);
       }
 
-      function updatePackReelFrame(p) {
-        const stage3d = $('#packStage3D');
-        const layer = $('#packCardsLayer');
-        const shadow = $('#packBaseShadow');
-        const sleeve = $('#packSleeveFrame');
+      function updatePackReelUI(p) {
         const glow = $('#packReelGlow');
         const cue = $('#packScrollCue');
-        if (!stage3d || !layer) return;
-
-        const isMobile = window.innerWidth <= 640;
-        const cards = Array.from(layer.children);
-        const n = cards.length;
-
-        /* Phase transitions:
-           0.00 - 0.28 : Exploded floating layers + optical depth blur
-           0.28 - 0.64 : Curved convergence & alignment (strict monotonic Z, zero clipping)
-           0.64 - 0.86 : Physical contact stacking + camera tilt up
-           0.86 - 1.00 : Translucent sleeve lock + pack ready */
-        const gatherT = easeInOutCubic((p - 0.20) / 0.44);
-        const stackT = easeInOutCubic((p - 0.56) / 0.30);
-        const finishT = easeOutCubic((p - 0.82) / 0.16);
-
-        /* 3D Camera Orbit: Isometric (52deg / -28deg) -> Front Showcase (14deg / 0deg) */
-        const camRotX = lerp(52, 14, stackT);
-        const camRotZ = lerp(-26, 0, stackT);
-        const camScale = lerp(0.94, 1.06, stackT);
-        stage3d.style.transform = `rotateX(${camRotX.toFixed(2)}deg) rotateZ(${camRotZ.toFixed(2)}deg) scale(${camScale.toFixed(3)})`;
-
         if (glow) {
           const gShift = (p - 0.5) * 40;
           glow.style.transform = `translate3d(${gShift.toFixed(1)}px, ${(p * -24).toFixed(1)}px, 0)`;
         }
-        if (shadow) {
-          const shScale = lerp(1.24, 0.96, stackT);
-          const shOp = lerp(0.42, 0.85, stackT);
-          shadow.style.transform = `translateZ(-24px) scale(${shScale.toFixed(3)})`;
-          shadow.style.opacity = shOp.toFixed(3);
-        }
         if (cue) cue.classList.toggle('is-hidden', p > 0.14);
 
-        /* Generous monotonic Z spacing & fan spread scaled for larger 3D studio stage */
-        const isTablet = window.innerWidth <= 959;
-        const floatGap = isMobile ? 24 : (isTablet ? 30 : 42);
-        const stackGap = isMobile ? 3.5 : 4.5;
-        const zGap = lerp(floatGap, stackGap, stackT);
-        const spreadX = isMobile ? 86 : (isTablet ? 128 : 196);
-        const spreadY = isMobile ? 42 : (isTablet ? 58 : 78);
+        /* Push target scroll progress to Three.js Spring-Damper 3D Pack Engine */
+        window.zcPackReel3D?.setScrollProgress(p);
 
-        cards.forEach((el, i) => {
-          const fan = parseFloat(el.dataset.fan || '0');
-          const restRot = parseFloat(el.dataset.restRot || '0');
-          const uIdx = Number(el.dataset.uniqueIdx);
-          const isPeeked = peekIdx !== -1 && uIdx === peekIdx;
-
-          /* Per-sticker staggered convergence so they glide sequentially without ever crossing Z planes */
-          const staggerOffset = n > 1 ? (i / (n - 1)) * 0.18 : 0;
-          const localGather = easeInOutCubic((p - 0.12 - staggerOffset) / 0.42);
-
-          /* Curved convergence path (subtle arc) */
-          const curX = fan * spreadX * (1 - localGather);
-          const arcLift = Math.sin(localGather * Math.PI) * (fan * (isMobile ? 12 : 22));
-          const curY = (Math.abs(fan) * spreadY * 0.55 * (1 - localGather)) - arcLift;
-
-          /* Strict monotonic Z order: i * zGap guarantees zero clipping/interpenetration */
-          let curZ = i * zGap;
-          let curRot = lerp(fan * 14, restRot * (1 - finishT * 0.45), stackT);
-          let curScale = 1;
-
-          if (isPeeked) {
-            curZ = (n + 1) * zGap + 34;
-            curRot = 0;
-            curScale = 1.07;
-          }
-          el.classList.toggle('is-peeked', isPeeked);
-
-          /* Optical depth-of-field blur in Phase 1, razor sharp as stickers align */
-          const distFromTop = Math.max(0, (n - 1 - i));
-          const maxBlur = Math.min(4.5, distFromTop * 0.9);
-          const blurPx = isPeeked ? 0 : maxBlur * (1 - localGather);
-
-          el.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, ${curZ.toFixed(1)}px) rotate(${curRot.toFixed(2)}deg) scale(${curScale.toFixed(3)})`;
-          el.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
-          el.style.opacity = String(lerp(0.84, 1, localGather).toFixed(3));
-          const chip = el.querySelector('.pack-3d-chip');
-          if (chip) {
-            const isTop = i === n - 1;
-            const showChip = isPeeked ? 1 : (isTop ? 0.92 : Math.max(0, 1 - stackT * 1.45));
-            chip.style.opacity = showChip.toFixed(2);
-          }
-        });
-
-        /* Translucent Protective Pack Sleeve arrives cleanly at Phase 4 */
-        if (sleeve) {
-          const topZ = n * zGap + 12;
-          sleeve.style.opacity = finishT.toFixed(3);
-          sleeve.style.transform = `translateZ(${(topZ + (1 - finishT) * 44).toFixed(1)}px) scale(${lerp(1.12, 1, finishT).toFixed(3)})`;
-        }
-
-        /* Update Phase Copy, Step Pills & Technical Spec Highlights */
         let phaseIdx = 0;
         if (p >= 0.82) phaseIdx = 3;
         else if (p >= 0.56) phaseIdx = 2;
@@ -5755,20 +6697,20 @@ Ahora te paso mis archivos por acá.`);
 
         const phases = [
           {
-            title: 'Tus diseños en vista explotada',
-            desc: 'Cada sticker se fabrica en vinilo troquelado resistente al agua y sol. Deslizá para ver cómo convergen tus modelos.'
+            title: 'Tus siluetas en vista explotada 3D',
+            desc: 'Cada sticker toma la silueta real de su diseño en vinilo troquelado. Deslizá para ver cómo convergen con física real.'
           },
           {
-            title: 'Reuniendo tus stickers elegidos',
-            desc: 'Cada modelo entra en foco y se alinea sin superposiciones antes de armar tu pack personalizado.'
+            title: 'Alineando tus stickers elegidos',
+            desc: 'Cada diseño planea por el aire con inercia suave y entra en eje sin superposiciones ni cortes.'
           },
           {
-            title: 'Uno arriba del otro, listo para salir',
-            desc: 'Los stickers se posicionan en contacto real formando tu mazo físico, exactamente con los modelos que elegiste.'
+            title: 'Apilado en contacto real, capa por capa',
+            desc: 'Los stickers aterrizan uno sobre otro con rebote amortiguado formando el grosor físico real de tu paquete.'
           },
           {
-            title: 'Tu pack de ZC Vinilos está listo',
-            desc: 'Tocá cualquier miniatura abajo para verla al frente, revisá tu descuento pack y confirmá por WhatsApp.'
+            title: 'Bolsa protectora sellada y pack listo',
+            desc: 'Tocá "Girar 3D" para rotar tu paquete o tocá una miniatura abajo para sacar ese diseño de la pila.'
           }
         ];
         const ph = phases[phaseIdx];
@@ -5786,18 +6728,16 @@ Ahora te paso mis archivos por acá.`);
         const sy = window.scrollY;
         const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
 
-        /* 1. Header frosted scroll shadow + top laser progress beam */
         const hdr = $('#top');
         if (hdr) hdr.classList.toggle('is-scrolled', sy > 12);
         const progBar = $('#scrollProgressBar');
         if (progBar) progBar.style.transform = `scaleX(${clamp(sy / docH).toFixed(4)})`;
 
         if (reduced) {
-          updatePackReelFrame(0.95);
+          updatePackReelUI(0.95);
           return;
         }
 
-        /* 2. Hero Scroll-Linked Depth & Gentle Exit Blur */
         const hero = $('#hero');
         if (hero && !hero.classList.contains('hidden') && state.activeView === 'home') {
           const heroH = Math.max(1, hero.offsetHeight);
@@ -5820,14 +6760,13 @@ Ahora te paso mis archivos por acá.`);
           }
         }
 
-        /* 3. Dynamic Sticky 3D Pack Assembly Reel Progress */
         const sec = $('#packReelSection');
         if (sec && state.activeView === 'home') {
           const hdrH = hdr ? hdr.offsetHeight : 96;
           const rect = sec.getBoundingClientRect();
           const travel = Math.max(1, sec.offsetHeight - (window.innerHeight - hdrH));
           const p = clamp((hdrH - rect.top) / travel);
-          updatePackReelFrame(p);
+          updatePackReelUI(p);
         }
       }
 
@@ -5849,7 +6788,6 @@ Ahora te paso mis archivos por acá.`);
           }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
         }
 
-        /* Auto-tag catalog cards with tight micro-cascade stagger (<320ms budget) */
         $$('#catalogGrid .ml-card').forEach((card, i) => {
           if (!card.hasAttribute('data-sc-reveal')) {
             card.setAttribute('data-sc-reveal', '');
@@ -5881,7 +6819,6 @@ Ahora te paso mis archivos por acá.`);
           schedule();
         }, { passive: true });
 
-        /* Pointer-tracked holographic/specular sheen on cards (desktop fine pointer only) */
         document.addEventListener('pointermove', (e) => {
           if (reduced || !fine || e.pointerType !== 'mouse') return;
           const media = e.target.closest('.ml-card-media, .h-card-media');
@@ -5896,8 +6833,36 @@ Ahora te paso mis archivos por acá.`);
         schedule();
       }
 
-      return { init, schedule, observeReveals, rebuildPackReel, togglePeek };
+      return { init, schedule, observeReveals, rebuildPackReel, togglePeek, getLastPackModels: () => lastPackData?.physicalStack || [] };
     })();
+
+    /* Clean bridge for the Three.js r187 ES Module (Pack Reel 3D + Torre 3D) */
+    window.ZC_BRIDGE = {
+      getAvailableProducts: () => getProducts().filter(p => !isProductFullySoldOut(p)),
+      getPackModels: () => scrollcraft.getLastPackModels(),
+      makeThumbDataURL,
+      makeStickerSVG,
+      toast,
+      esc,
+      async claimReward({ name, meta, qty, thumb, productId, tierTitle }) {
+        state.cart = state.cart.filter(c => c.kind !== 'reward');
+        state.cart.push({
+          key: 'arcade_reward',
+          productId: productId || null,
+          kind: 'reward',
+          name,
+          meta,
+          price: 0,
+          qty,
+          thumb
+        });
+        saveCart();
+        renderCart();
+        syncArcadeClaimedUI();
+        toast(`¡${tierTitle} sumado a tu carrito!`);
+        openOverlay('#cartOverlay');
+      }
+    };
 
     /* Init */
     async function init() {
@@ -5906,7 +6871,7 @@ Ahora te paso mis archivos por acá.`);
         if (c) state.cfg = { ...DEFAULT_CFG, ...c };
         const ct = JSON.parse(localStorage.getItem('zc_cart') || 'null');
         if (Array.isArray(ct)) {
-          state.cart = ct.map(it => ({ ...it, kind: it.kind || (String(it.key).startsWith('custom_') ? 'custom' : (String(it.key).endsWith('_combo') ? 'combo' : 'catalog')), thumb: String(it.thumb || '').startsWith('blob:') ? '' : it.thumb }));
+          state.cart = ct.map(it => ({ ...it, kind: it.kind || (it.key === 'arcade_reward' ? 'reward' : (String(it.key).startsWith('custom_') ? 'custom' : (String(it.key).endsWith('_combo') ? 'combo' : 'catalog'))), thumb: String(it.thumb || '').startsWith('blob:') ? '' : it.thumb }));
         }
         const txt = localStorage.getItem('zc_chat_txt_v3');
         if (txt) state.chatTxt = txt;
@@ -5942,11 +6907,1754 @@ Ahora te paso mis archivos por acá.`);
       window.addEventListener('hashchange', resolveHashView);
       resolveHashView();
       scrollcraft.init();
+      syncArcadeClaimedUI();
       appendMsg('bot', 'Hola, soy el asistente de ZC Vinilos (Punta Alta y Bahía Blanca). Preguntame por nuestra garantía de 6 meses, stickers, envíos o promos para emprendedores.');
     }
 
     init();
   })();
   </script>
+
+  <script type="module">
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+  const PALETTE = [
+    0x0852db, 0x06b6d4, 0xec4899, 0xf59e0b,
+    0x10b981, 0x8b5cf6, 0xef4444, 0x3b82f6
+  ];
+
+  /* =========================================================================
+     SHARED PNG ALPHA-TO-3D DIE-CUT SILHOUETTE PIPELINE
+     Shared CPU contour cache so each PNG is traced only once across both 3D scenes
+     ========================================================================= */
+  const TRACE_GRID = 112;
+  const TRACE_PAD = 12;
+  const DILATE_R = 5;
+
+  function makeRoundedRectShape(w, h, r) {
+    const s = new THREE.Shape();
+    const hw = w / 2, hh = h / 2;
+    const rad = Math.min(r, hw * 0.45, hh * 0.45);
+    s.moveTo(-hw + rad, -hh);
+    s.lineTo(hw - rad, -hh);
+    s.quadraticCurveTo(hw, -hh, hw, -hh + rad);
+    s.lineTo(hw, hh - rad);
+    s.quadraticCurveTo(hw, hh, hw - rad, hh);
+    s.lineTo(-hw + rad, hh);
+    s.quadraticCurveTo(-hw, hh, -hw, hh - rad);
+    s.lineTo(-hw, -hh + rad);
+    s.quadraticCurveTo(-hw, -hh, -hw + rad, -hh);
+    return s;
+  }
+
+  function extrudeStickerShape(shape, worldSize, depth, bevel = 0.025) {
+    const geo = new THREE.ExtrudeGeometry(shape, {
+      depth,
+      bevelEnabled: true,
+      bevelThickness: bevel,
+      bevelSize: bevel,
+      bevelSegments: 2,
+      curveSegments: 8
+    });
+    const pos = geo.attributes.position;
+    const uv = geo.attributes.uv;
+    for (let i = 0; i < pos.count; i++) {
+      const u = Math.min(0.998, Math.max(0.002, pos.getX(i) / worldSize + 0.5));
+      const v = Math.min(0.998, Math.max(0.002, pos.getY(i) / worldSize + 0.5));
+      uv.setXY(i, u, v);
+    }
+    uv.needsUpdate = true;
+    geo.rotateX(-Math.PI / 2);
+    geo.translate(0, -depth / 2, 0);
+    geo.computeVertexNormals();
+    return geo;
+  }
+
+  function rdpSimplify(pts, eps) {
+    if (pts.length <= 4) return pts;
+    const sqEps = eps * eps;
+    const sqDistSeg = (p, a, b) => {
+      let x = a[0], y = a[1];
+      let dx = b[0] - x, dy = b[1] - y;
+      if (dx !== 0 || dy !== 0) {
+        const t = ((p[0] - x) * dx + (p[1] - y) * dy) / (dx * dx + dy * dy);
+        if (t > 1) { x = b[0]; y = b[1]; }
+        else if (t > 0) { x += dx * t; y += dy * t; }
+      }
+      dx = p[0] - x; dy = p[1] - y;
+      return dx * dx + dy * dy;
+    };
+    const simplifyRec = (arr, s, e, out) => {
+      let maxD = 0, idx = s;
+      for (let i = s + 1; i < e; i++) {
+        const d = sqDistSeg(arr[i], arr[s], arr[e]);
+        if (d > maxD) { maxD = d; idx = i; }
+      }
+      if (maxD > sqEps) {
+        simplifyRec(arr, s, idx, out);
+        out.push(arr[idx]);
+        simplifyRec(arr, idx, e, out);
+      }
+    };
+    const out = [pts[0]];
+    simplifyRec(pts, 0, pts.length - 1, out);
+    out.push(pts[pts.length - 1]);
+    return out;
+  }
+
+  function chaikinSmoothClosed(pts, passes = 2) {
+    let cur = pts;
+    for (let p = 0; p < passes; p++) {
+      if (cur.length < 3) break;
+      const next = [];
+      const n = cur.length;
+      for (let i = 0; i < n; i++) {
+        const a = cur[i];
+        const b = cur[(i + 1) % n];
+        next.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25]);
+        next.push([a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]);
+      }
+      cur = next;
+    }
+    return cur;
+  }
+
+  /* Traces normalized contour points in [-0.5 .. +0.5] so any scene can scale to its own worldSize */
+  const tracedCache = new Map(); // src -> { normPts: [[x,y]...], rectAspect?: [w,h] }
+
+  function traceNormalizedContour(imgEl, cacheKey) {
+    if (cacheKey && tracedCache.has(cacheKey)) return tracedCache.get(cacheKey);
+    const W = TRACE_GRID, H = TRACE_GRID;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const c = cv.getContext('2d', { willReadFrequently: true });
+    c.clearRect(0, 0, W, H);
+
+    const nw = imgEl.naturalWidth || 240;
+    const nh = imgEl.naturalHeight || 240;
+    const maxSide = W - TRACE_PAD * 2;
+    const ratio = Math.min(maxSide / nw, maxSide / nh);
+    const dw = nw * ratio;
+    const dh = nh * ratio;
+    c.drawImage(imgEl, (W - dw) / 2, (H - dh) / 2, dw, dh);
+
+    let data;
+    try { data = c.getImageData(0, 0, W, H).data; } catch { return null; }
+
+    const raw = new Uint8Array(W * H);
+    let opaqueCount = 0;
+    for (let i = 0; i < W * H; i++) {
+      if (data[i * 4 + 3] > 22) { raw[i] = 1; opaqueCount++; }
+    }
+    if (opaqueCount < 16) return null;
+
+    const x0 = Math.round((W - dw) / 2) + 2;
+    const y0 = Math.round((H - dh) / 2) + 2;
+    const x1 = Math.round((W + dw) / 2) - 2;
+    const y1 = Math.round((H + dh) / 2) - 2;
+    const cornersOpaque =
+      (raw[y0 * W + x0] ? 1 : 0) + (raw[y0 * W + x1] ? 1 : 0) +
+      (raw[y1 * W + x0] ? 1 : 0) + (raw[y1 * W + x1] ? 1 : 0);
+    if (cornersOpaque === 4 && opaqueCount > dw * dh * 0.91) {
+      const res = { rectNorm: [(dw + DILATE_R * 2) / W, (dh + DILATE_R * 2) / H] };
+      if (cacheKey) tracedCache.set(cacheKey, res);
+      return res;
+    }
+
+    const offsets = [];
+    for (let dy = -DILATE_R; dy <= DILATE_R; dy++) {
+      for (let dx = -DILATE_R; dx <= DILATE_R; dx++) {
+        if (dx * dx + dy * dy <= DILATE_R * DILATE_R + 1) offsets.push([dx, dy]);
+      }
+    }
+    const dilated = new Uint8Array(W * H);
+    for (let y = 1; y < H - 1; y++) {
+      for (let x = 1; x < W - 1; x++) {
+        if (!raw[y * W + x]) continue;
+        for (let k = 0; k < offsets.length; k++) {
+          const nx = x + offsets[k][0], ny = y + offsets[k][1];
+          if (nx > 0 && nx < W - 1 && ny > 0 && ny < H - 1) dilated[ny * W + nx] = 1;
+        }
+      }
+    }
+
+    const outside = new Uint8Array(W * H);
+    const q = new Int32Array(W * H);
+    let qh = 0, qt = 0;
+    outside[0] = 1; q[qt++] = 0;
+    while (qh < qt) {
+      const idx = q[qh++];
+      const x = idx % W, y = (idx - x) / W;
+      if (x > 0 && !outside[idx - 1] && !dilated[idx - 1]) { outside[idx - 1] = 1; q[qt++] = idx - 1; }
+      if (x < W - 1 && !outside[idx + 1] && !dilated[idx + 1]) { outside[idx + 1] = 1; q[qt++] = idx + 1; }
+      if (y > 0 && !outside[idx - W] && !dilated[idx - W]) { outside[idx - W] = 1; q[qt++] = idx - W; }
+      if (y < H - 1 && !outside[idx + W] && !dilated[idx + W]) { outside[idx + W] = 1; q[qt++] = idx + W; }
+    }
+
+    const solid = new Uint8Array(W * H);
+    for (let i = 0; i < W * H; i++) solid[i] = outside[i] ? 0 : 1;
+
+    const compId = new Int32Array(W * H);
+    let bestComp = 0, bestSize = 0, bestStart = -1, curId = 0;
+    for (let i = 0; i < W * H; i++) {
+      if (!solid[i] || compId[i]) continue;
+      curId++;
+      qh = 0; qt = 0;
+      compId[i] = curId; q[qt++] = i;
+      while (qh < qt) {
+        const idx = q[qh++];
+        const x = idx % W, y = (idx - x) / W;
+        if (x > 0 && solid[idx - 1] && !compId[idx - 1]) { compId[idx - 1] = curId; q[qt++] = idx - 1; }
+        if (x < W - 1 && solid[idx + 1] && !compId[idx + 1]) { compId[idx + 1] = curId; q[qt++] = idx + 1; }
+        if (y > 0 && solid[idx - W] && !compId[idx - W]) { compId[idx - W] = curId; q[qt++] = idx - W; }
+        if (y < H - 1 && solid[idx + W] && !compId[idx + W]) { compId[idx + W] = curId; q[qt++] = idx + W; }
+      }
+      if (qt > bestSize) { bestSize = qt; bestComp = curId; bestStart = i; }
+    }
+    if (bestSize < 24 || bestStart < 0) return null;
+
+    const isSolid = (x, y) => x >= 0 && x < W && y >= 0 && y < H && compId[y * W + x] === bestComp;
+    const sx = bestStart % W, sy = (bestStart - sx) / W;
+    const DIRS = [[-1,0],[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1]];
+    const rawPts = [[sx, sy]];
+    let cx = sx, cy = sy, backDir = 0;
+
+    for (let step = 0; step < 4200; step++) {
+      let found = false;
+      for (let k = 1; k <= 8; k++) {
+        const dir = (backDir + k) & 7;
+        const nx = cx + DIRS[dir][0];
+        const ny = cy + DIRS[dir][1];
+        if (isSolid(nx, ny)) {
+          if (nx === sx && ny === sy && step > 3) { found = false; break; }
+          rawPts.push([nx, ny]);
+          cx = nx; cy = ny;
+          backDir = (dir + 4) & 7;
+          found = true;
+          break;
+        }
+      }
+      if (!found) break;
+    }
+    if (rawPts.length < 8) return null;
+
+    const closed = [...rawPts, rawPts[0]];
+    const simplified = rdpSimplify(closed, 1.35);
+    if (simplified.length > 2) simplified.pop();
+    const smooth = chaikinSmoothClosed(simplified, 2);
+    if (smooth.length < 6) return null;
+
+    const normPts = smooth.map(([px, py]) => [
+      (px + 0.5) / W - 0.5,
+      -(((py + 0.5) / H) - 0.5)
+    ]);
+
+    let area = 0;
+    for (let i = 0; i < normPts.length; i++) {
+      const a = normPts[i], b = normPts[(i + 1) % normPts.length];
+      area += a[0] * b[1] - b[0] * a[1];
+    }
+    if (area < 0) normPts.reverse();
+
+    const res = { normPts };
+    if (cacheKey) tracedCache.set(cacheKey, res);
+    return res;
+  }
+
+  function buildShapeFromTraced(traced, worldSize) {
+    if (!traced) return makeRoundedRectShape(worldSize * 0.82, worldSize * 0.82, worldSize * 0.13);
+    if (traced.rectNorm) {
+      return makeRoundedRectShape(traced.rectNorm[0] * worldSize, traced.rectNorm[1] * worldSize, worldSize * 0.12);
+    }
+    const shape = new THREE.Shape();
+    shape.moveTo(traced.normPts[0][0] * worldSize, traced.normPts[0][1] * worldSize);
+    for (let i = 1; i < traced.normPts.length; i++) {
+      shape.lineTo(traced.normPts[i][0] * worldSize, traced.normPts[i][1] * worldSize);
+    }
+    shape.closePath();
+    return shape;
+  }
+
+  function createDieCutTopTexture(imgEl, colorHex, isHolo, maxAniso = 4) {
+    const S = 256;
+    const cv = document.createElement('canvas');
+    cv.width = S; cv.height = S;
+    const c = cv.getContext('2d');
+
+    c.fillStyle = '#ffffff';
+    c.fillRect(0, 0, S, S);
+
+    if (isHolo) {
+      const hg = c.createLinearGradient(0, 0, S, S);
+      hg.addColorStop(0, 'rgba(8, 82, 219, 0.22)');
+      hg.addColorStop(0.35, 'rgba(6, 182, 212, 0.22)');
+      hg.addColorStop(0.7, 'rgba(236, 72, 153, 0.22)');
+      hg.addColorStop(1, 'rgba(254, 218, 69, 0.26)');
+      c.fillStyle = hg;
+      c.fillRect(0, 0, S, S);
+    }
+
+    if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+      const pad = (TRACE_PAD / TRACE_GRID) * S;
+      const maxSide = S - pad * 2;
+      const ratio = Math.min(maxSide / imgEl.naturalWidth, maxSide / imgEl.naturalHeight);
+      const dw = imgEl.naturalWidth * ratio;
+      const dh = imgEl.naturalHeight * ratio;
+      c.drawImage(imgEl, (S - dw) / 2, (S - dh) / 2, dw, dh);
+    } else {
+      const col = '#' + colorHex.toString(16).padStart(6, '0');
+      c.fillStyle = col;
+      c.beginPath();
+      c.arc(S / 2, S / 2, S * 0.36, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = '#ffffff';
+      c.font = 'bold 58px Arial, sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText('ZC', S / 2, S / 2);
+    }
+
+    if (isHolo) {
+      c.fillStyle = 'rgba(255, 255, 255, 0.26)';
+      c.beginPath();
+      c.moveTo(0, 62); c.lineTo(204, 0); c.lineTo(S, 0); c.lineTo(0, 134);
+      c.closePath();
+      c.fill();
+    }
+
+    const tex = new THREE.CanvasTexture(cv);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = Math.min(4, maxAniso);
+    return tex;
+  }
+
+  /* =========================================================================
+     SCENE A: THREE.JS r187 SCROLL-DRIVEN 3D PACK ASSEMBLY WITH SPRING PHYSICS
+     (#packReelCanvas inside #packStageViewport)
+     ========================================================================= */
+  (() => {
+    const reelCanvas = $('#packReelCanvas');
+    const viewport = $('#packStageViewport');
+    const section = $('#packReelSection');
+    if (!reelCanvas || !viewport) return;
+
+    const PACK_WORLD_SIZE = 3.1;
+    const PACK_LAYER_H = 0.022;
+    const PACK_BEVEL = 0.004;
+    const PACK_CONTACT_STEP = 0.034; // Paper-thin non-clipping stack pitch (depth + bevels + micro-gap)
+
+    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t), 3);
+    const easeInOutCubic = (t) => {
+      const x = clamp(t);
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    };
+
+    /* Pattern 2: WebGLRenderer + Scene + PerspectiveCamera */
+    const packRenderer = new THREE.WebGLRenderer({ canvas: reelCanvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    packRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    packRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    packRenderer.toneMappingExposure = 1.1;
+    packRenderer.shadowMap.enabled = true;
+    packRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const packScene = new THREE.Scene();
+
+    const packCamera = new THREE.PerspectiveCamera(38, 16 / 10, 0.1, 100);
+    packCamera.position.set(0, 5.2, 7.6);
+    packCamera.lookAt(0, 0.6, 0);
+
+    Object.assign(window, { packReelRenderer: packRenderer, packReelScene: packScene });
+
+    /* Pattern 5: OrbitControls (enabled when user toggles "Girar 3D") */
+    const packControls = new OrbitControls(packCamera, packRenderer.domElement);
+    packControls.enableDamping = true;
+    packControls.dampingFactor = 0.08;
+    packControls.enablePan = false;
+    packControls.enableZoom = false;
+    packControls.minPolarAngle = 0.06;
+    packControls.maxPolarAngle = Math.PI * 0.48;
+    packControls.enabled = false;
+    packControls.target.set(0, 0.55, 0);
+
+    /* Studio Lighting */
+    packScene.add(new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 1.15));
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.05);
+    keyLight.position.set(5.5, 11, 7.5);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 30;
+    const dSh = 6.2;
+    keyLight.shadow.camera.left = -dSh;
+    keyLight.shadow.camera.right = dSh;
+    keyLight.shadow.camera.top = dSh;
+    keyLight.shadow.camera.bottom = -dSh;
+    keyLight.shadow.bias = -0.0003;
+    keyLight.shadow.normalBias = 0.015;
+    packScene.add(keyLight);
+
+    const cyanRim = new THREE.PointLight(0x06b6d4, 5.2, 18, 1.5);
+    cyanRim.position.set(-4.6, 3.2, -3.5);
+    packScene.add(cyanRim);
+
+    const cobaltRim = new THREE.PointLight(0x3b82f6, 4.4, 18, 1.5);
+    cobaltRim.position.set(4.5, 2.5, -3.8);
+    packScene.add(cobaltRim);
+
+    /* Sleek Dark-Tech Studio Ground Disc + Contact Shadow Catcher */
+    const discBase = new THREE.Mesh(
+      new THREE.CylinderGeometry(3.05, 3.25, 0.16, 48),
+      new THREE.MeshStandardMaterial({ color: 0x0b1224, roughness: 0.42, metalness: 0.45 })
+    );
+    discBase.position.y = -0.105;
+    discBase.receiveShadow = true;
+    packScene.add(discBase);
+
+    const discGlow = new THREE.Mesh(
+      new THREE.TorusGeometry(3.08, 0.032, 12, 64),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65 })
+    );
+    discGlow.rotation.x = Math.PI / 2;
+    discGlow.position.y = -0.025;
+    packScene.add(discGlow);
+
+    /* Dynamic Sticker Layers Group */
+    const stickersGroup = new THREE.Group();
+    packScene.add(stickersGroup);
+
+    /* Translucent Polypropylene Protective Pouch + ZC Header Seal (Phase 3) */
+    const bagGroup = new THREE.Group();
+    const bagShellMat = new THREE.MeshPhysicalMaterial({
+      color: 0xe0f2fe,
+      roughness: 0.08,
+      metalness: 0.04,
+      transmission: 0.25,
+      transparent: true,
+      opacity: 0.0,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.08,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const bagBox = new THREE.Mesh(new THREE.BoxGeometry(3.48, 1.0, 3.48), bagShellMat);
+    bagGroup.add(bagBox);
+
+    const bagWireMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0 });
+    const bagEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.5, 1.02, 3.5)), bagWireMat);
+    bagGroup.add(bagEdges);
+
+    /* ZC Cobalt Header Strip along top-back of the translucent pack bag */
+    const headerCanvas = document.createElement('canvas');
+    headerCanvas.width = 512; headerCanvas.height = 96;
+    const hctx = headerCanvas.getContext('2d');
+    const hgrad = hctx.createLinearGradient(0, 0, 512, 0);
+    hgrad.addColorStop(0, '#0641b2');
+    hgrad.addColorStop(0.55, '#0852db');
+    hgrad.addColorStop(1, '#06b6d4');
+    hctx.fillStyle = hgrad;
+    hctx.fillRect(0, 0, 512, 96);
+    hctx.fillStyle = '#ffffff';
+    hctx.font = 'bold 34px Arial, sans-serif';
+    hctx.textAlign = 'center';
+    hctx.textBaseline = 'middle';
+    hctx.fillText('ZC VINILOS · PACK ORIGINAL', 256, 48);
+    const headerTex = new THREE.CanvasTexture(headerCanvas);
+    headerTex.colorSpace = THREE.SRGBColorSpace;
+    const bagHeaderMat = new THREE.MeshStandardMaterial({
+      map: headerTex,
+      roughness: 0.28,
+      metalness: 0.15,
+      transparent: true,
+      opacity: 0
+    });
+    const bagHeader = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.032, 0.48), bagHeaderMat);
+    bagHeader.position.set(0, 0.02, -1.98);
+    bagGroup.add(bagHeader);
+
+    bagGroup.visible = false;
+    packScene.add(bagGroup);
+
+    const fallbackPackGeo = extrudeStickerShape(
+      makeRoundedRectShape(PACK_WORLD_SIZE * 0.82, PACK_WORLD_SIZE * 0.82, 0.36),
+      PACK_WORLD_SIZE,
+      PACK_LAYER_H,
+      PACK_BEVEL
+    );
+
+    /* Plain JS Physics State for Pack Reel */
+    const ps = {
+      scrollTarget: 0,
+      scrollSmooth: 0,
+      scrollVel: 0,
+      peekIdx: -1,
+      orbitMode: false,
+      visible: true,
+      pointerX: 0,
+      pointerY: 0,
+      bagY: 4.5,
+      bagVy: 0,
+      bagOpacity: 0,
+      layers: [], // [{ idx, uIdx, name, isHolo, src, restRot, fan, mesh, geo, tex, x,y,z,vx,vy,vz, rx,ry,rz,vrx,vry,vrz, scale }]
+      geoBySrc: new Map(),
+      texByKey: new Map()
+    };
+
+    function disposePackLayers() {
+      ps.layers.forEach(l => {
+        l.mesh.parent?.remove(l.mesh);
+        if (Array.isArray(l.mesh.material)) l.mesh.material.forEach(m => m?.dispose());
+      });
+      ps.geoBySrc.forEach(g => { if (g !== fallbackPackGeo) g.dispose(); });
+      ps.texByKey.forEach(t => t.dispose());
+      ps.geoBySrc.clear();
+      ps.texByKey.clear();
+      ps.layers = [];
+    }
+
+    function applyDieCutToLayer(layer, imgEl) {
+      const traced = traceNormalizedContour(imgEl, layer.src);
+      let geo = ps.geoBySrc.get(layer.src);
+      if (!geo) {
+        geo = extrudeStickerShape(buildShapeFromTraced(traced, PACK_WORLD_SIZE), PACK_WORLD_SIZE, PACK_LAYER_H, PACK_BEVEL);
+        ps.geoBySrc.set(layer.src, geo);
+      }
+      const texKey = `${layer.src}|${layer.isHolo ? 'h' : 'c'}`;
+      let tex = ps.texByKey.get(texKey);
+      if (!tex) {
+        tex = createDieCutTopTexture(imgEl, PALETTE[layer.idx % PALETTE.length], layer.isHolo, packRenderer.capabilities.getMaxAnisotropy());
+        ps.texByKey.set(texKey, tex);
+      }
+      if (layer.mesh) {
+        layer.mesh.geometry = geo;
+        const capMat = layer.mesh.material[0];
+        if (capMat) { capMat.map = tex; capMat.needsUpdate = true; }
+      }
+    }
+
+    function setPackModels(physicalStack) {
+      disposePackLayers();
+      const list = Array.isArray(physicalStack) ? physicalStack : [];
+      const n = list.length;
+      if (!n) return;
+
+      const imgPromises = new Map();
+      list.forEach((item, i) => {
+        const colorHex = PALETTE[i % PALETTE.length];
+        const capMat = new THREE.MeshStandardMaterial({
+          map: createDieCutTopTexture(null, colorHex, item.isHolo, 2),
+          roughness: item.isHolo ? 0.16 : 0.26,
+          metalness: item.isHolo ? 0.38 : 0.05
+        });
+        const edgeMat = new THREE.MeshStandardMaterial({
+          color: item.isHolo ? colorHex : 0xf8fafc,
+          roughness: item.isHolo ? 0.18 : 0.55,
+          metalness: item.isHolo ? 0.72 : 0.03,
+          emissive: colorHex,
+          emissiveIntensity: item.isHolo ? 0.28 : 0.03
+        });
+
+        const mesh = new THREE.Mesh(fallbackPackGeo, [capMat, edgeMat]);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+
+        const fan = n > 1 ? ((i / (n - 1)) - 0.5) * 2 : 0;
+        const restRot = ((i % 2 === 0 ? 1 : -1) * (0.025 + (i % 4) * 0.018));
+        const initX = fan * 2.1;
+        const initY = 0.2 + i * 0.62;
+        const initZ = Math.abs(fan) * 0.55;
+        mesh.position.set(initX, initY, initZ);
+        stickersGroup.add(mesh);
+
+        const layerObj = {
+          idx: i,
+          uIdx: item.idx,
+          name: item.name,
+          isHolo: Boolean(item.isHolo),
+          src: item.img || '',
+          fan,
+          restRot,
+          mesh,
+          x: initX, y: initY, z: initZ,
+          vx: 0, vy: 0, vz: 0,
+          rx: 0, ry: fan * 0.24, rz: 0,
+          vrx: 0, vry: 0, vrz: 0,
+          scale: 1
+        };
+        ps.layers.push(layerObj);
+
+        if (item.img) {
+          if (!imgPromises.has(item.img)) {
+            imgPromises.set(item.img, new Promise((resolve) => {
+              const im = new Image();
+              im.crossOrigin = 'anonymous';
+              im.onload = () => resolve(im);
+              im.onerror = () => resolve(null);
+              im.src = item.img;
+            }));
+          }
+          imgPromises.get(item.img).then(im => {
+            if (im && ps.layers.includes(layerObj)) applyDieCutToLayer(layerObj, im);
+          });
+        }
+      });
+
+      /* Resize translucent bag height dynamically to wrap paper-thin sticker stack */
+      const stackH = Math.max(0.14, n * PACK_CONTACT_STEP + 0.08);
+      ps.bagHeight = stackH;
+      bagBox.geometry.dispose();
+      bagBox.geometry = new THREE.BoxGeometry(3.48, stackH, 3.48);
+      bagEdges.geometry.dispose();
+      bagEdges.geometry = new THREE.EdgesGeometry(new THREE.BoxGeometry(3.5, stackH + 0.015, 3.5));
+      bagHeader.position.set(0, 0, -1.98);
+    }
+
+    function setScrollProgress(p) {
+      ps.scrollTarget = clamp(p, 0, 1);
+    }
+
+    function setPeek(uIdx) {
+      ps.peekIdx = uIdx;
+    }
+
+    function toggleOrbit(forceVal) {
+      ps.orbitMode = typeof forceVal === 'boolean' ? forceVal : !ps.orbitMode;
+      packControls.enabled = ps.orbitMode;
+      viewport.classList.toggle('is-orbiting', ps.orbitMode);
+      const btn = $('#packOrbitToggle');
+      if (btn) {
+        btn.classList.toggle('is-active', ps.orbitMode);
+        btn.setAttribute('aria-pressed', String(ps.orbitMode));
+        const sp = btn.querySelector('span');
+        if (sp) sp.textContent = ps.orbitMode ? 'Volver al scroll' : 'Girar 3D';
+      }
+      const cue = $('#packScrollCue');
+      if (cue && ps.orbitMode) cue.classList.add('is-hidden');
+    }
+
+    /* Responsive resize (Pattern 4) */
+    function handlePackResize() {
+      const r = viewport.getBoundingClientRect();
+      if (r.width < 10 || r.height < 10) return;
+      packCamera.aspect = r.width / r.height;
+      packCamera.updateProjectionMatrix();
+      packRenderer.setSize(r.width, r.height, false);
+    }
+    window.addEventListener('resize', handlePackResize);
+    if ('ResizeObserver' in window) new ResizeObserver(handlePackResize).observe(viewport);
+
+    /* Pause WebGL rendering when #packReelSection is off-screen */
+    if ('IntersectionObserver' in window && section) {
+      new IntersectionObserver((entries) => {
+        ps.visible = entries[0]?.isIntersecting ?? true;
+      }, { rootMargin: '140px 0px' }).observe(section);
+    }
+
+    /* Gentle mouse parallax on desktop when not orbiting */
+    viewport.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || ps.orbitMode) return;
+      const r = viewport.getBoundingClientRect();
+      ps.pointerX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      ps.pointerY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    }, { passive: true });
+    viewport.addEventListener('pointerleave', () => {
+      ps.pointerX = 0; ps.pointerY = 0;
+    }, { passive: true });
+
+    /* WebGL Context Loss & Restore */
+    reelCanvas.addEventListener('webglcontextlost', (e) => e.preventDefault());
+    reelCanvas.addEventListener('webglcontextrestored', () => {
+      handlePackResize();
+      const models = window.ZC_BRIDGE?.getPackModels();
+      if (models?.length) setPackModels(models);
+    });
+
+    /* Pattern 3: Single rAF loop with THREE.Timer + Spring-Damper Physics */
+    const packTimer = new THREE.Timer();
+    packTimer.connect(document);
+
+    const camDesired = new THREE.Vector3();
+    const targetDesired = new THREE.Vector3();
+    let packElapsed = 0;
+
+    packRenderer.setAnimationLoop(() => {
+      packTimer.update();
+      const dt = Math.min(Math.max(packTimer.getDelta(), 0), 0.1);
+      if (!ps.visible || $('#viewHome')?.classList.contains('is-view-hidden')) return;
+      packElapsed += dt;
+
+      /* Smooth scroll progress + velocity for aerodynamic air-drag tilt */
+      const prevSmooth = ps.scrollSmooth;
+      ps.scrollSmooth += (ps.scrollTarget - ps.scrollSmooth) * Math.min(1, dt * 9.5);
+      ps.scrollVel = (ps.scrollSmooth - prevSmooth) / Math.max(0.004, dt);
+      const p = ps.scrollSmooth;
+
+      const n = ps.layers.length;
+      const stackT = easeInOutCubic((p - 0.54) / 0.30);
+      const finishT = easeOutCubic((p - 0.80) / 0.17);
+      const hasPeek = ps.peekIdx !== -1;
+
+      const floatGap = Math.max(0.42, Math.min(0.72, 3.6 / Math.max(3, n)));
+      const spreadX = window.innerWidth <= 640 ? 1.55 : 2.35;
+      const spreadZ = window.innerWidth <= 640 ? 0.55 : 0.85;
+
+      /* Spring-damper integration per physical sticker */
+      const stiffness = 135;
+      const damping = 15.5;
+
+      for (let i = 0; i < n; i++) {
+        const l = ps.layers[i];
+        const isPeeked = hasPeek && l.uIdx === ps.peekIdx;
+        const stagger = n > 1 ? (i / (n - 1)) * 0.16 : 0;
+        const localGather = easeInOutCubic((p - 0.14 - stagger) / 0.42);
+        const localStack = easeInOutCubic((p - 0.50 - stagger * 0.85) / 0.30);
+
+        /* Target position: Exploded Fan -> Curved Arc Convergence -> Exact Non-Clipping Contact Stack */
+        const arcZ = Math.sin(localGather * Math.PI) * (l.fan * 0.65);
+        let tx = l.fan * spreadX * (1 - localGather);
+        let tz = (Math.abs(l.fan) * spreadZ * (1 - localGather)) + arcZ;
+        const floatY = 0.25 + i * floatGap + Math.sin(packElapsed * 1.9 + i * 0.75) * 0.08 * (1 - localStack);
+        const contactY = i * PACK_CONTACT_STEP;
+        let ty = lerp(floatY, contactY, localStack);
+
+        let trx = 0;
+        let tryRot = lerp(l.fan * 0.32, l.restRot * (1 - finishT * 0.4), localStack);
+        let trz = 0;
+        let tScale = 1;
+
+        /* Collision-free Peek slide-out */
+        if (isPeeked) {
+          tx = 0;
+          tz = 2.45;
+          ty = Math.max(ty + 0.55, (n * PACK_CONTACT_STEP) * 0.5 + 0.65);
+          trx = 0.36;
+          tryRot = Math.sin(packElapsed * 1.2) * 0.14;
+          trz = 0;
+          tScale = 1.08;
+        } else if (hasPeek) {
+          /* Gently nudge non-peeked stickers slightly back to highlight the chosen design */
+          tz -= 0.28;
+        }
+
+        /* Spring-damper linear physics */
+        const ax = (tx - l.x) * stiffness - l.vx * damping;
+        const ay = (ty - l.y) * stiffness - l.vy * damping;
+        const az = (tz - l.z) * stiffness - l.vz * damping;
+        l.vx += ax * dt;
+        l.vy += ay * dt;
+        l.vz += az * dt;
+        l.x += l.vx * dt;
+        l.y += l.vy * dt;
+        l.z += l.vz * dt;
+
+        /* Aerodynamic air-drag tilt from vertical/horizontal velocity + scroll speed */
+        const dragTiltX = clamp(-l.vy * 0.045 + l.vz * 0.035, -0.34, 0.34);
+        const dragTiltZ = clamp(-l.vx * 0.045, -0.34, 0.34);
+        const goalRx = trx + dragTiltX;
+        const goalRz = trz + dragTiltZ;
+
+        l.vrx += ((goalRx - l.rx) * 110 - l.vrx * 14) * dt;
+        l.vry += ((tryRot - l.ry) * 105 - l.vry * 14) * dt;
+        l.vrz += ((goalRz - l.rz) * 110 - l.vrz * 14) * dt;
+        l.rx += l.vrx * dt;
+        l.ry += l.vry * dt;
+        l.rz += l.vrz * dt;
+        l.scale += (tScale - l.scale) * Math.min(1, dt * 10);
+
+        /* Enforce floor & non-penetration clamp when settled in contact */
+        if (!isPeeked && localStack > 0.94 && l.y < contactY - 0.002) {
+          l.y = contactY;
+          if (l.vy < 0) l.vy *= -0.16; // Subtle crisp paper-vinyl landing micro-bounce
+        }
+
+        l.mesh.position.set(l.x, l.y, l.z);
+        l.mesh.rotation.set(l.rx, l.ry, l.rz);
+        l.mesh.scale.setScalar(l.scale);
+
+        /* Highlight edge glow on peeked sticker */
+        const edgeMat = l.mesh.material[1];
+        if (edgeMat) {
+          edgeMat.emissiveIntensity = isPeeked ? 0.65 : (l.isHolo ? 0.34 : 0.06);
+        }
+      }
+
+      /* Translucent Polypropylene Pack Bag Physics (drops in cleanly during Phase 3) */
+      const stackCenterY = Math.max(0.04, ((n - 1) * PACK_CONTACT_STEP) * 0.5);
+      const bagRestY = Math.max((ps.bagHeight || 0.2) * 0.5 - 0.02, stackCenterY);
+      const showBag = finishT > 0.02 && !hasPeek;
+      bagGroup.visible = showBag || ps.bagOpacity > 0.01;
+      const bagTargetY = showBag ? bagRestY + (1 - finishT) * 2.2 : bagRestY + 2.8;
+      const bagTargetOp = showBag ? finishT : 0;
+      ps.bagVy += ((bagTargetY - ps.bagY) * 95 - ps.bagVy * 14) * dt;
+      ps.bagY += ps.bagVy * dt;
+      ps.bagOpacity += (bagTargetOp - ps.bagOpacity) * Math.min(1, dt * 9);
+      bagGroup.position.set(0, ps.bagY, 0);
+      bagShellMat.opacity = ps.bagOpacity * 0.30;
+      bagWireMat.opacity = ps.bagOpacity * 0.55;
+      bagHeaderMat.opacity = ps.bagOpacity * 0.96;
+
+      /* Subtle glow pulse on studio disc */
+      discGlow.material.opacity = 0.45 + finishT * 0.4 + Math.sin(packElapsed * 2.2) * 0.08;
+
+      /* Camera Choreography: 3/4 Isometric Stack -> Overhead Top-Down View at the End */
+      const centerMidY = lerp(Math.max(0.65, (n * floatGap) * 0.40), stackCenterY, stackT);
+      const topDownT = easeInOutCubic((p - 0.66) / 0.32) * (hasPeek ? 0.35 : 1);
+      if (ps.orbitMode) {
+        packControls.target.lerp(targetDesired.set(0, centerMidY, 0), Math.min(1, dt * 6));
+        packControls.update();
+      } else {
+        const isNarrow = window.innerWidth <= 640;
+        const isoDist = (isNarrow ? 7.8 : 6.6) + Math.min(1.4, n * 0.09) * (1 - stackT);
+        const topHorizDist = isNarrow ? 0.68 : 0.52;
+        const horizDist = lerp(isoDist, topHorizDist, topDownT);
+
+        const isoElev = lerp(isNarrow ? 5.2 : 4.5, isNarrow ? 3.8 : 3.2, stackT);
+        const topElev = isNarrow ? 7.6 : 6.4;
+        const elevY = lerp(isoElev, topElev, topDownT) - ps.pointerY * lerp(0.50, 0.18, topDownT);
+
+        const orbitAngle = lerp(lerp(-0.50, -0.10, stackT), 0, topDownT) + ps.pointerX * lerp(0.22, 0.08, topDownT);
+        const targetZ = hasPeek ? 0.55 : (-0.18 * finishT * topDownT);
+
+        camDesired.set(
+          Math.sin(orbitAngle) * horizDist,
+          centerMidY + elevY,
+          Math.cos(orbitAngle) * horizDist
+        );
+        targetDesired.set(0, centerMidY, targetZ);
+        packCamera.position.lerp(camDesired, Math.min(1, dt * 5.2));
+        packControls.target.lerp(targetDesired, Math.min(1, dt * 6));
+        packCamera.lookAt(packControls.target);
+      }
+
+      packRenderer.render(packScene, packCamera);
+    });
+
+    /* Init Pack Reel 3D */
+    handlePackResize();
+    const initialModels = window.ZC_BRIDGE?.getPackModels();
+    if (initialModels?.length) setPackModels(initialModels);
+
+    window.zcPackReel3D = {
+      setPackModels,
+      setScrollProgress,
+      setPeek,
+      toggleOrbit
+    };
+  })();
+
+  /* =========================================================================
+     SCENE B: THREE.JS r187 TORRE DE STICKERS 3D GAME (#stack3dCanvas)
+     ========================================================================= */
+  (() => {
+    const TIERS = [
+      { level: 1, minPts: 100, qty: 1, title: '1 Sticker Clásico GRATIS', label: '1 sticker clásico' },
+      { level: 2, minPts: 220, qty: 2, title: '2 Stickers GRATIS (Clásico + Holo)', label: '2 stickers (1 clásico + 1 holo)' },
+      { level: 3, minPts: 350, qty: 3, title: 'Pack Sorpresa x3 GRATIS', label: 'Pack x3 stickers sorpresa' }
+    ];
+
+    const SKY_STOPS = [
+      new THREE.Color(0x0a132c),
+      new THREE.Color(0x131d47),
+      new THREE.Color(0x281340),
+      new THREE.Color(0x0c2842),
+      new THREE.Color(0x1f1448)
+    ];
+
+    const WORLD_SIZE = 3.55;
+    const LAYER_H = 0.42;
+    const PERFECT_TOL = 0.22;
+    const BASE_SAFE_RADIUS = 1.38;
+    const MIN_SAFE_RADIUS = 0.62;
+    const SWING_LIMIT = 4.35;
+
+    const canvas = $('#stack3dCanvas');
+    const stageWrap = $('#stack3dStageWrap');
+    const arcadeSection = $('#juego');
+    if (!canvas || !stageWrap) return;
+
+    /* Pattern 2: Scene, PerspectiveCamera & WebGLRenderer (r187) */
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.background = SKY_STOPS[0].clone();
+    scene.fog = new THREE.Fog(SKY_STOPS[0].getHex(), 16, 48);
+
+    const camera = new THREE.PerspectiveCamera(42, 4 / 3, 0.1, 120);
+    camera.position.set(6.5, 5.4, 6.5);
+    camera.lookAt(0, 0.9, 0);
+
+    Object.assign(window, { renderer, scene });
+
+    /* Pattern 5: OrbitControls with damping (idle & 360° tower inspect) */
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.enablePan = false;
+    controls.minDistance = 5.4;
+    controls.maxDistance = 22;
+    controls.maxPolarAngle = Math.PI * 0.48;
+    controls.target.set(0, 0.9, 0);
+
+    /* Studio Lighting */
+    scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x1e1b4b, 1.12));
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.95);
+    keyLight.position.set(8, 16, 10);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 44;
+    const dShadow = 8.5;
+    keyLight.shadow.camera.left = -dShadow;
+    keyLight.shadow.camera.right = dShadow;
+    keyLight.shadow.camera.top = dShadow;
+    keyLight.shadow.camera.bottom = -dShadow;
+    keyLight.shadow.bias = -0.0008;
+    scene.add(keyLight);
+    scene.add(keyLight.target);
+
+    const rimLight = new THREE.PointLight(0x06b6d4, 5.8, 24, 1.5);
+    rimLight.position.set(-5.5, 3, -5.5);
+    scene.add(rimLight);
+
+    const accentLight = new THREE.PointLight(0xec4899, 4.4, 24, 1.5);
+    accentLight.position.set(5.5, 2, -4.5);
+    scene.add(accentLight);
+
+    /* ZC Studio Pedestal & Subtle Floor Grid */
+    const pedestalGroup = new THREE.Group();
+    const pedBase = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.9, 3.35, 0.72, 40),
+      new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.34, metalness: 0.45 })
+    );
+    pedBase.position.y = -0.58;
+    pedBase.receiveShadow = true;
+    pedestalGroup.add(pedBase);
+
+    const pedGlowRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.96, 0.055, 14, 48),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+    );
+    pedGlowRing.rotation.x = Math.PI / 2;
+    pedGlowRing.position.y = -0.23;
+    pedestalGroup.add(pedGlowRing);
+
+    const gridFloor = new THREE.GridHelper(34, 28, 0x1d4ed8, 0x162447);
+    gridFloor.position.y = -0.95;
+    gridFloor.material.opacity = 0.32;
+    gridFloor.material.transparent = true;
+    pedestalGroup.add(gridFloor);
+    scene.add(pedestalGroup);
+
+    /* Live Alignment Guide Halo on Top of Tower */
+    const guideGroup = new THREE.Group();
+    const guideOuterMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.7, side: THREE.DoubleSide });
+    const guideOuter = new THREE.Mesh(new THREE.RingGeometry(0.92, 1.0, 44), guideOuterMat);
+    guideOuter.rotation.x = -Math.PI / 2;
+    guideGroup.add(guideOuter);
+
+    const guideInnerMat = new THREE.MeshBasicMaterial({ color: 0xfeda45, transparent: true, opacity: 0.65, side: THREE.DoubleSide });
+    const guideInner = new THREE.Mesh(new THREE.RingGeometry(0.08, 0.17, 24), guideInnerMat);
+    guideInner.rotation.x = -Math.PI / 2;
+    guideInner.position.y = 0.005;
+    guideGroup.add(guideInner);
+    guideGroup.visible = false;
+    scene.add(guideGroup);
+
+    /* Ambient Floating Colorful Vinyl Shapes */
+    const bgFloaters = [];
+    const bgGroup = new THREE.Group();
+    const bgGeo = new THREE.BoxGeometry(0.42, 0.14, 0.42);
+    for (let i = 0; i < 20; i++) {
+      const mat = new THREE.MeshStandardMaterial({
+        color: PALETTE[i % PALETTE.length],
+        roughness: 0.3,
+        metalness: 0.25,
+        emissive: PALETTE[i % PALETTE.length],
+        emissiveIntensity: 0.18
+      });
+      const mesh = new THREE.Mesh(bgGeo, mat);
+      const ang = (i / 20) * Math.PI * 2;
+      const rad = 7.4 + (i % 4) * 1.9;
+      const baseY = -0.5 + (i % 7) * 2.1;
+      mesh.position.set(Math.cos(ang) * rad, baseY, Math.sin(ang) * rad);
+      bgGroup.add(mesh);
+      bgFloaters.push({ mesh, ang, rad, baseY, spd: 0.12 + (i % 5) * 0.05, phase: i * 0.8 });
+    }
+    scene.add(bgGroup);
+
+    const towerGroup = new THREE.Group();
+    const fxGroup = new THREE.Group();
+    scene.add(towerGroup);
+    scene.add(fxGroup);
+
+    const particleGeo = new THREE.BoxGeometry(0.16, 0.16, 0.06);
+    const ringGeo = new THREE.RingGeometry(1.15, 1.38, 44);
+    const fallbackGeo = extrudeStickerShape(makeRoundedRectShape(2.9, 2.9, 0.45), WORLD_SIZE, LAYER_H, 0.03);
+
+    /* Web Audio Pentatonic Synth */
+    let audioCtx = null;
+    let muted = false;
+    const SCALE = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+    function playSound(kind, streak = 0) {
+      if (muted) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const tone = (freq, dur, wave = 'triangle', vol = 0.09, delay = 0, slide = null) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + delay);
+          if (slide) osc.frequency.exponentialRampToValueAtTime(slide, now + delay + dur);
+          g.gain.setValueAtTime(0.0001, now + delay);
+          g.gain.linearRampToValueAtTime(vol, now + delay + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + delay + dur);
+          osc.connect(g);
+          g.connect(audioCtx.destination);
+          osc.start(now + delay);
+          osc.stop(now + delay + dur + 0.02);
+        };
+        if (kind === 'perfect') {
+          const f = SCALE[Math.min(streak, SCALE.length - 1)];
+          tone(f, 0.16, 'triangle', 0.1, 0, f * 1.03);
+          tone(f * 1.5, 0.18, 'sine', 0.07, 0.045);
+        } else if (kind === 'expand') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.15, 'triangle', 0.09, i * 0.055));
+        } else if (kind === 'edge') {
+          tone(290, 0.12, 'triangle', 0.08, 0, 340);
+        } else if (kind === 'place') {
+          tone(330 + Math.min(streak, 10) * 18, 0.09, 'sine', 0.08, 0, 260);
+        } else if (kind === 'miss') {
+          tone(210, 0.28, 'sawtooth', 0.07, 0, 74);
+        } else if (kind === 'win') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.2, 'triangle', 0.09, i * 0.08));
+        }
+      } catch { /* ignore */ }
+    }
+
+    let catalogItems = [];
+    let activeBlobUrls = [];
+    let idleRebuildTimer = 0;
+
+    function disposeCatalogCache() {
+      catalogItems.forEach(item => {
+        if (item.geo) item.geo.dispose();
+        if (item.texClassic) item.texClassic.dispose();
+        if (item.texHolo) item.texHolo.dispose();
+      });
+      activeBlobUrls.forEach(u => URL.revokeObjectURL(u));
+      activeBlobUrls = [];
+      catalogItems = [];
+    }
+
+    function refreshStickers() {
+      const bridge = window.ZC_BRIDGE;
+      if (!bridge) return;
+      disposeCatalogCache();
+      const prods = bridge.getAvailableProducts().slice(0, 14);
+      catalogItems = prods.map((p) => {
+        let src = p.src || p.imgPath || '';
+        if (p.blob) {
+          src = URL.createObjectURL(p.blob);
+          activeBlobUrls.push(src);
+        }
+        const entry = {
+          id: p.id, name: p.name, src,
+          isHolo: p.material === 'Holográfico',
+          product: p, imgEl: null, geo: null, texClassic: null, texHolo: null
+        };
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.onload = () => {
+          entry.imgEl = im;
+          const traced = traceNormalizedContour(im, src);
+          if (entry.geo) { entry.geo.dispose(); entry.geo = null; }
+          if (traced) entry.geo = extrudeStickerShape(buildShapeFromTraced(traced, WORLD_SIZE), WORLD_SIZE, LAYER_H, 0.03);
+          if (entry.texClassic) { entry.texClassic.dispose(); entry.texClassic = null; }
+          if (entry.texHolo) { entry.texHolo.dispose(); entry.texHolo = null; }
+          if (gs.mode === 'idle') {
+            clearTimeout(idleRebuildTimer);
+            idleRebuildTimer = setTimeout(() => { if (gs.mode === 'idle') buildIdlePreviewTower(); }, 60);
+          }
+        };
+        im.src = src;
+        return entry;
+      });
+    }
+
+    function getStickerAssets(idx, colorHex, isHolo) {
+      if (!catalogItems.length) {
+        return { geo: fallbackGeo, tex: createDieCutTopTexture(null, colorHex, isHolo, 2), ownsTex: true };
+      }
+      const entry = catalogItems[idx % catalogItems.length];
+      const geo = entry.geo || fallbackGeo;
+      const maxAniso = renderer.capabilities.getMaxAnisotropy();
+      if (isHolo) {
+        if (!entry.texHolo) entry.texHolo = createDieCutTopTexture(entry.imgEl, colorHex, true, maxAniso);
+        return { geo, tex: entry.texHolo, ownsTex: false };
+      }
+      if (!entry.texClassic) entry.texClassic = createDieCutTopTexture(entry.imgEl, colorHex, false, maxAniso);
+      return { geo, tex: entry.texClassic, ownsTex: false };
+    }
+
+    const gs = {
+      mode: 'idle',
+      visible: true,
+      score: 0,
+      highScore: 0,
+      layersCount: 0,
+      perfectStreak: 0,
+      totalPerfects: 0,
+      maxStreak: 0,
+      safeBonus: 0,
+      stack: [],
+      active: null,
+      fallen: [],
+      particles: [],
+      rings: [],
+      camGoalPos: new THREE.Vector3(6.5, 5.4, 6.5),
+      camGoalTarget: new THREE.Vector3(0, 0.9, 0),
+      shake: 0,
+      skyT: 0,
+      selectedPrizeId: 'surprise',
+      lastWonTier: null
+    };
+
+    try { gs.highScore = Math.max(0, parseInt(localStorage.getItem('zc_stack3d_best') || '0', 10) || 0); } catch {}
+
+    function makeDieCutMesh(colorHex, isHolo, layerIndex) {
+      const { geo, tex, ownsTex } = getStickerAssets(layerIndex, colorHex, isHolo);
+      const capMat = new THREE.MeshStandardMaterial({
+        map: tex,
+        roughness: isHolo ? 0.16 : 0.26,
+        metalness: isHolo ? 0.36 : 0.05
+      });
+      const edgeMat = new THREE.MeshStandardMaterial({
+        color: isHolo ? colorHex : 0xf4f7fb,
+        roughness: isHolo ? 0.16 : 0.32,
+        metalness: isHolo ? 0.78 : 0.08,
+        emissive: colorHex,
+        emissiveIntensity: isHolo ? 0.32 : 0.08
+      });
+      const mesh = new THREE.Mesh(geo, [capMat, edgeMat]);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      mesh.userData.ownsTex = ownsTex ? tex : null;
+      return mesh;
+    }
+
+    function disposeMesh(mesh, keepGeo = true) {
+      if (!mesh) return;
+      mesh.parent?.remove(mesh);
+      if (!keepGeo && mesh.geometry && mesh.geometry !== fallbackGeo) mesh.geometry.dispose();
+      if (mesh.userData?.ownsTex) mesh.userData.ownsTex.dispose();
+      if (Array.isArray(mesh.material)) mesh.material.forEach(m => m?.dispose());
+      else if (mesh.material) mesh.material.dispose();
+    }
+
+    function clearWorld() {
+      gs.stack.forEach(s => disposeMesh(s.mesh, true));
+      if (gs.active?.mesh) disposeMesh(gs.active.mesh, true);
+      gs.fallen.forEach(s => disposeMesh(s.mesh, true));
+      gs.particles.forEach(p => disposeMesh(p.mesh, true));
+      gs.rings.forEach(r => disposeMesh(r.mesh, true));
+      gs.stack = [];
+      gs.active = null;
+      gs.fallen = [];
+      gs.particles = [];
+      gs.rings = [];
+      guideGroup.visible = false;
+    }
+
+    function showCallout(text, isPerfect = false) {
+      const el = $('#stack3dCallout');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.toggle('is-perfect', isPerfect);
+      el.classList.add('is-show');
+      clearTimeout(showCallout._t);
+      showCallout._t = setTimeout(() => el.classList.remove('is-show'), 950);
+    }
+
+    function getUnlockedTier(pts) {
+      let best = null;
+      for (const t of TIERS) if (pts >= t.minPts) best = t;
+      return best;
+    }
+
+    function syncHUD() {
+      if ($('#stack3dScore')) $('#stack3dScore').textContent = String(gs.score);
+      if ($('#stack3dCombo')) {
+        $('#stack3dCombo').textContent = `Piso ${gs.layersCount}`;
+        $('#stack3dCombo').classList.toggle('is-hot', gs.perfectStreak >= 2);
+      }
+      if ($('#stack3dStreak')) {
+        $('#stack3dStreak').textContent = gs.perfectStreak > 0 ? `Perfecto ×${gs.perfectStreak}` : 'Racha ×0';
+        $('#stack3dStreak').classList.toggle('is-urgent', gs.perfectStreak >= 3);
+      }
+      if ($('#arcadeHighScore')) $('#arcadeHighScore').textContent = `${gs.highScore} pts`;
+      $$('#arcadeTiersList .arcade-tier').forEach(el => {
+        const lvl = Number(el.dataset.tier);
+        const t = TIERS.find(x => x.level === lvl);
+        el.classList.toggle('is-unlocked', Boolean(t && gs.score >= t.minPts));
+      });
+    }
+
+    function spawnRingFX(x, y, z, colorHex) {
+      const mat = new THREE.MeshBasicMaterial({ color: colorHex, side: THREE.DoubleSide, transparent: true, opacity: 0.92 });
+      const mesh = new THREE.Mesh(ringGeo, mat);
+      mesh.rotation.x = -Math.PI / 2;
+      mesh.position.set(x, y, z);
+      fxGroup.add(mesh);
+      gs.rings.push({ scale: 0.85, life: 0.55, maxLife: 0.55, mesh });
+    }
+
+    function spawnParticlesFX(x, y, z, count, colors) {
+      for (let i = 0; i < count; i++) {
+        const col = colors[i % colors.length];
+        const mat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 1 });
+        const mesh = new THREE.Mesh(particleGeo, mat);
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const spd = 2.2 + Math.random() * 3.4;
+        mesh.position.set(x, y, z);
+        fxGroup.add(mesh);
+        gs.particles.push({
+          x, y, z,
+          vx: Math.cos(ang) * spd,
+          vy: 2.8 + Math.random() * 3.4,
+          vz: Math.sin(ang) * spd,
+          rx: Math.random() * 6,
+          ry: Math.random() * 6,
+          life: 0.65 + Math.random() * 0.3,
+          maxLife: 0.95,
+          mesh
+        });
+      }
+    }
+
+    function currentSafeRadius() {
+      const shrunk = BASE_SAFE_RADIUS - gs.layersCount * 0.045 + gs.safeBonus;
+      return Math.max(MIN_SAFE_RADIUS, Math.min(BASE_SAFE_RADIUS, shrunk));
+    }
+
+    function spawnNextActive() {
+      const top = gs.stack[gs.stack.length - 1];
+      const nextIdx = gs.stack.length;
+      const axis = nextIdx % 2 === 1 ? 'x' : 'z';
+      const isHolo = nextIdx > 0 && nextIdx % 4 === 0;
+      const color = PALETTE[nextIdx % PALETTE.length];
+      const startSign = nextIdx % 2 === 0 ? 1 : -1;
+      const y = top.y + LAYER_H;
+      const speed = Math.min(6.7, 3.25 + gs.layersCount * 0.16);
+      const safeRadius = currentSafeRadius();
+
+      const mesh = makeDieCutMesh(color, isHolo, nextIdx);
+      const startX = axis === 'x' ? top.x + startSign * SWING_LIMIT : top.x;
+      const startZ = axis === 'z' ? top.z + startSign * SWING_LIMIT : top.z;
+      mesh.position.set(startX, y, startZ);
+      towerGroup.add(mesh);
+
+      guideGroup.visible = true;
+      guideGroup.position.set(top.x, top.y + LAYER_H * 0.52, top.z);
+      guideOuter.scale.set(safeRadius, safeRadius, 1);
+      guideOuterMat.color.setHex(isHolo ? 0xec4899 : 0x38bdf8);
+
+      gs.active = {
+        x: startX, y, z: startZ,
+        axis, dir: -startSign, speed, color, isHolo,
+        layerIndex: nextIdx, safeRadius, mesh
+      };
+
+      const targetY = Math.max(0.9, y - 0.35);
+      gs.camGoalTarget.set(top.x * 0.45, targetY, top.z * 0.45);
+      gs.camGoalPos.set(6.4 + top.x * 0.45, targetY + 4.7, 6.4 + top.z * 0.45);
+    }
+
+    function buildIdlePreviewTower() {
+      clearWorld();
+      for (let i = 0; i < 4; i++) {
+        const y = i * LAYER_H;
+        const color = PALETTE[i % PALETTE.length];
+        const isHolo = i === 3;
+        const mesh = makeDieCutMesh(color, isHolo, i);
+        mesh.position.set(0, y, 0);
+        mesh.rotation.y = i * 0.18;
+        towerGroup.add(mesh);
+        gs.stack.push({ x: 0, y, z: 0, color, isHolo, mesh, pop: 0, wobble: 0, wobbleAxis: 'x' });
+      }
+      gs.camGoalTarget.set(0, 0.9, 0);
+      gs.camGoalPos.set(6.4, 5.0, 6.4);
+      controls.target.copy(gs.camGoalTarget);
+      camera.position.copy(gs.camGoalPos);
+    }
+
+    function start() {
+      if (!catalogItems.length) refreshStickers();
+      clearWorld();
+      gs.mode = 'playing';
+      gs.score = 0;
+      gs.layersCount = 0;
+      gs.perfectStreak = 0;
+      gs.totalPerfects = 0;
+      gs.maxStreak = 0;
+      gs.safeBonus = 0;
+      gs.shake = 0;
+      gs.skyT = 0;
+      gs.lastWonTier = null;
+      gs.selectedPrizeId = 'surprise';
+
+      const baseMesh = makeDieCutMesh(PALETTE[0], false, 0);
+      baseMesh.position.set(0, 0, 0);
+      towerGroup.add(baseMesh);
+      gs.stack.push({ x: 0, y: 0, z: 0, color: PALETTE[0], isHolo: false, mesh: baseMesh, pop: 0, wobble: 0, wobbleAxis: 'x' });
+
+      controls.enabled = false;
+      $('#stack3dStartOverlay')?.classList.add('hidden');
+      $('#stack3dEndOverlay')?.classList.add('hidden');
+      $('#stack3dInspectBar')?.classList.add('hidden');
+      $('#stack3dTapHint')?.classList.remove('hidden');
+      stageWrap.classList.add('is-playing');
+
+      spawnNextActive();
+      syncHUD();
+    }
+
+    function dropActiveSlab() {
+      if (gs.mode !== 'playing' || !gs.active) return;
+      const act = gs.active;
+      const top = gs.stack[gs.stack.length - 1];
+      const isX = act.axis === 'x';
+      const delta = isX ? (act.x - top.x) : (act.z - top.z);
+      const absDelta = Math.abs(delta);
+      const dirSign = Math.sign(delta) || 1;
+
+      $('#stack3dTapHint')?.classList.add('hidden');
+
+      if (absDelta > act.safeRadius) {
+        guideGroup.visible = false;
+        gs.fallen.push({
+          x: act.x, y: act.y, z: act.z,
+          vx: isX ? dirSign * (2.2 + absDelta * 0.45) : 0,
+          vy: 0.9,
+          vz: isX ? 0 : dirSign * (2.2 + absDelta * 0.45),
+          rx: 0, ry: 0, rz: 0,
+          vrx: isX ? 0.4 : dirSign * 4.6,
+          vry: 1.1,
+          vrz: isX ? -dirSign * 4.6 : 0.4,
+          life: 2.4,
+          mesh: act.mesh
+        });
+        gs.active = null;
+        gs.shake = 0.28;
+        playSound('miss');
+        showCallout('¡SE DESEQUILIBRÓ!', false);
+        endRound();
+        return;
+      }
+
+      const isPerfect = absDelta <= PERFECT_TOL;
+      const isEdge = !isPerfect && absDelta > act.safeRadius * 0.65;
+      let expandedBonus = false;
+
+      const landX = isPerfect ? top.x : act.x;
+      const landZ = isPerfect ? top.z : act.z;
+      act.mesh.position.set(landX, act.y, landZ);
+
+      if (isPerfect) {
+        gs.perfectStreak++;
+        gs.totalPerfects++;
+        gs.maxStreak = Math.max(gs.maxStreak, gs.perfectStreak);
+        if (gs.perfectStreak % 4 === 0) {
+          gs.safeBonus = Math.min(0.42, gs.safeBonus + 0.16);
+          expandedBonus = true;
+        }
+      } else {
+        gs.perfectStreak = 0;
+      }
+
+      gs.stack.push({
+        x: landX, y: act.y, z: landZ,
+        color: act.color, isHolo: act.isHolo,
+        mesh: act.mesh,
+        pop: 1,
+        wobble: isEdge ? 1 : 0,
+        wobbleAxis: isX ? 'z' : 'x',
+        wobbleDir: isX ? -dirSign : dirSign
+      });
+      gs.active = null;
+      gs.layersCount++;
+
+      const basePts = act.isHolo ? 25 : 12;
+      const bonus = isPerfect ? gs.perfectStreak * 8 : 0;
+      const expPts = expandedBonus ? 30 : 0;
+      const gained = basePts + bonus + expPts;
+      gs.score += gained;
+
+      if (expandedBonus) {
+        playSound('expand');
+        spawnRingFX(landX, act.y - LAYER_H * 0.28, landZ, 0xfeda45);
+        spawnParticlesFX(landX, act.y + 0.2, landZ, 22, [0xfeda45, 0x06b6d4, 0xec4899, 0xffffff]);
+        showCallout(`¡MARGEN EXTRA! +${gained}`, true);
+      } else if (isPerfect) {
+        playSound('perfect', gs.perfectStreak - 1);
+        spawnRingFX(landX, act.y - LAYER_H * 0.28, landZ, act.isHolo ? 0xec4899 : 0x38bdf8);
+        spawnParticlesFX(landX, act.y + 0.2, landZ, 15, [act.color, 0xfeda45, 0xffffff, 0x06b6d4]);
+        showCallout(act.isHolo ? `¡HOLO PERFECTO ×${gs.perfectStreak}! +${gained}` : `¡PERFECTO ×${gs.perfectStreak}! +${gained}`, true);
+      } else if (isEdge) {
+        playSound('edge');
+        spawnParticlesFX(landX, act.y + 0.1, landZ, 8, [0xfeda45, act.color]);
+        showCallout(`¡JUSTO AL BORDE! +${gained}`, false);
+      } else {
+        playSound('place', gs.layersCount);
+        spawnParticlesFX(landX, act.y + 0.1, landZ, 6, [act.color, 0xffffff]);
+        if (act.isHolo) showCallout(`¡CAPA HOLO! +${gained}`, false);
+      }
+
+      syncHUD();
+      spawnNextActive();
+    }
+
+    function renderPrizePicker(tier) {
+      const wrap = $('#stack3dPickerWrap');
+      const grid = $('#stack3dPickerGrid');
+      const bridge = window.ZC_BRIDGE;
+      if (!wrap || !grid || !bridge) return;
+      if (!tier) { wrap.classList.add('hidden'); return; }
+      wrap.classList.remove('hidden');
+      if ($('#stack3dPickerTierBadge')) $('#stack3dPickerTierBadge').textContent = `${tier.qty} ${tier.qty === 1 ? 'sticker gratis' : 'stickers gratis'}`;
+
+      const options = [
+        { id: 'surprise', name: 'Sorpresa ZC', src: bridge.makeStickerSVG('REGALO', `x${tier.qty} ZC`, '#0852db', '#ec4899', 'ZC') },
+        ...catalogItems.slice(0, 3).map(s => ({ id: s.id, name: s.name, src: s.src }))
+      ];
+      if (!options.some(o => o.id === gs.selectedPrizeId)) gs.selectedPrizeId = 'surprise';
+
+      grid.innerHTML = options.map(o => `
+        <button type="button" class="arcade-pick-btn ${gs.selectedPrizeId === o.id ? 'is-picked' : ''}" data-action="stack3d-pick" data-id="${bridge.esc(o.id)}">
+          <img src="${bridge.esc(o.src)}" alt="${bridge.esc(o.name)}" />
+          <span class="arcade-pick-name">${bridge.esc(o.name)}</span>
+        </button>
+      `).join('');
+    }
+
+    function endRound() {
+      gs.mode = 'ended';
+      guideGroup.visible = false;
+      stageWrap.classList.remove('is-playing');
+      $('#stack3dTapHint')?.classList.add('hidden');
+
+      let isNewRecord = false;
+      if (gs.score > gs.highScore) {
+        gs.highScore = gs.score;
+        isNewRecord = true;
+        try { localStorage.setItem('zc_stack3d_best', String(gs.highScore)); } catch {}
+      }
+
+      const tier = getUnlockedTier(gs.score);
+      gs.lastWonTier = tier;
+      gs.selectedPrizeId = 'surprise';
+      syncHUD();
+
+      const topY = gs.stack.length ? gs.stack[gs.stack.length - 1].y : 0;
+      const midY = Math.max(0.9, topY * 0.52);
+      const dist = Math.max(6.8, 5.4 + topY * 0.72);
+      gs.camGoalTarget.set(0, midY, 0);
+      gs.camGoalPos.set(dist, midY + 3.4, dist);
+      controls.target.copy(gs.camGoalTarget);
+      controls.enabled = true;
+
+      const kicker = $('#stack3dResKicker');
+      const claimBtn = $('#stack3dClaimBtn');
+      if (tier) {
+        playSound('win');
+        spawnParticlesFX(0, topY + 0.5, 0, 26, PALETTE);
+        if (kicker) {
+          kicker.className = 'arcade-result-kicker arcade-result-kicker--win';
+          kicker.textContent = isNewRecord ? '¡Nuevo récord 3D + Premio!' : '¡Premio desbloqueado!';
+        }
+        if ($('#stack3dResTitle')) $('#stack3dResTitle').textContent = `¡Ganaste: ${tier.title}!`;
+        if ($('#stack3dResDesc')) $('#stack3dResDesc').textContent = 'Elegí tu diseño favorito abajo o girá tu torre de siluetas 3D.';
+        claimBtn?.classList.remove('hidden');
+      } else {
+        if (kicker) {
+          kicker.className = 'arcade-result-kicker arcade-result-kicker--try';
+          kicker.textContent = isNewRecord ? '¡Nuevo récord personal!' : '¡Casi llegás!';
+        }
+        const faltan = Math.max(1, TIERS[0].minPts - gs.score);
+        if ($('#stack3dResTitle')) $('#stack3dResTitle').textContent = `Te faltaron ${faltan} pts`;
+        if ($('#stack3dResDesc')) $('#stack3dResDesc').textContent = `Llegá a ${TIERS[0].minPts} puntos para ganar tu primer sticker gratis. ¡Intentá otra vez!`;
+        claimBtn?.classList.add('hidden');
+      }
+
+      if ($('#stack3dResScore')) $('#stack3dResScore').textContent = `${gs.score} pts`;
+      if ($('#stack3dResLayers')) $('#stack3dResLayers').textContent = `${gs.layersCount}`;
+      if ($('#stack3dResPerfects')) $('#stack3dResPerfects').textContent = `${gs.totalPerfects}`;
+      renderPrizePicker(tier);
+
+      $('#stack3dEndOverlay')?.classList.remove('hidden');
+    }
+
+    function pickPrize(id) {
+      gs.selectedPrizeId = id || 'surprise';
+      $$('#stack3dPickerGrid .arcade-pick-btn').forEach(b => b.classList.toggle('is-picked', b.dataset.id === gs.selectedPrizeId));
+    }
+
+    async function claimPrize() {
+      const bridge = window.ZC_BRIDGE;
+      if (!gs.lastWonTier || !bridge) return;
+      const chosen = catalogItems.find(s => s.id === gs.selectedPrizeId);
+      let thumb = bridge.makeStickerSVG('REGALO', `x${gs.lastWonTier.qty} ZC`, '#0852db', '#ec4899', 'ZC');
+      let name = `Premio Torre 3D · ${gs.lastWonTier.label}`;
+      if (chosen) {
+        name = gs.lastWonTier.qty > 1
+          ? `Regalo: ${chosen.name} + ${gs.lastWonTier.qty - 1} sorpresa`
+          : `Regalo: ${chosen.name}`;
+        if (chosen.product?.blob) thumb = (await bridge.makeThumbDataURL(chosen.product.blob, 110)).thumb;
+        else if (chosen.src) thumb = chosen.src;
+      }
+      await bridge.claimReward({
+        name,
+        meta: `Ganado en Torre 3D (${gs.score} pts) · Regalo`,
+        qty: gs.lastWonTier.qty,
+        thumb,
+        productId: chosen ? chosen.id : null,
+        tierTitle: gs.lastWonTier.title
+      });
+    }
+
+    function enterInspect() {
+      gs.mode = 'inspect';
+      $('#stack3dEndOverlay')?.classList.add('hidden');
+      $('#stack3dInspectBar')?.classList.remove('hidden');
+      controls.enabled = true;
+    }
+
+    function exitInspect() {
+      gs.mode = 'ended';
+      $('#stack3dInspectBar')?.classList.add('hidden');
+      $('#stack3dEndOverlay')?.classList.remove('hidden');
+    }
+
+    function toggleMute() {
+      muted = !muted;
+      $('#stack3dSoundBtn')?.classList.toggle('is-muted', muted);
+      window.ZC_BRIDGE?.toast(muted ? 'Sonido 3D silenciado' : 'Sonido 3D activado');
+    }
+
+    function handleResize() {
+      const r = stageWrap.getBoundingClientRect();
+      if (r.width < 10 || r.height < 10) return;
+      camera.aspect = r.width / r.height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(r.width, r.height, false);
+    }
+    window.addEventListener('resize', handleResize);
+    if ('ResizeObserver' in window) new ResizeObserver(handleResize).observe(stageWrap);
+
+    /* Pause GPU draw calls when #juego is off-screen */
+    if ('IntersectionObserver' in window && arcadeSection) {
+      new IntersectionObserver((entries) => {
+        gs.visible = entries[0]?.isIntersecting ?? true;
+      }, { rootMargin: '140px 0px' }).observe(arcadeSection);
+    }
+
+    canvas.addEventListener('webglcontextlost', (e) => e.preventDefault());
+    canvas.addEventListener('webglcontextrestored', () => {
+      refreshStickers();
+      handleResize();
+    });
+
+    stageWrap.addEventListener('pointerdown', (e) => {
+      if (gs.mode !== 'playing') return;
+      if (e.target.closest('button')) return;
+      e.preventDefault();
+      dropActiveSlab();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (gs.mode !== 'playing') return;
+      if (e.code === 'Space' || e.code === 'ArrowDown') {
+        if (document.activeElement?.matches('input, textarea, select')) return;
+        e.preventDefault();
+        dropActiveSlab();
+      }
+    });
+
+    const timer = new THREE.Timer();
+    timer.connect(document);
+
+    const skyColor = new THREE.Color();
+    let elapsed = 0;
+
+    renderer.setAnimationLoop(() => {
+      timer.update();
+      const dt = Math.min(Math.max(timer.getDelta(), 0), 0.1);
+      if (!gs.visible || $('#viewHome')?.classList.contains('is-view-hidden')) return;
+      elapsed += dt;
+
+      const targetSky = Math.min(SKY_STOPS.length - 1, gs.layersCount / 5.5);
+      gs.skyT += (targetSky - gs.skyT) * Math.min(1, dt * 2.2);
+      const idx0 = Math.floor(gs.skyT);
+      const idx1 = Math.min(SKY_STOPS.length - 1, idx0 + 1);
+      skyColor.copy(SKY_STOPS[idx0]).lerp(SKY_STOPS[idx1], gs.skyT - idx0);
+      scene.background.copy(skyColor);
+      scene.fog.color.copy(skyColor);
+
+      const camY = camera.position.y;
+      for (const f of bgFloaters) {
+        f.ang += f.spd * dt * 0.25;
+        f.mesh.position.x = Math.cos(f.ang) * f.rad;
+        f.mesh.position.z = Math.sin(f.ang) * f.rad;
+        f.mesh.position.y = f.baseY + Math.floor(camY / 8) * 6 + Math.sin(elapsed * 1.4 + f.phase) * 0.35;
+        f.mesh.rotation.x += dt * 0.45;
+        f.mesh.rotation.y += dt * 0.65;
+      }
+
+      if (gs.mode === 'playing' && gs.active) {
+        const act = gs.active;
+        const top = gs.stack[gs.stack.length - 1];
+        if (act.axis === 'x') {
+          act.x += act.dir * act.speed * dt;
+          if (act.x > top.x + SWING_LIMIT) { act.x = top.x + SWING_LIMIT; act.dir = -1; }
+          if (act.x < top.x - SWING_LIMIT) { act.x = top.x - SWING_LIMIT; act.dir = 1; }
+        } else {
+          act.z += act.dir * act.speed * dt;
+          if (act.z > top.z + SWING_LIMIT) { act.z = top.z + SWING_LIMIT; act.dir = -1; }
+          if (act.z < top.z - SWING_LIMIT) { act.z = top.z - SWING_LIMIT; act.dir = 1; }
+        }
+        act.mesh.position.set(act.x, act.y, act.z);
+
+        const absDelta = Math.abs(act.axis === 'x' ? (act.x - top.x) : (act.z - top.z));
+        const inZone = absDelta <= act.safeRadius;
+        const inPerfect = absDelta <= PERFECT_TOL;
+        guideOuterMat.opacity = inPerfect ? 0.95 : (inZone ? 0.72 : 0.34);
+        guideInnerMat.opacity = inPerfect ? 1.0 : 0.45;
+      }
+
+      for (const s of gs.stack) {
+        if (s.pop > 0) {
+          s.pop = Math.max(0, s.pop - dt * 6);
+          const squash = 1 + Math.sin(s.pop * Math.PI) * 0.07;
+          s.mesh.scale.set(squash, 1 - Math.sin(s.pop * Math.PI) * 0.14, squash);
+        } else if (s.mesh.scale.x !== 1) {
+          s.mesh.scale.set(1, 1, 1);
+        }
+        if (s.wobble > 0) {
+          s.wobble = Math.max(0, s.wobble - dt * 1.9);
+          const tilt = Math.sin(s.wobble * Math.PI * 3.5) * s.wobble * 0.14 * (s.wobbleDir || 1);
+          if (s.wobbleAxis === 'z') s.mesh.rotation.z = tilt;
+          else s.mesh.rotation.x = tilt;
+          if (s.wobble === 0) { s.mesh.rotation.x = 0; s.mesh.rotation.z = 0; }
+        }
+      }
+
+      for (let i = gs.fallen.length - 1; i >= 0; i--) {
+        const sc = gs.fallen[i];
+        sc.vy -= 14.5 * dt;
+        sc.x += sc.vx * dt;
+        sc.y += sc.vy * dt;
+        sc.z += sc.vz * dt;
+        sc.rx += sc.vrx * dt;
+        sc.ry += sc.vry * dt;
+        sc.rz += sc.vrz * dt;
+        sc.life -= dt;
+        sc.mesh.position.set(sc.x, sc.y, sc.z);
+        sc.mesh.rotation.set(sc.rx, sc.ry, sc.rz);
+        if (sc.life <= 0 || sc.y < -14) {
+          disposeMesh(sc.mesh, true);
+          gs.fallen.splice(i, 1);
+        }
+      }
+
+      for (let i = gs.particles.length - 1; i >= 0; i--) {
+        const p = gs.particles[i];
+        p.vy -= 9.5 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.z += p.vz * dt;
+        p.rx += dt * 7;
+        p.ry += dt * 5;
+        p.life -= dt;
+        p.mesh.position.set(p.x, p.y, p.z);
+        p.mesh.rotation.set(p.rx, p.ry, 0);
+        p.mesh.material.opacity = Math.max(0, p.life / p.maxLife);
+        if (p.life <= 0) {
+          disposeMesh(p.mesh, true);
+          gs.particles.splice(i, 1);
+        }
+      }
+
+      for (let i = gs.rings.length - 1; i >= 0; i--) {
+        const rg = gs.rings[i];
+        rg.life -= dt;
+        rg.scale += dt * 4.8;
+        rg.mesh.scale.set(rg.scale, rg.scale, 1);
+        rg.mesh.material.opacity = Math.max(0, rg.life / rg.maxLife);
+        if (rg.life <= 0) {
+          disposeMesh(rg.mesh, true);
+          gs.rings.splice(i, 1);
+        }
+      }
+
+      if (gs.mode === 'playing') {
+        const lerpF = Math.min(1, dt * 4.2);
+        camera.position.lerp(gs.camGoalPos, lerpF);
+        controls.target.lerp(gs.camGoalTarget, lerpF);
+        if (gs.shake > 0) {
+          gs.shake = Math.max(0, gs.shake - dt);
+          camera.position.x += (Math.random() - 0.5) * gs.shake * 0.6;
+          camera.position.y += (Math.random() - 0.5) * gs.shake * 0.6;
+        }
+        camera.lookAt(controls.target);
+      } else if (gs.mode === 'idle') {
+        const ang = elapsed * 0.35;
+        camera.position.set(Math.cos(ang) * 7.8, 4.7, Math.sin(ang) * 7.8);
+        controls.target.set(0, 0.85, 0);
+        controls.update();
+      } else {
+        controls.update();
+      }
+
+      keyLight.position.set(8, controls.target.y + 14, 10);
+      keyLight.target.position.copy(controls.target);
+      rimLight.position.set(-5.5, controls.target.y + 2.2, -5.5);
+      accentLight.position.set(5.5, controls.target.y + 1.4, -4.5);
+
+      renderer.render(scene, camera);
+    });
+
+    refreshStickers();
+    buildIdlePreviewTower();
+    handleResize();
+    syncHUD();
+
+    window.zcStack3D = {
+      start,
+      toggleMute,
+      pickPrize,
+      claimPrize,
+      enterInspect,
+      exitInspect,
+      refreshStickers
+    };
+  })();
+  </script>
+
 </body>
 </html>
