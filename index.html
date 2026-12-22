@@ -382,108 +382,170 @@
     .view-panel.is-view-hidden { display: none !important; }
 
     /* =====================================================================
-       ASYMMETRIC SPLIT HERO + EDITABLE PROMO SLOT
+       FULL-BLEED DIMMED PHOTOGRAPHIC HERO + TRANSPARENT HEADER OVERLAY
        ===================================================================== */
+    body.is-hero-top .ml-header {
+      background: linear-gradient(180deg, rgba(7, 11, 20, 0.72) 0%, rgba(7, 11, 20, 0.28) 72%, rgba(7, 11, 20, 0) 100%);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom-color: transparent;
+      box-shadow: none;
+      color: #ffffff;
+    }
+    body.is-hero-top .brand-circle::after {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 50%, rgba(7, 11, 20, 0.72) 50%);
+    }
+    body.is-hero-top .brand-name { color: #ffffff; }
+    body.is-hero-top .ml-search input {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+    body.is-hero-top .ml-search input::placeholder { color: rgba(241, 245, 249, 0.74); }
+    body.is-hero-top .ml-search input:focus {
+      background: rgba(7, 11, 20, 0.72);
+      border-color: rgba(255, 255, 255, 0.52);
+    }
+    body.is-hero-top .ml-search-ico { color: rgba(241, 245, 249, 0.78); }
+    body.is-hero-top .header-desktop-links a,
+    body.is-hero-top .header-desktop-links button { color: rgba(241, 245, 249, 0.88); }
+    body.is-hero-top .header-desktop-links a:hover,
+    body.is-hero-top .header-desktop-links button:hover,
+    body.is-hero-top .header-desktop-links a.is-nav-active,
+    body.is-hero-top .header-desktop-links button.is-nav-active { color: #ffffff; }
+    body.is-hero-top .header-desktop-links a.is-nav-active::after,
+    body.is-hero-top .header-desktop-links button.is-nav-active::after { background: #ffffff; }
+    body.is-hero-top .nav-arcade-link { color: #ffffff !important; }
+    body.is-hero-top .header-icon-btn,
+    body.is-hero-top .header-cart-btn {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+    body.is-hero-top .header-icon-btn:hover,
+    body.is-hero-top .header-cart-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.44);
+      color: #ffffff;
+    }
+    body.is-hero-top .ml-location-row { color: rgba(226, 232, 240, 0.88); }
+    body.is-hero-top .ml-loc-ship { color: #dbeafe; }
+    body.is-hero-top .ml-loc-arcade {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+    body.is-hero-top .ml-loc-arcade:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.48);
+    }
+
     .hero-full {
-      min-height: min(640px, calc(100dvh - var(--header-h, 100px)));
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      margin-top: calc(var(--header-h, 104px) * -1);
+      min-height: min(760px, 100dvh);
       display: flex;
       align-items: center;
-      padding: 36px 0 44px;
-      background: var(--color-bg-page);
-      border-bottom: 1px solid var(--color-border-subtle);
+      justify-content: center;
+      padding: calc(var(--header-h, 104px) + 40px) 0 64px;
+      background-color: var(--tech-obsidian);
+      color: #ffffff;
     }
-    .hero-split {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
-      gap: 40px;
-      align-items: center;
+    .hero-bg-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+      filter: brightness(0.68) contrast(1.06) saturate(1.06);
+      transform: scale(1.02);
+      will-change: transform;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 50%, rgba(7, 11, 20, 0.56) 0%, rgba(7, 11, 20, 0.34) 58%, rgba(7, 11, 20, 0.74) 100%),
+        linear-gradient(180deg, rgba(7, 11, 20, 0.46) 0%, rgba(7, 11, 20, 0.14) 36%, rgba(7, 11, 20, 0.66) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
     }
     .hero-copy {
+      max-width: 780px;
+      margin-inline: auto;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      gap: 16px;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      will-change: transform, opacity, filter;
     }
     .hero-title {
-      font-size: clamp(2.25rem, 4.4vw, 3.75rem);
-      line-height: 1.02;
-      letter-spacing: -0.03em;
-      color: var(--color-text-primary);
-      max-width: 14ch;
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 6.2vw, 4.75rem);
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+      max-width: 15ch;
       text-wrap: balance;
-    }
-    .hero-sub {
-      font-size: 1rem;
-      line-height: 1.5;
-      color: var(--color-text-secondary);
-      max-width: 46ch;
+      text-shadow: 0 4px 28px rgba(7, 11, 20, 0.62);
     }
     .hero-promo-slot {
-      width: 100%;
-      max-width: 460px;
-      background: var(--color-bg-surface);
-      border: 1px solid var(--color-border-subtle);
-      border-left: 3px solid var(--color-accent-solid);
-      border-radius: var(--radius-card);
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      box-shadow: var(--shadow-card);
-    }
-    .hero-promo-kicker {
-      font-size: 0.75rem;
+      font-size: clamp(1.0625rem, 2vw, 1.4375rem);
+      font-style: italic;
       font-weight: 500;
-      color: var(--color-accent-text);
+      line-height: 1.32;
+      color: #dbeafe;
+      max-width: 44ch;
+      text-shadow: 0 2px 18px rgba(7, 11, 20, 0.66);
     }
     .hero-promo-title {
-      font-family: var(--font-display);
-      font-size: 1.0625rem;
       font-weight: 600;
-      color: var(--color-text-primary);
-      line-height: 1.25;
+      color: #ffffff;
     }
     .hero-promo-desc {
-      font-size: var(--text-sm);
-      color: var(--color-text-secondary);
-      line-height: 1.4;
+      color: #dbeafe;
+    }
+    .hero-sub {
+      font-size: clamp(0.95rem, 1.35vw, 1.0625rem);
+      line-height: 1.55;
+      color: rgba(241, 245, 249, 0.94);
+      max-width: 48ch;
+      text-shadow: 0 2px 16px rgba(7, 11, 20, 0.68);
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
       gap: 12px;
-      margin-top: 4px;
+      margin-top: 8px;
     }
-    .hero-cta-btn,
-    .hero-sec-btn {
-      padding: 12px 24px;
-      font-size: 0.9375rem;
+    .hero-cta-btn {
+      padding: 15px 40px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      box-shadow: 0 12px 30px rgba(7, 11, 20, 0.42);
     }
-    .hero-stage { width: 100%; }
-    .hero-gallery {
-      display: grid;
-      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
-      gap: 12px;
-      align-items: stretch;
+    .hero-cta-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 36px rgba(7, 11, 20, 0.5);
     }
-    .hero-gallery-side {
-      display: grid;
-      grid-template-rows: 1fr 1fr;
-      gap: 12px;
-    }
-    .hero-gallery-item {
-      margin: 0;
-      border-radius: var(--radius-card);
-      overflow: hidden;
-      background: var(--color-bg-surface);
-      border: 1px solid var(--color-border-subtle);
-      box-shadow: var(--shadow-card);
-    }
-    .hero-gallery-item--main { aspect-ratio: 4 / 5; }
-    .hero-gallery-item--sub { aspect-ratio: 5 / 4; height: 100%; }
-    .hero-gallery-item img { width: 100%; height: 100%; object-fit: cover; }
 
     /* =====================================================================
        PACK PROGRESS + WARRANTY + PERSONALIZADOS ENTRY
@@ -1870,7 +1932,7 @@
     .hero-admin-box-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
     .hero-admin-box-head strong { font-size: 0.875rem; }
     .hero-admin-box-head span { font-size: 0.75rem; color: var(--color-text-secondary); }
-    .hero-admin-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .hero-admin-slots { display: grid; grid-template-columns: minmax(0, 280px); gap: 12px; }
     .hero-slot-card { background: var(--color-bg-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-card); padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
     .hero-slot-thumb { width: 100%; aspect-ratio: 4 / 5; max-height: 116px; border-radius: var(--radius-control); object-fit: cover; background: var(--color-bg-page); border: 1px solid var(--color-border-subtle); }
     .hero-slot-label { font-size: 0.75rem; font-weight: 500; color: var(--color-text-primary); }
@@ -1935,14 +1997,14 @@
 
     @media (max-width: 1059px) {
       .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .hero-split { gap: 28px; }
     }
 
     @media (max-width: 959px) {
       .header-desktop-links, .header-desktop-only { display: none !important; }
-      .hero-full { min-height: auto; padding: 24px 0 32px; }
-      .hero-split { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-      .hero-promo-slot { max-width: none; }
+      .hero-full {
+        min-height: calc(100dvh - var(--bottom-nav-h));
+        padding: calc(var(--header-h, 96px) + 28px) 0 48px;
+      }
       .custom-types-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .steps-grid { grid-template-columns: 1fr; }
       .b2b-card, .studio-card, .quickview-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1957,12 +2019,16 @@
       .container { width: calc(100% - 24px); }
       .brand-name { display: none; }
       .ml-loc-ship { display: none; }
-      .hero-full { padding: 20px 0 28px; }
-      .hero-title { font-size: clamp(1.875rem, 9vw, 2.5rem); }
-      .hero-actions { width: 100%; }
-      .hero-actions .btn { flex: 1; }
-      .hero-gallery { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr); gap: 8px; }
-      .hero-gallery-side { gap: 8px; }
+      .hero-full {
+        min-height: calc(100dvh - var(--bottom-nav-h));
+        padding: calc(var(--header-h, 92px) + 20px) 0 40px;
+      }
+      .hero-bg-img { object-position: center 48%; }
+      .hero-copy { gap: 14px; padding-inline: 4px; }
+      .hero-title { font-size: clamp(2.05rem, 9.2vw, 2.8rem); max-width: 14ch; }
+      .hero-promo-slot { font-size: 1rem; }
+      .hero-sub { font-size: 0.9375rem; }
+      .hero-cta-btn { width: min(260px, 100%); padding: 14px 28px; }
       .hero-admin-slots { grid-template-columns: 1fr; }
       .custom-types-grid { grid-template-columns: 1fr; gap: 12px; }
       .custom-type-card { flex-direction: row; align-items: stretch; }
@@ -2036,14 +2102,14 @@
 
     /* Frosted Tech Sticky Header + Laser Scroll Progress Beam */
     .ml-header {
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(10, 16, 32, 0.09);
-      transition: box-shadow 220ms var(--ease-tech), background-color 220ms var(--ease-tech);
+      transition: box-shadow 220ms var(--ease-tech), background-color 220ms var(--ease-tech), border-color 220ms var(--ease-tech), color 220ms var(--ease-tech);
     }
     .ml-header.is-scrolled {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       box-shadow: 0 8px 28px rgba(10, 16, 32, 0.06);
     }
     .scroll-progress-track {
@@ -2063,44 +2129,6 @@
       transform: scaleX(0);
       transform-origin: left center;
       will-change: transform;
-    }
-
-    /* Subtle Tech Precision Grid on Hero */
-    .hero-full {
-      position: relative;
-      overflow: hidden;
-      background-color: var(--color-bg-page);
-      background-image:
-        radial-gradient(60% 70% at 86% 18%, rgba(8, 82, 219, 0.09) 0%, transparent 65%),
-        radial-gradient(45% 55% at 14% 88%, rgba(6, 182, 212, 0.08) 0%, transparent 68%),
-        linear-gradient(rgba(10, 16, 32, 0.032) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(10, 16, 32, 0.032) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-    }
-    .hero-copy,
-    .hero-gallery-item--main,
-    .hero-gallery-side {
-      will-change: transform, opacity, filter;
-    }
-    .hero-gallery-item {
-      position: relative;
-      transition: transform 320ms var(--ease-tech), box-shadow 320ms var(--ease-tech), border-color 240ms var(--ease-tech);
-    }
-    .hero-gallery-item:hover {
-      border-color: rgba(8, 82, 219, 0.34);
-      box-shadow: 0 14px 32px rgba(10, 16, 32, 0.12);
-    }
-    .hero-promo-slot {
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(8, 82, 219, 0.16);
-      border-left: 3px solid var(--color-accent-solid);
-    }
-    .hero-promo-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.02em;
     }
 
     /* Pack Banner Upgrade */
@@ -2459,11 +2487,11 @@
         filter: none !important;
         transform: none !important;
       }
-      .hero-copy, .hero-gallery-item--main, .hero-gallery-side {
+      .hero-copy, .hero-bg-img {
         transform: none !important;
-        filter: none !important;
         opacity: 1 !important;
       }
+      .hero-copy { filter: none !important; }
       .pack-reel-section { height: auto; }
       .pack-reel-sticky { position: relative; top: auto; height: auto; min-height: 0; padding: 24px 0; }
     }
@@ -3383,6 +3411,337 @@
       }
     }
 
+    /* =====================================================================
+       SOBER MOTION DESIGN SYSTEM (@motion-design)
+       Archetype: Premium Paper/Vinyl Tactility · 3 Layers (Primary/Secondary/Ambient)
+       ===================================================================== */
+    :root {
+      --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+      --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+      --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+      --dur-quick: 160ms;
+      --dur-med: 320ms;
+      --dur-slow: 560ms;
+    }
+
+    /* 1. Multi-Tab View Transition (340ms directional settle) */
+    .view-panel.is-view-entering {
+      animation: zcViewEnter 360ms var(--ease-enter) both;
+    }
+    @keyframes zcViewEnter {
+      from { opacity: 0; transform: translate3d(0, 12px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* 2. Hero Ambient Drift + Choreographed 4-Step Entrance */
+    .hero-bg-stage {
+      animation: zcHeroDrift 24s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    @keyframes zcHeroDrift {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.035) translate3d(-0.8%, -0.5%, 0); }
+      100% { transform: scale(1.055) translate3d(0.7%, 0.4%, 0); }
+    }
+    .hero-copy.is-hero-enter > * {
+      animation: zcHeroRise var(--dur-slow) var(--ease-enter) both;
+    }
+    .hero-copy.is-hero-enter > :nth-child(1) { animation-delay: 20ms; }
+    .hero-copy.is-hero-enter > :nth-child(2) { animation-delay: 100ms; }
+    .hero-copy.is-hero-enter > :nth-child(3) { animation-delay: 170ms; }
+    .hero-copy.is-hero-enter > :nth-child(4) { animation-delay: 240ms; }
+    @keyframes zcHeroRise {
+      from { opacity: 0; transform: translate3d(0, 16px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Restrained Hover Sheen on Primary Hero CTA */
+    .hero-cta-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--dur-quick) var(--ease-paper), background-color var(--dur-quick) var(--ease-standard), box-shadow var(--dur-med) var(--ease-paper);
+    }
+    .hero-cta-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 28%, rgba(255, 255, 255, 0.24) 50%, transparent 72%);
+      transform: translateX(-115%);
+      transition: transform 520ms var(--ease-paper);
+      pointer-events: none;
+    }
+    .hero-cta-btn:hover::after {
+      transform: translateX(115%);
+    }
+
+    /* 3. Tactile Paper-Tilt & Sticker Lift on Catalog / Showcase Cards (Fine Pointer) */
+    .ml-card, .h-card {
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, var(--lift, 0px), 0);
+      transition:
+        transform 240ms var(--ease-paper),
+        border-color var(--dur-quick) var(--ease-standard),
+        box-shadow 260ms var(--ease-paper),
+        background-color var(--dur-quick) var(--ease-standard);
+    }
+    .ml-card:hover, .h-card:hover {
+      --lift: -4px;
+      border-color: rgba(8, 82, 219, 0.28);
+      box-shadow: 0 14px 30px rgba(10, 16, 32, 0.1);
+    }
+    .ml-card-media img, .h-card-media img {
+      transition: transform 320ms var(--ease-paper), filter 320ms var(--ease-paper);
+    }
+    .ml-card:hover .ml-card-media img,
+    .h-card:hover .h-card-media img {
+      transform: translate3d(0, -3px, 0) scale(1.055);
+      filter: drop-shadow(0 10px 18px rgba(10, 16, 32, 0.16));
+    }
+
+    /* Filter / Tab Staggered Micro-Cascade (< 260ms total budget) */
+    .zc-cascade-in {
+      animation: zcCardCascade 340ms var(--ease-enter) var(--zc-d, 0ms) both;
+    }
+    @keyframes zcCardCascade {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Tactile Add-to-Cart Button Feedback + Flying Sticker Arc */
+    .card-add-btn.is-confirmed {
+      animation: zcBtnConfirm 300ms var(--ease-paper);
+    }
+    @keyframes zcBtnConfirm {
+      0% { transform: scale(0.96); }
+      45% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    .zc-cart-bump {
+      animation: zcCartBump 340ms var(--ease-paper);
+    }
+    @keyframes zcCartBump {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.08); }
+      70% { transform: scale(0.98); }
+      100% { transform: scale(1); }
+    }
+    .zc-fly-sticker {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 52px;
+      height: 52px;
+      padding: 4px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid rgba(8, 82, 219, 0.28);
+      box-shadow: 0 12px 26px rgba(10, 16, 32, 0.22);
+      pointer-events: none;
+      z-index: 140;
+      will-change: transform, opacity;
+      display: grid;
+      place-items: center;
+    }
+    .zc-fly-sticker img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Pack Progress Bar Unlock Shimmer */
+    .promo-strip {
+      position: relative;
+      overflow: hidden;
+      transition: background-color 280ms var(--ease-paper), border-color 280ms var(--ease-paper), box-shadow 280ms var(--ease-paper);
+    }
+    .promo-strip.is-just-unlocked::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 25%, rgba(27, 107, 58, 0.14) 50%, transparent 75%);
+      transform: translateX(-100%);
+      animation: zcUnlockSweep 680ms var(--ease-paper) forwards;
+      pointer-events: none;
+    }
+    @keyframes zcUnlockSweep {
+      to { transform: translateX(100%); }
+    }
+
+    /* 4. Custom Type Cards & Process Steps Motion */
+    .custom-type-card {
+      transition: transform 240ms var(--ease-paper), border-color var(--dur-quick) var(--ease-standard), box-shadow 260ms var(--ease-paper);
+    }
+    .custom-type-card:hover {
+      transform: translateY(-3px);
+    }
+    .custom-type-media svg {
+      transition: transform 320ms var(--ease-paper);
+    }
+    .custom-type-card:hover .custom-type-media svg {
+      transform: scale(1.05) translateY(-2px);
+    }
+    .step-card {
+      transition: transform 240ms var(--ease-paper), border-color var(--dur-quick) var(--ease-standard), box-shadow 240ms var(--ease-paper);
+    }
+    .step-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--color-accent-border);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Live Scale Comparator Smooth Morph + Number Tick */
+    .scale-sticker-rect {
+      transition: width 260ms var(--ease-paper), height 260ms var(--ease-paper), transform 260ms var(--ease-paper);
+    }
+    .zc-num-tick {
+      display: inline-block;
+      animation: zcNumTick 220ms var(--ease-paper);
+    }
+    @keyframes zcNumTick {
+      0% { opacity: 0.55; transform: translateY(3px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 5. B2B Card Scroll-Driven Depth & Staggered Value List */
+    .b2b-card {
+      background-position: var(--b2b-gx, 92%) var(--b2b-gy, 14%);
+      transition: box-shadow 300ms var(--ease-paper), border-color 240ms var(--ease-standard);
+    }
+    .b2b-list li {
+      transition: opacity 420ms var(--ease-enter), transform 420ms var(--ease-enter), padding-left 180ms var(--ease-paper);
+    }
+    .b2b-list li:hover {
+      padding-left: 6px;
+    }
+    .sc-motion-on .b2b-card:not([data-sc-reveal="in"]) .b2b-list li {
+      opacity: 0;
+      transform: translate3d(14px, 0, 0);
+    }
+    .sc-motion-on .b2b-card[data-sc-reveal="in"] .b2b-list li {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .sc-motion-on .b2b-card[data-sc-reveal="in"] .b2b-list li:nth-child(1) { transition-delay: 80ms; }
+    .sc-motion-on .b2b-card[data-sc-reveal="in"] .b2b-list li:nth-child(2) { transition-delay: 145ms; }
+    .sc-motion-on .b2b-card[data-sc-reveal="in"] .b2b-list li:nth-child(3) { transition-delay: 210ms; }
+    .sc-motion-on .b2b-card[data-sc-reveal="in"] .b2b-list li:nth-child(4) { transition-delay: 275ms; }
+
+    /* 6. Sober Continuous Client Logo Marquee (Edge-faded, pauses on hover) */
+    .clients-marquee-wrap {
+      position: relative;
+      overflow: hidden;
+      padding: 18px 0;
+      border-top: 1px solid var(--color-border-subtle);
+      border-bottom: 1px solid var(--color-border-subtle);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+    .clients-marquee-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      animation: zcClientsMarquee 32s linear infinite;
+      will-change: transform;
+    }
+    .clients-marquee-wrap:hover .clients-marquee-track,
+    .clients-marquee-wrap:focus-within .clients-marquee-track {
+      animation-play-state: paused;
+    }
+    .clients-marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      padding-right: 36px;
+      flex-shrink: 0;
+    }
+    .clients-marquee-track .client-logo-item {
+      padding: 6px 10px;
+      opacity: 0.78;
+      filter: saturate(0.85);
+      transition: opacity var(--dur-quick) var(--ease-standard), transform 220ms var(--ease-paper), filter var(--dur-quick) var(--ease-standard);
+    }
+    .clients-marquee-track .client-logo-item:hover {
+      opacity: 1;
+      filter: saturate(1);
+      transform: translateY(-2px);
+    }
+    @keyframes zcClientsMarquee {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* 7. Smooth FAQ Accordion Reveal */
+    .faq-item summary {
+      transition: color var(--dur-quick) var(--ease-standard);
+    }
+    .faq-item summary:hover {
+      color: var(--color-accent-text);
+    }
+    .faq-item[open] .faq-answer {
+      animation: zcFaqOpen 260ms var(--ease-enter) both;
+    }
+    @keyframes zcFaqOpen {
+      from { opacity: 0; transform: translate3d(0, -6px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* 8. Refined Segmented Pill & Category Tile Tactility */
+    .cat-tile:active, .seg-item:active {
+      transform: scale(0.97);
+    }
+    .h-shelf-link svg {
+      transition: transform 180ms var(--ease-paper);
+    }
+    .h-shelf-link:hover svg {
+      transform: translateX(3px);
+    }
+    .custom-back-link svg, .pack-back-btn svg {
+      transition: transform 180ms var(--ease-paper);
+    }
+    .custom-back-link:hover svg, .pack-back-btn:hover svg {
+      transform: translateX(-3px);
+    }
+
+    /* Reduced Motion Accessibility Guarantee */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg-stage,
+      .hero-copy.is-hero-enter > *,
+      .zc-cascade-in,
+      .view-panel.is-view-entering,
+      .clients-marquee-track,
+      .faq-item[open] .faq-answer,
+      .promo-strip.is-just-unlocked::after,
+      .zc-num-tick,
+      .zc-cart-bump {
+        animation: none !important;
+      }
+      .clients-marquee-wrap {
+        mask-image: none;
+        -webkit-mask-image: none;
+      }
+      .clients-marquee-track {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .clients-marquee-group--dup {
+        display: none !important;
+      }
+      .clients-marquee-group {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+        padding-right: 0;
+      }
+      .ml-card, .h-card {
+        transform: none !important;
+      }
+      .sc-motion-on .b2b-card .b2b-list li {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
   </style>
   <script type="importmap">
   {
@@ -3455,31 +3814,24 @@
   <!-- ==================== PESTAÑA 1: INICIO / TIENDA ==================== -->
   <div class="view-panel" id="viewHome">
 
-  <!-- Asymmetric Split Hero + Editable Promotions Slot -->
+  <!-- Full-Bleed Dimmed Photographic Hero -->
   <section class="hero-full" id="hero" aria-label="Portada ZC Vinilos">
-    <div class="container">
-      <div class="hero-split">
-        <div class="hero-copy">
-          <h1 class="hero-title" id="heroTitleText">Stickers que se bancan todo</h1>
-          <p class="hero-sub" id="heroSubText">Clásicos y holográficos resistentes al agua y al sol, con garantía de 6 meses y envíos a todo el país</p>
+    <div class="hero-bg-stage" id="heroVisualStage" aria-hidden="true">
+      <img class="hero-bg-img" id="heroBgImg" src="" alt="Stickers clásicos y holográficos de ZC Vinilos" />
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
 
-          <div class="hero-promo-slot" id="heroPromoSlot" aria-label="Promoción vigente">
-            <span class="hero-promo-kicker">Promoción vigente</span>
-            <div class="hero-promo-title" id="heroPromoTitle">Promo Pack 15% OFF</div>
-            <div class="hero-promo-desc" id="heroPromoDesc">Llevando 5 stickers sueltos o más, se aplica automático en tu carrito</div>
-          </div>
-
-          <div class="hero-actions">
-            <button type="button" class="btn btn-primary hero-cta-btn" data-action="scroll-vitrina">
-              <span>Ver stickers</span>
-            </button>
-            <button type="button" class="btn btn-outline hero-sec-btn" data-action="go-custom">
-              <span>Personalizados</span>
-            </button>
-          </div>
+    <div class="container hero-content">
+      <div class="hero-copy">
+        <h1 class="hero-title" id="heroTitleText">Stickers que se bancan todo</h1>
+        <p class="hero-promo-slot" id="heroPromoSlot">
+          <span class="hero-promo-title" id="heroPromoTitle">Promo Pack 15% OFF</span>
+          <span class="hero-promo-desc" id="heroPromoDesc">llevando 5 stickers sueltos o más.</span>
+        </p>
+        <p class="hero-sub" id="heroSubText">Clásicos y holográficos resistentes al agua y al sol, con garantía de 6 meses y envíos a todo el país.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary hero-cta-btn" data-action="scroll-vitrina">Ver stickers</button>
         </div>
-
-        <div class="hero-stage" id="heroVisualStage"></div>
       </div>
     </div>
   </section>
@@ -3616,7 +3968,7 @@
         <h2 class="clients-band-title">Negocios que confían en ZC Vinilos</h2>
         <span class="clients-band-sub">Punta Alta, Bahía Blanca y la región</span>
       </div>
-      <div class="clients-static-grid" id="clientsGrid" data-sc-reveal></div>
+      <div class="clients-marquee-wrap" id="clientsGrid" data-sc-reveal></div>
     </div>
   </section>
 
@@ -3624,7 +3976,7 @@
   <section class="section section--tight-top" id="faq">
     <div class="container">
       <div class="section-head"><h2>Preguntas frecuentes</h2></div>
-      <div class="faq-list">
+      <div class="faq-list" data-sc-reveal>
         <details class="faq-item">
           <summary>¿Cómo funciona la Garantía ZC de 6 meses?<span class="faq-plus"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
           <div class="faq-answer">Si un sticker se despega, se destiñe por sol/agua o tiene un detalle de corte dentro de los primeros 6 meses, nos mandás una foto por WhatsApp y te lo reimprimimos sin cargo.</div>
@@ -4294,8 +4646,8 @@
           </div>
           <div class="hero-admin-box">
             <div class="hero-admin-box-head">
-              <strong>Fotos reales de portada (3 espacios)</strong>
-              <span>Subí fotos desde acá o guardá hero-izq.jpg, hero-centro.jpg y hero-der.jpg en la carpeta</span>
+              <strong>Foto de fondo de portada</strong>
+              <span>Subí tu foto desde acá o guardá hero-fondo.jpg junto a index.html</span>
             </div>
             <div class="hero-admin-slots" id="adminHeroSlots"></div>
           </div>
@@ -4658,8 +5010,14 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       const loose = state.cart.filter(i => i.kind === 'catalog').reduce((a, b) => a + b.qty, 0);
       const unlocked = pctDisc > 0 && loose >= minQty;
       const banner = $('#packBanner');
+      const wasUnlocked = banner.classList.contains('unlocked');
       banner.classList.toggle('hidden', pctDisc <= 0);
       banner.classList.toggle('unlocked', unlocked);
+      if (unlocked && !wasUnlocked) {
+        banner.classList.remove('is-just-unlocked');
+        void banner.offsetWidth;
+        banner.classList.add('is-just-unlocked');
+      }
       $('#packBannerFill').style.transform = `scaleX(${Math.min(1, loose / minQty).toFixed(4)})`;
 
       if (unlocked) {
@@ -4787,7 +5145,14 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         cart: $('#viewCart')
       };
       Object.entries(viewMap).forEach(([k, el]) => {
-        if (el) el.classList.toggle('is-view-hidden', k !== targetView);
+        if (!el) return;
+        const isTarget = k === targetView;
+        el.classList.toggle('is-view-hidden', !isTarget);
+        if (isTarget && changed) {
+          el.classList.remove('is-view-entering');
+          void el.offsetWidth;
+          el.classList.add('is-view-entering');
+        }
       });
       document.body.classList.toggle('view-custom', targetView === 'custom');
       document.body.classList.toggle('view-game', targetView === 'game');
@@ -4806,6 +5171,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       }
 
       syncHeaderHeight();
+      syncHeroTopHeader();
 
       if (targetView === 'custom') {
         renderCustomTypeCards();
@@ -4855,20 +5221,27 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4e632f"/><stop offset="52%" stop-color="#334625"/><stop offset="100%" stop-color="#5c4631"/></linearGradient><radialGradient id="sun2" cx="24%" cy="16%" r="50%"><stop offset="0%" stop-color="#ffea9f" stop-opacity="0.72"/><stop offset="100%" stop-color="#ffea9f" stop-opacity="0"/></radialGradient><linearGradient id="lap" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient><linearGradient id="hol" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0852db"/><stop offset="50%" stop-color="#b3157c"/><stop offset="100%" stop-color="#197276"/></linearGradient></defs><rect width="400" height="500" fill="url(#bg2)"/><rect width="400" height="500" fill="url(#sun2)"/><rect y="330" width="400" height="170" fill="#6b4f35" opacity="0.72"/><g transform="rotate(10 210 315)"><rect x="52" y="210" width="320" height="196" rx="22" fill="url(#lap)"/><rect x="116" y="246" width="114" height="114" rx="26" fill="#ffffff" transform="rotate(-8 173 303)"/><rect x="125" y="255" width="96" height="96" rx="20" fill="url(#hol)" transform="rotate(-8 173 303)"/><path d="M173 274 L181 294 L203 298 L181 304 L173 326 L165 304 L143 298 L165 294 Z" fill="#feda45"/><rect x="248" y="238" width="76" height="76" rx="18" fill="#ffffff" transform="rotate(7 286 276)"/><rect x="255" y="245" width="62" height="62" rx="13" fill="#feda45" transform="rotate(7 286 276)"/></g></svg>`
     );
     const HERO_SLOT_META = [
-      { label: 'Izquierda (Termo)', file: 'hero-izq.jpg', fallback: HERO_LEFT_FALLBACK, alt: 'Termo decorado con stickers ZC Vinilos', cls: 'hero-photo-card--left', wrapCls: 'hero-photo-wrap--left', depth: '0.85' },
-      { label: 'Centro (Protagonista)', file: 'hero-centro.jpg', fallback: HERO_CENTER_DEFAULT, alt: 'Mano sosteniendo sticker Coronado de Gloria de ZC Vinilos', cls: 'hero-photo-card--center', wrapCls: 'hero-photo-wrap--center', depth: '1.35' },
-      { label: 'Derecha (Notebook)', file: 'hero-der.jpg', fallback: HERO_RIGHT_FALLBACK, alt: 'Manos pegando sticker holográfico en una notebook', cls: 'hero-photo-card--right', wrapCls: 'hero-photo-wrap--right', depth: '1.05' }
+      { label: 'Foto secundaria 1', file: 'hero-izq.jpg', fallback: HERO_LEFT_FALLBACK, alt: 'Termo decorado con stickers ZC Vinilos' },
+      { label: 'Portada principal (fondo completo)', file: 'hero-fondo.jpg', fallback: HERO_CENTER_DEFAULT, alt: 'Stickers clásicos y holográficos de ZC Vinilos' },
+      { label: 'Foto secundaria 2', file: 'hero-der.jpg', fallback: HERO_RIGHT_FALLBACK, alt: 'Stickers holográficos en notebook' }
     ];
 
     function getHeroSlotSrc(idx, scope) {
-      const meta = HERO_SLOT_META[idx];
+      const meta = HERO_SLOT_META[idx] || HERO_SLOT_META[1];
       if (state.heroBlobs[idx]) return { primary: urlMgr.create(scope, state.heroBlobs[idx]), fallback: meta.fallback };
-      const ext = Array.isArray(window.ZC_HERO_PHOTOS) && typeof window.ZC_HERO_PHOTOS[idx] === 'string' && window.ZC_HERO_PHOTOS[idx].trim()
-        ? window.ZC_HERO_PHOTOS[idx].trim()
-        : (idx === 1 && typeof window.ZC_HERO_IMAGE === 'string' && window.ZC_HERO_IMAGE.trim() ? window.ZC_HERO_IMAGE.trim() : '');
+      const ext = (idx === 1 && typeof window.ZC_HERO_IMAGE === 'string' && window.ZC_HERO_IMAGE.trim())
+        ? window.ZC_HERO_IMAGE.trim()
+        : (Array.isArray(window.ZC_HERO_PHOTOS) && typeof window.ZC_HERO_PHOTOS[idx] === 'string' && window.ZC_HERO_PHOTOS[idx].trim()
+            ? window.ZC_HERO_PHOTOS[idx].trim()
+            : '');
       if (ext) return { primary: ext, fallback: meta.fallback };
-      if (idx === 1) return { primary: HERO_CENTER_DEFAULT, fallback: HERO_CENTER_DEFAULT };
       return { primary: meta.file, fallback: meta.fallback };
+    }
+
+    function syncHeroTopHeader() {
+      const heroVisible = state.activeView === 'home' && !norm(state.search) && !$('#hero')?.classList.contains('hidden');
+      const isOverHero = heroVisible && window.scrollY < 48;
+      document.body.classList.toggle('is-hero-top', isOverHero);
     }
 
     function renderHero() {
@@ -4877,6 +5250,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       const hasSearch = Boolean(norm(state.search));
       if (heroEl) heroEl.classList.toggle('hidden', hasSearch);
       syncHeaderHeight();
+      syncHeroTopHeader();
       if (hasSearch) return;
 
       $('#heroTitleText').textContent = state.cfg.heroTitle || DEFAULT_CFG.heroTitle;
@@ -4893,63 +5267,47 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
           $('#heroPromoTitle').classList.toggle('hidden', !pTitle);
         }
         if ($('#heroPromoDesc')) {
-          $('#heroPromoDesc').textContent = pDesc;
+          $('#heroPromoDesc').textContent = pTitle && pDesc ? ` · ${pDesc}` : pDesc;
           $('#heroPromoDesc').classList.toggle('hidden', !pDesc);
         }
       }
 
-      const stage = $('#heroVisualStage');
-      if (!stage) return;
+      const bgImg = $('#heroBgImg');
+      if (bgImg) {
+        const mainSrc = getHeroSlotSrc(1, 'hero');
+        bgImg.onerror = () => {
+          if (bgImg.src !== mainSrc.fallback) bgImg.src = mainSrc.fallback;
+        };
+        bgImg.src = mainSrc.primary;
+      }
 
-      /* Order: protagonist (idx 1) in primary frame, left (idx 0) and right (idx 2) stacked cleanly */
-      const mainSrc = getHeroSlotSrc(1, 'hero');
-      const topSrc = getHeroSlotSrc(0, 'hero');
-      const botSrc = getHeroSlotSrc(2, 'hero');
-
-      stage.innerHTML = `
-        <div class="hero-gallery">
-          <figure class="hero-gallery-item hero-gallery-item--main">
-            <img src="${esc(mainSrc.primary)}" alt="${esc(HERO_SLOT_META[1].alt)}" data-fallback="${esc(mainSrc.fallback)}" />
-          </figure>
-          <div class="hero-gallery-side">
-            <figure class="hero-gallery-item hero-gallery-item--sub">
-              <img src="${esc(topSrc.primary)}" alt="${esc(HERO_SLOT_META[0].alt)}" data-fallback="${esc(topSrc.fallback)}" />
-            </figure>
-            <figure class="hero-gallery-item hero-gallery-item--sub">
-              <img src="${esc(botSrc.primary)}" alt="${esc(HERO_SLOT_META[2].alt)}" data-fallback="${esc(botSrc.fallback)}" />
-            </figure>
-          </div>
-        </div>
-      `;
-
-      stage.querySelectorAll('img[data-fallback]').forEach(im => {
-        im.addEventListener('error', () => {
-          const fb = im.dataset.fallback;
-          if (fb && im.src !== fb) im.src = fb;
-        }, { once: true });
-      });
-
+      const heroCopy = $('#hero .hero-copy');
+      if (heroCopy && !heroCopy.dataset.entered) {
+        heroCopy.dataset.entered = '1';
+        heroCopy.classList.add('is-hero-enter');
+      }
       syncHeaderHeight();
+      syncHeroTopHeader();
     }
 
     function renderAdminHeroStatus() {
       urlMgr.revoke('adminHero');
       const box = $('#adminHeroSlots');
       if (!box) return;
-      box.innerHTML = HERO_SLOT_META.map((meta, idx) => {
-        const hasCustom = Boolean(state.heroBlobs[idx]);
-        const { primary, fallback } = getHeroSlotSrc(idx, 'adminHero');
-        return `
-          <div class="hero-slot-card">
-            <img class="hero-slot-thumb" src="${esc(primary)}" alt="${esc(meta.label)}" data-fallback="${esc(fallback)}" />
-            <div class="hero-slot-label">${esc(meta.label)}</div>
-            <div class="hero-slot-btns">
-              <button type="button" class="btn btn-outline btn-sm" data-action="trigger-hero-slot" data-slot="${idx}">Subir foto</button>
-              ${hasCustom ? `<button type="button" class="btn btn-outline btn-outline-danger btn-sm" data-action="clear-hero-slot" data-slot="${idx}">Quitar</button>` : ''}
-            </div>
+      const idx = 1;
+      const meta = HERO_SLOT_META[idx];
+      const hasCustom = Boolean(state.heroBlobs[idx]);
+      const { primary, fallback } = getHeroSlotSrc(idx, 'adminHero');
+      box.innerHTML = `
+        <div class="hero-slot-card">
+          <img class="hero-slot-thumb" src="${esc(primary)}" alt="${esc(meta.label)}" data-fallback="${esc(fallback)}" />
+          <div class="hero-slot-label">${esc(meta.label)}</div>
+          <div class="hero-slot-btns">
+            <button type="button" class="btn btn-outline btn-sm" data-action="trigger-hero-slot" data-slot="${idx}">Subir foto</button>
+            ${hasCustom ? `<button type="button" class="btn btn-outline btn-outline-danger btn-sm" data-action="clear-hero-slot" data-slot="${idx}">Quitar</button>` : ''}
           </div>
-        `;
-      }).join('');
+        </div>
+      `;
       box.querySelectorAll('img[data-fallback]').forEach(im => {
         im.addEventListener('error', () => {
           const fb = im.dataset.fallback;
@@ -5097,6 +5455,10 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       const primaryTrack = $('#shelfPrimaryTrack');
       if (primaryList.length) {
         primaryTrack.innerHTML = primaryList.slice(0, 14).map(buildHorizontalCardHTML).join('');
+        $$('.h-card', primaryTrack).forEach((card, idx) => {
+          card.classList.add('zc-cascade-in');
+          card.style.setProperty('--zc-d', `${Math.min(idx, 7) * 28}ms`);
+        });
       } else {
         primaryTrack.innerHTML = `<div class="h-empty-inline">Todavía no hay diseños en esta colección · <button class="text-link" data-action="reset-shelf-filters">Ver destacados</button></div>`;
       }
@@ -5217,6 +5579,10 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
 
       const slice = filtered.slice(0, state.visibleCount);
       $('#catalogGrid').innerHTML = slice.map((p, idx) => buildCardHTML(p, idx)).join('');
+      $$('#catalogGrid .ml-card').forEach((card, idx) => {
+        card.classList.add('zc-cascade-in');
+        card.style.setProperty('--zc-d', `${Math.min(idx, 8) * 26}ms`);
+      });
 
       const rem = filtered.length - slice.length;
       $('#catalogLoadMoreWrap').classList.toggle('hidden', rem <= 0);
@@ -5230,15 +5596,22 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       const items = getLogos();
       const box = $('#clientsGrid');
       if (!box || !items.length) return;
-      box.innerHTML = items.map(lg => {
+      const baseItems = items.length < 6 ? [...items, ...items] : items;
+      const renderGroup = (isDup) => baseItems.map(lg => {
         const name = lg.name || 'Cliente';
         const img = lg.blob ? urlMgr.create('logos', lg.blob) : (lg.src || lg.imgPath || '');
         return `
           <div class="client-logo-item" title="${esc(name)}">
-            <img src="${esc(img)}" alt="${esc(name)}" loading="lazy" />
+            <img src="${esc(img)}" alt="${isDup ? '' : esc(name)}" loading="lazy" />
           </div>
         `;
       }).join('');
+      box.innerHTML = `
+        <div class="clients-marquee-track">
+          <div class="clients-marquee-group">${renderGroup(false)}</div>
+          <div class="clients-marquee-group clients-marquee-group--dup" aria-hidden="true">${renderGroup(true)}</div>
+        </div>
+      `;
     }
 
     /* Quick View Modal (Clean — no background switcher) */
@@ -5531,7 +5904,14 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       }
 
       $('#studioUnitText').textContent = `${has ? s.designs.length + ' diseños · ' : ''}${totalUnits} u. × ${ars(unit)} c/u` + (volPct ? ` (${volPct}% OFF vol.)` : '');
-      $('#studioTotalText').textContent = ars(total);
+      const stTotEl = $('#studioTotalText');
+      const nextStTot = ars(total);
+      if (stTotEl.textContent !== nextStTot) {
+        stTotEl.textContent = nextStTot;
+        stTotEl.classList.remove('zc-num-tick');
+        void stTotEl.offsetWidth;
+        stTotEl.classList.add('zc-num-tick');
+      }
       renderScaleComparator();
 
       $('#designsHead').classList.toggle('hidden', !has);
@@ -5649,7 +6029,14 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       $('#cartPackDiscVal').textContent = '-' + ars(packDisc);
       $('#cartCouponRow').classList.toggle('hidden', !couponDisc);
       $('#cartCouponVal').textContent = '-' + ars(couponDisc);
-      $('#cartTotal').textContent = ars(total);
+      const ctTotEl = $('#cartTotal');
+      const nextCtTot = ars(total);
+      if (ctTotEl.textContent !== nextCtTot) {
+        ctTotEl.textContent = nextCtTot;
+        ctTotEl.classList.remove('zc-num-tick');
+        void ctTotEl.offsetWidth;
+        ctTotEl.classList.add('zc-num-tick');
+      }
       $$('[data-action="set-delivery"]').forEach(el => el.classList.toggle('active', el.dataset.delivery === state.delivery));
       const rewardItem = state.cart.find(it => it.kind === 'reward');
       const minOrd = Math.max(0, Number(state.cfg.arcadeMinOrder) || 0);
@@ -5681,6 +6068,57 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       if (!silent) toast(item.qty > 1 ? `Sumaste ${item.qty} u. al carrito` : 'Sumado al carrito');
     }
 
+    function animateFlyToCart(sourceEl, imgSrc) {
+      if (!sourceEl || !imgSrc || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const desktopCart = $('.header-cart-btn');
+      const mobileCart = $('.bnav-item[data-action="open-cart"]');
+      const targetEl = (desktopCart && desktopCart.offsetParent !== null) ? desktopCart : mobileCart;
+      if (!targetEl) return;
+
+      const card = sourceEl.closest('.ml-card, .h-card');
+      const originEl = card ? (card.querySelector('img') || sourceEl) : sourceEl;
+      const sRect = originEl.getBoundingClientRect();
+      const tRect = targetEl.getBoundingClientRect();
+      if (!sRect.width || !tRect.width) return;
+
+      const flyer = document.createElement('div');
+      flyer.className = 'zc-fly-sticker';
+      flyer.innerHTML = `<img src="${esc(imgSrc)}" alt="" />`;
+      document.body.appendChild(flyer);
+
+      const startX = sRect.left + sRect.width / 2 - 26;
+      const startY = sRect.top + sRect.height / 2 - 26;
+      const endX = tRect.left + tRect.width / 2 - 26;
+      const endY = tRect.top + tRect.height / 2 - 26;
+      const ctrlX = (startX + endX) / 2 + (endX > startX ? -36 : 36);
+      const ctrlY = Math.min(startY, endY) - 72;
+
+      const dur = 420;
+      const t0 = performance.now();
+      const step = (now) => {
+        const raw = Math.min(1, (now - t0) / dur);
+        /* Emphasized decelerate curve */
+        const t = 1 - Math.pow(1 - raw, 3);
+        const inv = 1 - t;
+        const x = inv * inv * startX + 2 * inv * t * ctrlX + t * t * endX;
+        const y = inv * inv * startY + 2 * inv * t * ctrlY + t * t * endY;
+        const scale = 1 - t * 0.64;
+        const rot = (endX >= startX ? 1 : -1) * Math.sin(t * Math.PI) * 14;
+        const op = raw > 0.78 ? Math.max(0, 1 - (raw - 0.78) / 0.22) : 1;
+        flyer.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+        flyer.style.opacity = op.toFixed(3);
+        if (raw < 1) {
+          requestAnimationFrame(step);
+        } else {
+          flyer.remove();
+          targetEl.classList.remove('zc-cart-bump');
+          void targetEl.offsetWidth;
+          targetEl.classList.add('zc-cart-bump');
+        }
+      };
+      requestAnimationFrame(step);
+    }
+
     async function addCatalogProductToCart(p, sz, qty = 1, sourceBtn = null) {
       if (isProductFullySoldOut(p) || (!p.isCombo && isSizeSoldOut(p, sz))) {
         return toast('Esa medida está agotada por el momento');
@@ -5700,6 +6138,12 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       });
       const itemKey = getCartKeyForProduct(p, sz);
       syncCardQtyBadges(itemKey);
+      if (sourceBtn) {
+        sourceBtn.classList.remove('is-confirmed');
+        void sourceBtn.offsetWidth;
+        sourceBtn.classList.add('is-confirmed');
+        animateFlyToCart(sourceBtn, thumb);
+      }
     }
 
     /* Chatbot */
@@ -6567,6 +7011,7 @@ Ahora te paso mis archivos por acá.`);
 
         const hdr = $('#top');
         if (hdr) hdr.classList.toggle('is-scrolled', sy > 12);
+        syncHeroTopHeader();
         const progBar = $('#scrollProgressBar');
         if (progBar) progBar.style.transform = `scaleX(${clamp(sy / docH).toFixed(4)})`;
 
@@ -6580,20 +7025,26 @@ Ahora te paso mis archivos por acá.`);
           const heroH = Math.max(1, hero.offsetHeight);
           const hp = clamp(sy / heroH);
           const copyEl = hero.querySelector('.hero-copy');
-          const mainPic = hero.querySelector('.hero-gallery-item--main');
-          const sideCol = hero.querySelector('.hero-gallery-side');
+          const bgImg = $('#heroBgImg');
 
           if (copyEl) {
-            const blurVal = hp > 0.15 ? ((hp - 0.15) * 6.5) : 0;
-            copyEl.style.transform = `translate3d(0, ${(hp * -28).toFixed(1)}px, 0)`;
-            copyEl.style.opacity = String(clamp(1 - hp * 0.72, 0.25, 1).toFixed(3));
+            const blurVal = hp > 0.18 ? ((hp - 0.18) * 5.5) : 0;
+            copyEl.style.transform = `translate3d(0, ${(hp * -32).toFixed(1)}px, 0)`;
+            copyEl.style.opacity = String(clamp(1 - hp * 0.85, 0.18, 1).toFixed(3));
             copyEl.style.filter = blurVal > 0.1 ? `blur(${blurVal.toFixed(2)}px)` : 'none';
           }
-          if (mainPic) {
-            mainPic.style.transform = `translate3d(0, ${(hp * -20).toFixed(1)}px, 0) scale(${(1 + hp * 0.025).toFixed(3)})`;
+          if (bgImg) {
+            bgImg.style.transform = `translate3d(0, ${(hp * 34).toFixed(1)}px, 0) scale(${(1.02 + hp * 0.07).toFixed(3)})`;
           }
-          if (sideCol) {
-            sideCol.style.transform = `translate3d(0, ${(hp * -42).toFixed(1)}px, 0)`;
+        }
+
+        const b2b = $('#b2bParallaxCard');
+        if (b2b && state.activeView === 'home') {
+          const br = b2b.getBoundingClientRect();
+          if (br.top < window.innerHeight && br.bottom > 0) {
+            const bp = clamp((window.innerHeight - br.top) / (window.innerHeight + br.height));
+            b2b.style.setProperty('--b2b-gx', `${(86 + (bp - 0.5) * 14).toFixed(1)}%`);
+            b2b.style.setProperty('--b2b-gy', `${(18 + (bp - 0.5) * 28).toFixed(1)}%`);
           }
         }
 
@@ -6656,14 +7107,52 @@ Ahora te paso mis archivos por acá.`);
           schedule();
         }, { passive: true });
 
+        let activeTiltCard = null;
+        const resetTilt = () => {
+          if (!activeTiltCard) return;
+          activeTiltCard.style.setProperty('--rx', '0deg');
+          activeTiltCard.style.setProperty('--ry', '0deg');
+          activeTiltCard = null;
+        };
+
         document.addEventListener('pointermove', (e) => {
           if (reduced || !fine || e.pointerType !== 'mouse') return;
-          const media = e.target.closest('.ml-card-media, .h-card-media');
-          if (!media) return;
-          const r = media.getBoundingClientRect();
-          media.style.setProperty('--mx', `${Math.round(((e.clientX - r.left) / r.width) * 100)}%`);
-          media.style.setProperty('--my', `${Math.round(((e.clientY - r.top) / r.height) * 100)}%`);
+
+          /* Subtle counter-motion depth on Hero backdrop */
+          const hero = e.target.closest('#hero');
+          if (hero && state.activeView === 'home' && window.scrollY < hero.offsetHeight) {
+            const hr = hero.getBoundingClientRect();
+            const nx = ((e.clientX - hr.left) / hr.width - 0.5) * 2;
+            const ny = ((e.clientY - hr.top) / hr.height - 0.5) * 2;
+            const bgImg = $('#heroBgImg');
+            if (bgImg) {
+              const hp = clamp(window.scrollY / Math.max(1, hero.offsetHeight));
+              const px = (-nx * 10).toFixed(1);
+              const py = (hp * 34 - ny * 7).toFixed(1);
+              bgImg.style.transform = `translate3d(${px}px, ${py}px, 0) scale(${(1.03 + hp * 0.06).toFixed(3)})`;
+            }
+          }
+
+          /* Tactile paper tilt + specular sheen on product cards */
+          const card = e.target.closest('.ml-card, .h-card');
+          if (card !== activeTiltCard) resetTilt();
+          if (card) {
+            activeTiltCard = card;
+            const cr = card.getBoundingClientRect();
+            const cx = (e.clientX - cr.left) / Math.max(1, cr.width) - 0.5;
+            const cy = (e.clientY - cr.top) / Math.max(1, cr.height) - 0.5;
+            card.style.setProperty('--rx', `${(-cy * 4.2).toFixed(2)}deg`);
+            card.style.setProperty('--ry', `${(cx * 4.6).toFixed(2)}deg`);
+            const media = card.querySelector('.ml-card-media, .h-card-media');
+            if (media) {
+              media.style.setProperty('--mx', `${Math.round((cx + 0.5) * 100)}%`);
+              media.style.setProperty('--my', `${Math.round((cy + 0.5) * 100)}%`);
+            }
+          }
         }, { passive: true });
+
+        document.addEventListener('pointerleave', resetTilt, { passive: true });
+        window.addEventListener('scroll', resetTilt, { passive: true });
 
         observeReveals();
         rebuildPackReel();
