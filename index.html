@@ -2201,40 +2201,30 @@
     }
 
     /* =====================================================================
-       STICKY 3D PACK ASSEMBLY REEL (Spacious Studio Showcase & Ordered HUD)
+       STICKY 3D PACK ASSEMBLY REEL (Light Integrated Full-Stage Studio)
        ===================================================================== */
     .pack-reel-section {
       position: relative;
-      height: 290vh;
-      margin-top: 44px;
-      background:
-        radial-gradient(65% 50% at 32% 48%, rgba(8, 82, 219, 0.16) 0%, transparent 70%),
-        var(--tech-obsidian);
-      color: var(--paper-0);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      height: 265vh;
+      margin-top: 0;
+      background-color: var(--color-bg-page);
+      background-image:
+        radial-gradient(56% 58% at 50% 42%, rgba(8, 82, 219, 0.075) 0%, transparent 68%),
+        linear-gradient(rgba(10, 16, 32, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10, 16, 32, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      color: var(--color-text-primary);
+      border-bottom: 1px solid var(--color-border-subtle);
     }
     .pack-reel-sticky {
       position: sticky;
       top: var(--header-h, 96px);
       height: calc(100dvh - var(--header-h, 96px));
-      min-height: 580px;
+      min-height: 520px;
       overflow: hidden;
       display: flex;
       align-items: stretch;
       isolation: isolate;
-    }
-    .pack-reel-grid-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(ellipse 84% 80% at 45% 50%, #000 30%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 84% 80% at 45% 50%, #000 30%, transparent 100%);
     }
     .pack-reel-glow {
       position: absolute;
@@ -2242,196 +2232,78 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(42% 48% at 34% 50%, rgba(8, 82, 219, 0.3) 0%, transparent 70%),
-        radial-gradient(30% 38% at 64% 34%, rgba(6, 182, 212, 0.16) 0%, transparent 68%);
-      will-change: transform, opacity;
+        radial-gradient(46% 50% at 50% 48%, rgba(8, 82, 219, 0.08) 0%, transparent 72%),
+        radial-gradient(32% 36% at 72% 28%, rgba(6, 182, 212, 0.06) 0%, transparent 68%);
+      will-change: transform;
     }
 
     .pack-reel-shell {
       position: relative;
       z-index: 2;
-      width: min(1320px, 100% - 32px);
+      width: min(1200px, 100% - 32px);
       margin-inline: auto;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 18px 0 18px;
-      gap: 16px;
+      padding: 14px 0 16px;
+      gap: 12px;
       height: 100%;
     }
 
-    /* Top HUD Bar */
+    /* Minimal Top Bar */
     .pack-reel-hud-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .pack-reel-status-wrap {
-      display: inline-flex;
+    .pack-reel-hud-left {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 9px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .pack-reel-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--tech-cyan);
-      box-shadow: 0 0 10px var(--tech-cyan);
-      flex-shrink: 0;
-    }
-    .pack-reel-dot.is-live {
-      background: #22c55e;
-      box-shadow: 0 0 10px rgba(34, 197, 94, 0.85);
+      gap: 12px;
     }
     .pack-reel-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: #dbe6f5;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Main Split: Generous 3D Stage Left + Clean Unified Control Panel Right */
+    /* Full-Width 3D Studio Viewport (Zero Side Clutter) */
     .pack-reel-main {
       flex: 1;
       min-height: 0;
-      display: grid;
-      grid-template-columns: minmax(0, 1.52fr) minmax(320px, 0.82fr);
-      gap: 28px;
+      display: flex;
       align-items: stretch;
     }
 
     .pack-stage-viewport {
       position: relative;
+      flex: 1;
+      width: 100%;
       height: 100%;
-      min-height: 380px;
-      max-height: 620px;
-      border-radius: 20px;
+      min-height: 360px;
+      border-radius: var(--radius-panel);
       background:
-        radial-gradient(62% 58% at 50% 50%, rgba(18, 30, 56, 0.82) 0%, rgba(9, 14, 26, 0.92) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 50px rgba(0, 0, 0, 0.34);
+        radial-gradient(64% 58% at 50% 48%, var(--color-bg-surface) 0%, var(--color-bg-surface-alt) 72%, var(--color-bg-subtle-hover) 100%);
+      border: 1px solid var(--color-border-subtle);
+      box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       display: grid;
       place-items: center;
-      perspective: 1300px;
       overflow: hidden;
     }
-    /* Subtle studio spotlight ring behind the 3D stack */
+    /* Delicate studio floor ring behind the 3D pack */
     .pack-stage-viewport::before {
       content: '';
       position: absolute;
-      width: min(74%, 440px);
+      width: min(68%, 460px);
       aspect-ratio: 1 / 1;
       border-radius: 50%;
-      border: 1px dashed rgba(56, 189, 248, 0.14);
-      background: radial-gradient(circle, rgba(8, 82, 219, 0.14) 0%, transparent 68%);
+      border: 1px dashed rgba(8, 82, 219, 0.14);
+      background: radial-gradient(circle, rgba(8, 82, 219, 0.045) 0%, transparent 70%);
       pointer-events: none;
-    }
-
-    .pack-stage-3d {
-      position: relative;
-      width: clamp(268px, 34vh, 336px);
-      height: clamp(268px, 34vh, 336px);
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-    .pack-base-shadow {
-      position: absolute;
-      inset: 14px;
-      border-radius: 44px;
-      background: radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, rgba(8, 82, 219, 0.18) 46%, transparent 74%);
-      transform: translateZ(-42px) scale(1.22);
-      filter: blur(22px);
-      pointer-events: none;
-      will-change: transform, opacity;
-    }
-    .pack-sleeve-frame {
-      position: absolute;
-      inset: -16px;
-      border-radius: 30px;
-      border: 1.5px solid rgba(56, 189, 248, 0.58);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(6, 182, 212, 0.04) 52%, rgba(8, 82, 219, 0.14) 100%);
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-      pointer-events: none;
-      opacity: 0;
-      transform: translateZ(64px) scale(1.12);
-      will-change: transform, opacity;
-    }
-    .pack-sleeve-seal {
-      position: absolute;
-      top: 12px;
-      right: 14px;
-      padding: 4px 10px;
-      border-radius: var(--radius-badge);
-      background: rgba(8, 82, 219, 0.94);
-      color: #ffffff;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-    }
-
-    .pack-cards-layer {
-      position: absolute;
-      inset: 0;
-      transform-style: preserve-3d;
-    }
-    .pack-3d-sticker {
-      position: absolute;
-      inset: 0;
-      border-radius: 28px;
-      background: #ffffff;
-      border: 4px solid #ffffff;
-      padding: 16px;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.38);
-      transform-style: preserve-3d;
-      backface-visibility: hidden;
-      will-change: transform, opacity, filter;
-      overflow: hidden;
-    }
-    .pack-3d-sticker::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(128deg, rgba(255, 255, 255, 0.34) 0%, transparent 46%, rgba(6, 182, 212, 0.1) 100%);
-      pointer-events: none;
-    }
-    .pack-3d-sticker.is-holo-layer::after {
-      background: linear-gradient(125deg, rgba(8, 82, 219, 0.2) 0%, rgba(255, 255, 255, 0.48) 44%, rgba(6, 182, 212, 0.24) 72%, rgba(168, 85, 247, 0.18) 100%);
-    }
-    .pack-3d-sticker.is-peeked {
-      border-color: #38bdf8;
-      box-shadow: 0 28px 54px rgba(6, 182, 212, 0.38);
-    }
-    .pack-3d-sticker img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      pointer-events: none;
-    }
-    .pack-3d-chip {
-      position: absolute;
-      left: 10px;
-      bottom: 10px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(10, 16, 32, 0.78);
-      color: #f8fafc;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      max-width: calc(100% - 20px);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: opacity 220ms var(--ease-tech);
     }
 
     .pack-scroll-cue {
@@ -2439,145 +2311,34 @@
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
+      z-index: 4;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(7, 11, 20, 0.76);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #cbd5e1;
-      font-size: 0.76rem;
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-strong);
+      color: var(--color-text-secondary);
+      font-size: var(--text-sm);
+      font-weight: 500;
       white-space: nowrap;
+      box-shadow: var(--shadow-card);
       transition: opacity 220ms var(--ease-tech);
     }
     .pack-scroll-cue.is-hidden { opacity: 0; pointer-events: none; }
 
-    /* Right Unified Control & Telemetry Panel */
-    .pack-reel-info {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      min-width: 0;
-      padding: 22px;
-      border-radius: 20px;
-      background: rgba(14, 21, 38, 0.76);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      align-self: center;
-    }
-    .pack-info-head {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .pack-reel-title {
-      font-size: clamp(1.375rem, 2.2vw, 1.9rem);
-      color: #ffffff;
-      line-height: 1.1;
-    }
-    .pack-reel-desc {
-      font-size: 0.875rem;
-      color: #b8c7dc;
-      line-height: 1.48;
-    }
-
-    .pack-tech-specs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .pack-spec-chip {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 10px;
-      border-radius: var(--radius-control);
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #8fa1b9;
-      font-size: 0.76rem;
-      transition: background-color 200ms var(--ease-tech), border-color 200ms var(--ease-tech), color 200ms var(--ease-tech);
-    }
-    .pack-spec-chip .spec-idx {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: #38bdf8;
-    }
-    .pack-spec-chip.is-active {
-      background: rgba(8, 82, 219, 0.22);
-      border-color: rgba(56, 189, 248, 0.45);
-      color: #ffffff;
-    }
-
-    .pack-order-card {
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .pack-order-metrics {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: var(--radius-card);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .pack-metric-label {
-      display: block;
-      font-size: 0.72rem;
-      color: #94a3b8;
-    }
-    .pack-metric-val {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      color: #ffffff;
-      line-height: 1.2;
-      margin-top: 2px;
-      display: block;
-    }
-    .pack-order-note {
-      font-size: 0.78rem;
-      color: #94a3b8;
-      line-height: 1.38;
-    }
-    .pack-order-note.is-unlocked { color: #4ade80; }
-    .pack-order-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .pack-order-actions .btn {
-      width: 100%;
-      padding: 11px 16px;
-      font-size: 0.875rem;
-    }
-    .btn-reel-ghost {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #f8fafc;
-    }
-    .btn-reel-ghost:hover {
-      background: rgba(255, 255, 255, 0.13);
-      border-color: rgba(255, 255, 255, 0.32);
-    }
-
-    /* Bottom Dock: Chosen Sticker Thumbnails + Progress Rail */
+    /* Bottom Dock: Chosen Sticker Thumbnails + Progress Rail (Light Surface) */
     .pack-reel-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(14, 21, 38, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius-card);
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-subtle);
+      box-shadow: var(--shadow-card);
     }
     .pack-thumbs-wrap {
       display: flex;
@@ -2592,7 +2353,7 @@
       gap: 8px;
       overflow-x: auto;
       scrollbar-width: none;
-      padding: 4px 2px;
+      padding: 2px;
       min-width: 0;
       flex: 1;
     }
@@ -2601,17 +2362,25 @@
       position: relative;
       width: 44px;
       height: 44px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.96);
-      border: 2px solid transparent;
+      border-radius: var(--radius-control);
+      background: var(--color-bg-page);
+      border: 1.5px solid var(--color-border-subtle);
       padding: 4px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      transition: transform 160ms var(--ease-tech), border-color 160ms var(--ease-tech), box-shadow 160ms var(--ease-tech);
+      transition: transform 160ms var(--ease-tech), border-color 160ms var(--ease-tech), background-color 160ms var(--ease-tech), box-shadow 160ms var(--ease-tech);
     }
-    .pack-thumb-btn:hover { transform: translateY(-2px); border-color: #38bdf8; }
-    .pack-thumb-btn.is-active { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28); }
+    .pack-thumb-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-accent-border);
+      background: var(--color-bg-surface);
+    }
+    .pack-thumb-btn.is-active {
+      border-color: var(--color-accent-solid);
+      background: var(--color-accent-subtle);
+      box-shadow: var(--shadow-focus);
+    }
     .pack-thumb-btn img { width: 100%; height: 100%; object-fit: contain; }
     .pack-thumb-qty {
       position: absolute;
@@ -2621,10 +2390,11 @@
       height: 18px;
       padding: 0 4px;
       border-radius: 999px;
-      background: var(--cobalt-600);
-      color: #ffffff;
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
+      background: var(--color-accent-solid);
+      color: var(--color-text-on-accent);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
       display: grid;
       place-items: center;
     }
@@ -2632,29 +2402,29 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      width: 180px;
+      width: 170px;
       flex-shrink: 0;
     }
     .pack-reel-progress-track {
       flex: 1;
-      height: 4px;
+      height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: var(--color-bg-subtle);
       overflow: hidden;
     }
     .pack-reel-progress-fill {
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, var(--cobalt-600), var(--tech-cyan));
+      background: var(--color-accent-solid);
       transform: scaleX(0);
       transform-origin: left center;
       will-change: transform;
     }
     .pack-reel-pct {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: #cbd5e1;
-      width: 34px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      width: 38px;
       text-align: right;
     }
 
@@ -2666,56 +2436,21 @@
     }
 
     @media (max-width: 959px) {
-      .pack-reel-section { height: 260vh; }
+      .pack-reel-section { height: 245vh; }
       .pack-reel-sticky {
         min-height: 0;
         height: calc(100dvh - var(--header-h, 88px) - var(--bottom-nav-h));
       }
-      .pack-reel-shell { padding: 12px 0 12px; gap: 10px; }
-      .pack-reel-hud-top { padding-bottom: 8px; }
-      .pack-reel-main {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: minmax(250px, 1.18fr) auto;
-        gap: 12px;
-      }
-      .pack-stage-viewport {
-        min-height: 250px;
-        max-height: none;
-        border-radius: 16px;
-      }
-      .pack-stage-3d {
-        width: clamp(190px, 26vh, 232px);
-        height: clamp(190px, 26vh, 232px);
-      }
-      .pack-reel-info {
-        padding: 14px 16px;
-        gap: 10px;
-        border-radius: 16px;
-      }
-      .pack-tech-specs { display: none; }
-      .pack-reel-desc { font-size: 0.8125rem; }
-      .pack-reel-title { font-size: 1.32rem; }
-      .pack-order-card { padding-top: 10px; gap: 8px; }
-      .pack-order-metrics { padding: 8px 10px; }
-      .pack-metric-val { font-size: 1.05rem; }
-      .pack-order-actions { flex-direction: row; }
-      .pack-order-actions .btn { flex: 1; padding: 10px 10px; font-size: 0.8rem; }
+      .pack-reel-shell { padding: 12px 0; gap: 10px; }
+      .pack-stage-viewport { min-height: 280px; border-radius: var(--radius-card); }
     }
 
     @media (max-width: 640px) {
-      .pack-reel-shell { width: calc(100% - 20px); padding: 10px 0 10px; gap: 8px; }
-      .pack-reel-main { grid-template-rows: minmax(228px, 1.15fr) auto; gap: 10px; }
-      .pack-stage-viewport { min-height: 228px; }
-      .pack-stage-3d {
-        width: clamp(172px, 24vh, 206px);
-        height: clamp(172px, 24vh, 206px);
-      }
-      .pack-3d-sticker { border-radius: 20px; border-width: 3px; padding: 10px; }
-      .pack-reel-info { padding: 12px 14px; gap: 8px; }
-      .pack-reel-desc { display: none; }
+      .pack-reel-shell { width: calc(100% - 24px); padding: 10px 0; gap: 8px; }
+      .pack-stage-viewport { min-height: 260px; }
       .pack-reel-footer { padding: 8px 10px; gap: 10px; }
-      .pack-reel-progress-wrap { width: 96px; }
-      .pack-thumb-btn { width: 38px; height: 38px; }
+      .pack-reel-progress-wrap { width: 104px; }
+      .pack-thumb-btn { width: 40px; height: 40px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3463,50 +3198,190 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(7, 11, 20, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #e2e8f0;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
+      padding: 7px 13px;
+      border-radius: var(--radius-control);
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-strong);
+      color: var(--color-text-primary);
+      font-size: var(--text-sm);
       font-weight: 500;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-card);
       transition: background-color 180ms var(--ease-tech), border-color 180ms var(--ease-tech), color 180ms var(--ease-tech);
     }
     .pack-orbit-toggle:hover {
-      background: rgba(8, 82, 219, 0.35);
-      border-color: rgba(56, 189, 248, 0.65);
-      color: #ffffff;
+      background: var(--color-accent-subtle);
+      border-color: var(--color-accent-border);
+      color: var(--color-accent-text-strong);
     }
     .pack-orbit-toggle.is-active {
-      background: var(--cobalt-600);
-      border-color: #38bdf8;
-      color: #ffffff;
+      background: var(--color-accent-solid);
+      border-color: var(--color-accent-solid);
+      color: var(--color-text-on-accent);
     }
     .pack-peek-label {
       position: absolute;
       top: 14px;
       left: 14px;
       z-index: 4;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(8, 82, 219, 0.86);
-      border: 1px solid rgba(56, 189, 248, 0.6);
-      color: #ffffff;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
+      padding: 6px 12px;
+      border-radius: var(--radius-control);
+      background: var(--color-accent-solid);
+      color: var(--color-text-on-accent);
+      font-size: var(--text-sm);
       font-weight: 500;
-      max-width: calc(100% - 140px);
+      max-width: calc(100% - 148px);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       pointer-events: none;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-card);
     }
     .pack-peek-label.hidden { display: none !important; }
+
+    /* =====================================================================
+       SEPARATE VIEWS: ZC ARCADE (#viewGame) & CART + 3D PACK REEL (#viewCart)
+       ===================================================================== */
+    .header-cart-btn.is-nav-active {
+      background: var(--color-accent-subtle);
+      border-color: var(--color-accent-solid);
+      color: var(--color-accent-text-strong);
+    }
+
+    /* Dedicated Game View (#viewGame) */
+    .game-view-topbar {
+      background: var(--color-bg-surface);
+      border-bottom: 1px solid var(--color-border-subtle);
+      padding: 16px 0;
+    }
+    .game-view-topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .game-view-hint {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+    }
+    #viewGame .arcade-section {
+      padding: 24px 0 36px;
+    }
+
+    /* Dedicated Cart + 3D Pack Assembly View (#viewCart) */
+    #viewCart .pack-reel-section {
+      margin-top: 0;
+    }
+    .pack-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-control);
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-strong);
+      color: var(--color-text-primary);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      box-shadow: var(--shadow-card);
+      transition: background-color 160ms var(--ease-tech), border-color 160ms var(--ease-tech);
+    }
+    .pack-back-btn:hover {
+      background: var(--color-bg-subtle-hover);
+      border-color: var(--color-accent-solid);
+    }
+    .pack-jump-checkout-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-control);
+      background: var(--color-accent-subtle);
+      border: 1px solid var(--color-accent-border);
+      color: var(--color-accent-text-strong);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      transition: background-color 160ms var(--ease-tech), border-color 160ms var(--ease-tech), color 160ms var(--ease-tech);
+    }
+    .pack-jump-checkout-btn:hover {
+      background: var(--color-accent-solid);
+      border-color: var(--color-accent-solid);
+      color: var(--color-text-on-accent);
+    }
+
+    /* Checkout Detail Section right below the 3D Pack Scroll */
+    .cart-checkout-section {
+      padding: 40px 0 48px;
+      background: var(--color-bg-page);
+      scroll-margin-top: calc(var(--header-h, 104px) + 16px);
+    }
+    .cart-checkout-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 16px;
+      margin-bottom: 20px;
+    }
+    .cart-checkout-head-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .cart-checkout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .cart-checkout-card {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-panel);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .cart-checkout-summary {
+      position: sticky;
+      top: calc(var(--header-h, 104px) + 16px);
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-panel);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .cart-summary-title {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--color-text-primary);
+    }
+    .cart-empty-cta {
+      margin-top: 14px;
+    }
+    @media (max-width: 959px) {
+      .cart-checkout-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+      .cart-checkout-summary {
+        position: static;
+      }
+    }
+    @media (max-width: 640px) {
+      .cart-checkout-section {
+        padding: 24px 0 32px;
+      }
+      .cart-checkout-card,
+      .cart-checkout-summary {
+        padding: 16px;
+      }
+      .pack-jump-checkout-btn span {
+        display: none;
+      }
+    }
 
   </style>
   <script type="importmap">
@@ -3541,8 +3416,7 @@
             <button type="button" class="is-nav-active" data-action="go-home" data-nav-view="home">Inicio</button>
             <a href="#vitrina" data-action="go-home-section" data-target="vitrina">Destacados</a>
             <a href="#catalogo" data-action="go-home-section" data-target="catalogo">Catálogo</a>
-            <a href="#packReelSection" data-action="go-pack-reel">Tu pack 3D</a>
-            <a href="#juego" class="nav-arcade-link" data-action="go-home-section" data-target="juego"><span class="nav-arcade-dot" aria-hidden="true"></span>Jugá y ganá</a>
+            <a href="#/jugar" class="nav-arcade-link" data-action="go-game" data-nav-view="game"><span class="nav-arcade-dot" aria-hidden="true"></span>Jugá y ganá</a>
             <button type="button" data-action="go-custom" data-nav-view="custom">Personalizados</button>
             <a href="#emprendedores" data-action="go-home-section" data-target="emprendedores">Emprendedores</a>
             <a href="#faq" data-action="go-home-section" data-target="faq">Dudas</a>
@@ -3553,7 +3427,7 @@
           <button type="button" class="header-icon-btn" data-action="wa-direct" aria-label="Escribir por WhatsApp" title="WhatsApp directo">
             <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           </button>
-          <button type="button" class="header-cart-btn header-desktop-only" data-action="open-cart" aria-label="Abrir carrito">
+          <button type="button" class="header-cart-btn header-desktop-only" data-action="open-cart" data-nav-view="cart" aria-label="Abrir carrito">
             <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
             <span>Carrito</span>
             <span class="header-cart-badge empty" id="headerCartBadge">0</span>
@@ -3567,7 +3441,7 @@
           Punta Alta y Bahía Blanca · Envíos a todo el país
         </span>
         <div class="ml-loc-right">
-          <a href="#juego" class="ml-loc-arcade" id="headerArcadePill" data-action="go-home-section" data-target="juego">
+          <a href="#/jugar" class="ml-loc-arcade" id="headerArcadePill" data-action="go-game">
             <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>
             <span>Jugá y ganá stickers</span>
           </a>
@@ -3715,248 +3589,6 @@
     </div>
   </main>
 
-
-  <!-- =======================================================================
-       SCROLLCRAFT STICKY 3D PACK ASSEMBLY REEL (Uses User's Chosen Stickers)
-       ======================================================================= -->
-  <section class="pack-reel-section" id="packReelSection" aria-label="Armado interactivo de tu pack en 3D">
-    <div class="pack-reel-sticky" id="packReelSticky">
-      <div class="pack-reel-grid-bg" aria-hidden="true"></div>
-      <div class="pack-reel-glow" id="packReelGlow" aria-hidden="true"></div>
-
-      <div class="pack-reel-shell">
-        <!-- Top HUD Bar -->
-        <div class="pack-reel-hud-top">
-          <div class="pack-reel-status-wrap">
-            <span class="pack-reel-dot" id="packReelDot"></span>
-            <span class="pack-reel-kicker" id="packReelModeTag">Vista previa · 5 modelos</span>
-          </div>
-        </div>
-
-        <!-- Main Split Stage: Large 3D Studio Viewport Left + Clean Unified Panel Right -->
-        <div class="pack-reel-main">
-          <div class="pack-stage-viewport" id="packStageViewport">
-            <canvas id="packReelCanvas" aria-label="Armado interactivo en 3D de tu pack de stickers"></canvas>
-            <span class="pack-peek-label hidden" id="packPeekLabel"></span>
-            <button type="button" class="pack-orbit-toggle" id="packOrbitToggle" data-action="reel-orbit-toggle" aria-pressed="false">
-              <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-              <span>Girar 3D</span>
-            </button>
-
-            <div class="pack-scroll-cue" id="packScrollCue">
-              <span>Deslizá hacia abajo para armar tu pack</span>
-              <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-            </div>
-          </div>
-
-          <aside class="pack-reel-info">
-            <div class="pack-info-head">
-              <h2 class="pack-reel-title" id="packReelTitle">Tus diseños en vista explotada</h2>
-              <p class="pack-reel-desc" id="packReelDesc">Cada sticker se imprime en vinilo troquelado resistente al agua y sol. Deslizá para ver cómo se alinean y apilan en tu pack.</p>
-            </div>
-
-            <div class="pack-tech-specs" id="packTechSpecs">
-              <div class="pack-spec-chip" data-spec="0"><span class="spec-idx">01</span><span>Vinilo troquelado</span></div>
-              <div class="pack-spec-chip" data-spec="1"><span class="spec-idx">02</span><span>Tinta UV agua y sol</span></div>
-              <div class="pack-spec-chip" data-spec="2"><span class="spec-idx">03</span><span>Alineación de pack</span></div>
-              <div class="pack-spec-chip" data-spec="3"><span class="spec-idx">04</span><span>Garantía 6 meses</span></div>
-            </div>
-
-            <div class="pack-order-card" id="packOrderCard">
-              <div class="pack-order-metrics">
-                <div>
-                  <span class="pack-metric-label">Stickers elegidos</span>
-                  <strong class="pack-metric-val tnum" id="packReelCount">5 diseños</strong>
-                </div>
-                <div>
-                  <span class="pack-metric-label">Total estimado</span>
-                  <strong class="pack-metric-val tnum" id="packReelTotal">$0</strong>
-                </div>
-              </div>
-              <div class="pack-order-note" id="packReelDiscountNote">Sumá 5 stickers sueltos del catálogo para activar 15% OFF automático</div>
-              <div class="pack-order-actions">
-                <button type="button" class="btn btn-primary" id="packReelPrimaryBtn" data-action="reel-finish">Finalizar pedido por WhatsApp</button>
-                <button type="button" class="btn btn-reel-ghost" data-action="open-cart">Ver detalle en carrito</button>
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <!-- Bottom Dock: Interactive Chosen Sticker Thumbnails + Progress Rail -->
-        <div class="pack-reel-footer">
-          <div class="pack-thumbs-wrap">
-            <div class="pack-thumbs-strip" id="packThumbsStrip" aria-label="Stickers incluidos en el pack"></div>
-          </div>
-          <div class="pack-reel-progress-wrap">
-            <div class="pack-reel-progress-track"><div class="pack-reel-progress-fill" id="packReelProgressFill"></div></div>
-            <span class="pack-reel-pct tnum" id="packReelPct">0%</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =======================================================================
-       ZC ARCADE — INTERACTIVE COLORFUL MINI-GAME TO WIN STICKERS (#juego)
-       ======================================================================= -->
-  <section class="arcade-section" id="juego" aria-label="ZC Arcade: jugá y ganá stickers">
-    <div class="container">
-      <div class="arcade-shell" data-sc-reveal>
-        <div class="arcade-header">
-          <div>
-            <div class="arcade-eyebrow"><span class="arcade-eyebrow-spark" aria-hidden="true"></span>ZC ARCADE · TORRE 3D</div>
-            <h2 class="arcade-title" id="arcadeSectionHeading">¡Apilá en 3D y ganá stickers gratis!</h2>
-            <p class="arcade-sub" id="arcadeSectionSub">Cada piso toma la silueta real de los stickers de la tienda. Mantené el equilibrio y desbloqueá hasta 3 stickers de regalo</p>
-          </div>
-          <div class="arcade-record-pill">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#0852db" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-            <div>
-              <span class="arcade-record-label" id="arcadeRecordLabel">Tu récord 3D</span>
-              <strong class="arcade-record-val tnum" id="arcadeHighScore">0 pts</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="arcade-layout">
-          <!-- GAME 1 (DEFAULT): THREE.JS r187 3D STICKER STACKER -->
-          <div class="arcade-cabinet" id="arcadeCabinet3D">
-            <div class="arcade-hud">
-              <div class="arcade-hud-group">
-                <div class="arcade-stat">
-                  <span class="arcade-stat-lbl">Pts</span>
-                  <strong class="arcade-stat-val" id="stack3dScore">0</strong>
-                </div>
-                <span class="arcade-combo-badge" id="stack3dCombo">Piso 0</span>
-              </div>
-              <div class="arcade-hud-group">
-                <span class="arcade-timer-pill" id="stack3dStreak">Racha ×0</span>
-                <button type="button" class="arcade-sound-btn" id="stack3dSoundBtn" data-action="stack3d-mute" aria-label="Activar o silenciar sonido 3D" title="Sonido">
-                  <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="arcade-stage-3d" id="stack3dStageWrap">
-              <canvas id="stack3dCanvas" aria-label="Juego 3D Torre de Stickers ZC Vinilos en Three.js"></canvas>
-              <div class="stack3d-callout" id="stack3dCallout">¡PERFECTO!</div>
-              <div class="stack3d-tap-hint hidden" id="stack3dTapHint">Tocá la pantalla o presioná Espacio para pegar</div>
-
-              <div class="stack3d-inspect-bar hidden" id="stack3dInspectBar">
-                <span>Arrastrá para girar tu torre 3D</span>
-                <button type="button" class="stack3d-inspect-back" data-action="stack3d-back-res">Ver premio</button>
-              </div>
-
-              <!-- Start Overlay 3D -->
-              <div class="arcade-overlay" id="stack3dStartOverlay">
-                <div class="arcade-modal-card">
-                  <h3 class="arcade-modal-title">Torre de Stickers 3D</h3>
-                  <p class="arcade-modal-desc">Cada piso toma la silueta real del sticker en 3D. Tocá justo al pasar sobre la guía para mantener el equilibrio; ¡4 perfectos amplían el margen!</p>
-                  <div class="arcade-legend">
-                    <div class="arcade-legend-item">
-                      <span class="arcade-legend-dot arcade-legend-dot--classic">+12</span>
-                      <div><strong>Silueta 3D</strong><br />Entero sin cortes</div>
-                    </div>
-                    <div class="arcade-legend-item">
-                      <span class="arcade-legend-dot arcade-legend-dot--holo">+25</span>
-                      <div><strong>Capa Holo</strong><br />Cada 4 pisos</div>
-                    </div>
-                    <div class="arcade-legend-item">
-                      <span class="arcade-legend-dot arcade-legend-dot--fever">★</span>
-                      <div><strong>Perfecto</strong><br />Combo + onda</div>
-                    </div>
-                    <div class="arcade-legend-item">
-                      <span class="arcade-legend-dot arcade-legend-dot--bad">3D</span>
-                      <div><strong>Vista libre</strong><br />Girá tu torre</div>
-                    </div>
-                  </div>
-                  <button type="button" class="arcade-play-btn" id="stack3dStartBtn" data-action="stack3d-start">¡Armar mi torre 3D!</button>
-                </div>
-              </div>
-
-              <!-- End-of-Round / Prize Claim Overlay 3D -->
-              <div class="arcade-overlay hidden" id="stack3dEndOverlay">
-                <div class="arcade-modal-card">
-                  <span class="arcade-result-kicker arcade-result-kicker--win" id="stack3dResKicker">¡Premio desbloqueado!</span>
-                  <h3 class="arcade-modal-title" id="stack3dResTitle">¡Ganaste 1 sticker gratis!</h3>
-                  <p class="arcade-modal-desc" id="stack3dResDesc">Elegí tu diseño favorito y sumalo a $0 en tu carrito.</p>
-
-                  <div class="arcade-result-stats">
-                    <div class="arcade-res-box"><span>Puntaje</span><strong class="tnum" id="stack3dResScore">0</strong></div>
-                    <div class="arcade-res-box"><span>Pisos</span><strong class="tnum" id="stack3dResLayers">0</strong></div>
-                    <div class="arcade-res-box"><span>Perfectos</span><strong class="tnum" id="stack3dResPerfects">0</strong></div>
-                  </div>
-
-                  <div class="arcade-picker-wrap hidden" id="stack3dPickerWrap">
-                    <div class="arcade-picker-title">
-                      <span>Elegí el diseño de tu regalo</span>
-                      <span id="stack3dPickerTierBadge">1 u. gratis</span>
-                    </div>
-                    <div class="arcade-picker-grid" id="stack3dPickerGrid"></div>
-                  </div>
-
-                  <div class="arcade-result-actions">
-                    <button type="button" class="arcade-play-btn hidden" id="stack3dClaimBtn" data-action="stack3d-claim">Sumar regalo a mi carrito ($0)</button>
-                    <button type="button" class="stack3d-orbit-btn" data-action="stack3d-inspect">
-                      <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-                      <span>Girar e inspeccionar mi torre 3D</span>
-                    </button>
-                    <button type="button" class="btn btn-outline btn-full" data-action="stack3d-start">Jugar de nuevo</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Prize Ladder & Live Status -->
-          <aside class="arcade-sidebar">
-            <div class="arcade-side-head">
-              <h3>Premios por puntaje</h3>
-              <p>Se iluminan en vivo mientras jugás</p>
-            </div>
-
-            <div class="arcade-tiers" id="arcadeTiersList">
-              <div class="arcade-tier" data-tier="1">
-                <span class="arcade-tier-medal arcade-tier-medal--1">1×</span>
-                <div class="arcade-tier-info">
-                  <span class="arcade-tier-pts tnum">100+ PUNTOS</span>
-                  <div class="arcade-tier-name">1 Sticker Clásico GRATIS</div>
-                  <div class="arcade-tier-desc">A elección del catálogo o sorpresa</div>
-                </div>
-                <span class="arcade-tier-check" aria-hidden="true">✓</span>
-              </div>
-              <div class="arcade-tier" data-tier="2">
-                <span class="arcade-tier-medal arcade-tier-medal--2">2×</span>
-                <div class="arcade-tier-info">
-                  <span class="arcade-tier-pts tnum">220+ PUNTOS</span>
-                  <div class="arcade-tier-name">2 Stickers GRATIS</div>
-                  <div class="arcade-tier-desc">1 Clásico + 1 Holográfico tornasol</div>
-                </div>
-                <span class="arcade-tier-check" aria-hidden="true">✓</span>
-              </div>
-              <div class="arcade-tier" data-tier="3">
-                <span class="arcade-tier-medal arcade-tier-medal--3">3×</span>
-                <div class="arcade-tier-info">
-                  <span class="arcade-tier-pts tnum">350+ PUNTOS</span>
-                  <div class="arcade-tier-name">Pack Sorpresa x3 GRATIS</div>
-                  <div class="arcade-tier-desc">Combo premio mayor ZC Vinilos</div>
-                </div>
-                <span class="arcade-tier-check" aria-hidden="true">✓</span>
-              </div>
-            </div>
-
-            <div class="arcade-claimed-box hidden" id="arcadeClaimedBox">
-              <strong id="arcadeClaimedText">Ya tenés tu regalo cargado en el carrito</strong>
-              <button type="button" class="btn btn-wa btn-sm btn-full" data-action="open-cart">Ver regalo en mi carrito</button>
-            </div>
-
-            <div class="arcade-rules-note" id="arcadeRulesNote">
-              Podés jugar todas las veces que quieras para mejorar tu premio. Válido 1 regalo por pedido en compras desde $5.000.
-            </div>
-          </aside>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Entrepreneurs & Resellers Section -->
   <section class="section" id="emprendedores">
@@ -4216,6 +3848,285 @@
       </div>
     </section>
   </div><!-- /#viewCustom -->
+  <!-- ==================== PESTAÑA 3: JUGÁ Y GANÁ (ZC ARCADE 3D) ==================== -->
+  <div class="view-panel is-view-hidden" id="viewGame" aria-label="ZC Arcade: jugá y ganá stickers">
+    <div class="game-view-topbar">
+      <div class="container game-view-topbar-inner">
+        <button type="button" class="custom-back-link" data-action="go-home">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Volver a la tienda</span>
+        </button>
+        <span class="game-view-hint">Apilá tus siluetas 3D y sumá stickers gratis directo a tu carrito</span>
+      </div>
+    </div>
+  <!-- =======================================================================
+       ZC ARCADE — INTERACTIVE COLORFUL MINI-GAME TO WIN STICKERS (#juego)
+       ======================================================================= -->
+  <section class="arcade-section" id="juego" aria-label="ZC Arcade: jugá y ganá stickers">
+    <div class="container">
+      <div class="arcade-shell" data-sc-reveal>
+        <div class="arcade-header">
+          <div>
+            <div class="arcade-eyebrow"><span class="arcade-eyebrow-spark" aria-hidden="true"></span>ZC ARCADE · TORRE 3D</div>
+            <h2 class="arcade-title" id="arcadeSectionHeading">¡Apilá en 3D y ganá stickers gratis!</h2>
+            <p class="arcade-sub" id="arcadeSectionSub">Cada piso toma la silueta real de los stickers de la tienda. Mantené el equilibrio y desbloqueá hasta 3 stickers de regalo</p>
+          </div>
+          <div class="arcade-record-pill">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#0852db" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <div>
+              <span class="arcade-record-label" id="arcadeRecordLabel">Tu récord 3D</span>
+              <strong class="arcade-record-val tnum" id="arcadeHighScore">0 pts</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="arcade-layout">
+          <!-- GAME 1 (DEFAULT): THREE.JS r187 3D STICKER STACKER -->
+          <div class="arcade-cabinet" id="arcadeCabinet3D">
+            <div class="arcade-hud">
+              <div class="arcade-hud-group">
+                <div class="arcade-stat">
+                  <span class="arcade-stat-lbl">Pts</span>
+                  <strong class="arcade-stat-val" id="stack3dScore">0</strong>
+                </div>
+                <span class="arcade-combo-badge" id="stack3dCombo">Piso 0</span>
+              </div>
+              <div class="arcade-hud-group">
+                <span class="arcade-timer-pill" id="stack3dStreak">Racha ×0</span>
+                <button type="button" class="arcade-sound-btn" id="stack3dSoundBtn" data-action="stack3d-mute" aria-label="Activar o silenciar sonido 3D" title="Sonido">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="arcade-stage-3d" id="stack3dStageWrap">
+              <canvas id="stack3dCanvas" aria-label="Juego 3D Torre de Stickers ZC Vinilos en Three.js"></canvas>
+              <div class="stack3d-callout" id="stack3dCallout">¡PERFECTO!</div>
+              <div class="stack3d-tap-hint hidden" id="stack3dTapHint">Tocá la pantalla o presioná Espacio para pegar</div>
+
+              <div class="stack3d-inspect-bar hidden" id="stack3dInspectBar">
+                <span>Arrastrá para girar tu torre 3D</span>
+                <button type="button" class="stack3d-inspect-back" data-action="stack3d-back-res">Ver premio</button>
+              </div>
+
+              <!-- Start Overlay 3D -->
+              <div class="arcade-overlay" id="stack3dStartOverlay">
+                <div class="arcade-modal-card">
+                  <h3 class="arcade-modal-title">Torre de Stickers 3D</h3>
+                  <p class="arcade-modal-desc">Cada piso toma la silueta real del sticker en 3D. Tocá justo al pasar sobre la guía para mantener el equilibrio; ¡4 perfectos amplían el margen!</p>
+                  <div class="arcade-legend">
+                    <div class="arcade-legend-item">
+                      <span class="arcade-legend-dot arcade-legend-dot--classic">+12</span>
+                      <div><strong>Silueta 3D</strong><br />Entero sin cortes</div>
+                    </div>
+                    <div class="arcade-legend-item">
+                      <span class="arcade-legend-dot arcade-legend-dot--holo">+25</span>
+                      <div><strong>Capa Holo</strong><br />Cada 4 pisos</div>
+                    </div>
+                    <div class="arcade-legend-item">
+                      <span class="arcade-legend-dot arcade-legend-dot--fever">★</span>
+                      <div><strong>Perfecto</strong><br />Combo + onda</div>
+                    </div>
+                    <div class="arcade-legend-item">
+                      <span class="arcade-legend-dot arcade-legend-dot--bad">3D</span>
+                      <div><strong>Vista libre</strong><br />Girá tu torre</div>
+                    </div>
+                  </div>
+                  <button type="button" class="arcade-play-btn" id="stack3dStartBtn" data-action="stack3d-start">¡Armar mi torre 3D!</button>
+                </div>
+              </div>
+
+              <!-- End-of-Round / Prize Claim Overlay 3D -->
+              <div class="arcade-overlay hidden" id="stack3dEndOverlay">
+                <div class="arcade-modal-card">
+                  <span class="arcade-result-kicker arcade-result-kicker--win" id="stack3dResKicker">¡Premio desbloqueado!</span>
+                  <h3 class="arcade-modal-title" id="stack3dResTitle">¡Ganaste 1 sticker gratis!</h3>
+                  <p class="arcade-modal-desc" id="stack3dResDesc">Elegí tu diseño favorito y sumalo a $0 en tu carrito.</p>
+
+                  <div class="arcade-result-stats">
+                    <div class="arcade-res-box"><span>Puntaje</span><strong class="tnum" id="stack3dResScore">0</strong></div>
+                    <div class="arcade-res-box"><span>Pisos</span><strong class="tnum" id="stack3dResLayers">0</strong></div>
+                    <div class="arcade-res-box"><span>Perfectos</span><strong class="tnum" id="stack3dResPerfects">0</strong></div>
+                  </div>
+
+                  <div class="arcade-picker-wrap hidden" id="stack3dPickerWrap">
+                    <div class="arcade-picker-title">
+                      <span>Elegí el diseño de tu regalo</span>
+                      <span id="stack3dPickerTierBadge">1 u. gratis</span>
+                    </div>
+                    <div class="arcade-picker-grid" id="stack3dPickerGrid"></div>
+                  </div>
+
+                  <div class="arcade-result-actions">
+                    <button type="button" class="arcade-play-btn hidden" id="stack3dClaimBtn" data-action="stack3d-claim">Sumar regalo a mi carrito ($0)</button>
+                    <button type="button" class="stack3d-orbit-btn" data-action="stack3d-inspect">
+                      <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                      <span>Girar e inspeccionar mi torre 3D</span>
+                    </button>
+                    <button type="button" class="btn btn-outline btn-full" data-action="stack3d-start">Jugar de nuevo</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Prize Ladder & Live Status -->
+          <aside class="arcade-sidebar">
+            <div class="arcade-side-head">
+              <h3>Premios por puntaje</h3>
+              <p>Se iluminan en vivo mientras jugás</p>
+            </div>
+
+            <div class="arcade-tiers" id="arcadeTiersList">
+              <div class="arcade-tier" data-tier="1">
+                <span class="arcade-tier-medal arcade-tier-medal--1">1×</span>
+                <div class="arcade-tier-info">
+                  <span class="arcade-tier-pts tnum">100+ PUNTOS</span>
+                  <div class="arcade-tier-name">1 Sticker Clásico GRATIS</div>
+                  <div class="arcade-tier-desc">A elección del catálogo o sorpresa</div>
+                </div>
+                <span class="arcade-tier-check" aria-hidden="true">✓</span>
+              </div>
+              <div class="arcade-tier" data-tier="2">
+                <span class="arcade-tier-medal arcade-tier-medal--2">2×</span>
+                <div class="arcade-tier-info">
+                  <span class="arcade-tier-pts tnum">220+ PUNTOS</span>
+                  <div class="arcade-tier-name">2 Stickers GRATIS</div>
+                  <div class="arcade-tier-desc">1 Clásico + 1 Holográfico tornasol</div>
+                </div>
+                <span class="arcade-tier-check" aria-hidden="true">✓</span>
+              </div>
+              <div class="arcade-tier" data-tier="3">
+                <span class="arcade-tier-medal arcade-tier-medal--3">3×</span>
+                <div class="arcade-tier-info">
+                  <span class="arcade-tier-pts tnum">350+ PUNTOS</span>
+                  <div class="arcade-tier-name">Pack Sorpresa x3 GRATIS</div>
+                  <div class="arcade-tier-desc">Combo premio mayor ZC Vinilos</div>
+                </div>
+                <span class="arcade-tier-check" aria-hidden="true">✓</span>
+              </div>
+            </div>
+
+            <div class="arcade-claimed-box hidden" id="arcadeClaimedBox">
+              <strong id="arcadeClaimedText">Ya tenés tu regalo cargado en el carrito</strong>
+              <button type="button" class="btn btn-wa btn-sm btn-full" data-action="open-cart">Ver regalo en mi carrito</button>
+            </div>
+
+            <div class="arcade-rules-note" id="arcadeRulesNote">
+              Podés jugar todas las veces que quieras para mejorar tu premio. Válido 1 regalo por pedido en compras desde $5.000.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  </div><!-- /#viewGame -->
+
+  <!-- ==================== PESTAÑA 4: CARRITO + ARMADO DE PACK 3D ==================== -->
+  <div class="view-panel is-view-hidden" id="viewCart" aria-label="Tu carrito y armado de pack en 3D">
+  <!-- =======================================================================
+       SCROLLCRAFT STICKY 3D PACK ASSEMBLY REEL (Uses User's Chosen Stickers)
+       ======================================================================= -->
+  <section class="pack-reel-section" id="packReelSection" aria-label="Armado interactivo de tu pack en 3D">
+    <div class="pack-reel-sticky" id="packReelSticky">
+      <div class="pack-reel-glow" id="packReelGlow" aria-hidden="true"></div>
+
+      <div class="pack-reel-shell">
+        <!-- Minimal Top Bar -->
+        <div class="pack-reel-hud-top">
+          <div class="pack-reel-hud-left">
+            <button type="button" class="pack-back-btn" data-action="go-home">
+              <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              <span>Volver a la tienda</span>
+            </button>
+            <span class="pack-reel-kicker" id="packReelModeTag">Vista previa · 5 modelos</span>
+          </div>
+          <button type="button" class="pack-jump-checkout-btn" data-action="scroll-cart-detail">
+            <span>Ir al detalle del carrito</span>
+            <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </button>
+        </div>
+
+        <!-- Full-Width 3D Visualization Stage -->
+        <div class="pack-reel-main">
+          <div class="pack-stage-viewport" id="packStageViewport">
+            <canvas id="packReelCanvas" aria-label="Armado interactivo en 3D de tu pack de stickers"></canvas>
+            <span class="pack-peek-label hidden" id="packPeekLabel"></span>
+            <button type="button" class="pack-orbit-toggle" id="packOrbitToggle" data-action="reel-orbit-toggle" aria-pressed="false">
+              <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+              <span>Girar 3D</span>
+            </button>
+
+            <div class="pack-scroll-cue" id="packScrollCue">
+              <span>Deslizá hacia abajo para armar tu pack</span>
+              <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Dock: Chosen Sticker Thumbnails + Progress Rail -->
+        <div class="pack-reel-footer">
+          <div class="pack-thumbs-wrap">
+            <div class="pack-thumbs-strip" id="packThumbsStrip" aria-label="Stickers incluidos en el pack"></div>
+          </div>
+          <div class="pack-reel-progress-wrap">
+            <div class="pack-reel-progress-track"><div class="pack-reel-progress-fill" id="packReelProgressFill"></div></div>
+            <span class="pack-reel-pct tnum" id="packReelPct">0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+    <!-- Detailed Cart & Final Checkout right below the 3D Pack Scroll -->
+    <section class="cart-checkout-section" id="cartCheckoutSection" aria-label="Detalle del carrito y finalizar compra">
+      <div class="container">
+        <div class="cart-checkout-head">
+          <div>
+            <h2 id="cartTitle">Detalle de tu carrito</h2>
+            <p class="section-sub">Revisá tus stickers, aplicá un cupón y confirmá tu pedido por WhatsApp</p>
+          </div>
+          <div class="cart-checkout-head-actions">
+            <button type="button" class="btn btn-outline btn-sm" data-action="scroll-pack-top">Ver armado 3D ↑</button>
+            <button type="button" class="btn btn-outline btn-sm" data-action="go-home-section" data-target="catalogo">Seguir sumando stickers</button>
+          </div>
+        </div>
+
+        <div class="cart-checkout-grid">
+          <div class="cart-checkout-card">
+            <div class="shipping-bar">
+              <div id="shippingBarText">Te faltan $35.000 para envío gratis</div>
+              <div class="shipping-track"><div class="shipping-fill" id="shippingFill"></div></div>
+            </div>
+            <div class="cart-pack-note" id="cartPackPill"></div>
+            <div class="cart-reward-warn hidden" id="cartRewardWarn"></div>
+            <div id="cartItemsList"></div>
+          </div>
+
+          <aside class="cart-checkout-summary">
+            <h3 class="cart-summary-title">Resumen y entrega</h3>
+            <div class="seg-group soft full compact" role="tablist">
+              <span class="seg-item active" role="tab" tabindex="0" data-action="set-delivery" data-delivery="envio">Envío a domicilio</span>
+              <span class="seg-item" role="tab" tabindex="0" data-action="set-delivery" data-delivery="retiro">Retiro Punta Alta / BB</span>
+            </div>
+            <div class="coupon-row">
+              <input type="text" id="couponInput" placeholder="Cupón (ej: ZCVINILOS10)" aria-label="Cupón" />
+              <button class="btn btn-outline btn-sm" data-action="apply-coupon">Aplicar</button>
+            </div>
+            <div class="tot-line"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
+            <div class="tot-line tot-line--success hidden" id="cartPackDiscRow"><span>Descuento pack</span><strong id="cartPackDiscVal">-$0</strong></div>
+            <div class="tot-line tot-line--promo hidden" id="cartCouponRow"><span>Cupón</span><strong id="cartCouponVal">-$0</strong></div>
+            <div class="tot-line grand"><span>Total</span><span id="cartTotal">$0</span></div>
+            <button class="btn btn-wa cart-checkout-btn" data-action="checkout-wa">Finalizar pedido por WhatsApp</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </div><!-- /#viewCart -->
+
 
   <!-- Footer -->
   <footer class="footer">
@@ -4282,8 +4193,8 @@
           <button class="more-item" data-action="go-home"><span>Inicio y portada</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           <button class="more-item" data-action="go-custom"><span>Stickers personalizados</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           <a class="more-item" href="#vitrina" data-action="go-home-section" data-target="vitrina"><span>Destacados en vitrina</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          <button class="more-item" data-action="go-pack-reel"><span>Reel 3D de tu pack elegido</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-          <a class="more-item" href="#juego" data-action="go-home-section" data-target="juego"><span>ZC Arcade · Jugá y ganá stickers</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <button class="more-item" data-action="open-cart"><span>Tu carrito y pack 3D</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          <button class="more-item" data-action="go-game"><span>ZC Arcade · Jugá y ganá stickers</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           <a class="more-item" href="#catalogo" data-action="go-home-section" data-target="catalogo"><span>Catálogo completo</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <a class="more-item" href="#emprendedores" data-action="go-home-section" data-target="emprendedores"><span>Emprendedores y revendedores</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <a class="more-item" href="#clientes" data-action="go-home-section" data-target="clientes"><span>Negocios que confían</span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -4303,41 +4214,6 @@
         <button class="close-btn" data-action="close-overlays" aria-label="Cerrar"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div class="quickview-grid" id="quickViewContent"></div>
-    </div>
-  </div>
-
-  <!-- Cart Drawer -->
-  <div class="overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
-    <div class="drawer">
-      <div class="drawer-head">
-        <h3 id="cartTitle">Tu carrito</h3>
-        <button class="close-btn" data-action="close-overlays" aria-label="Cerrar"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-      </div>
-      <div class="drawer-body">
-        <div class="shipping-bar">
-          <div id="shippingBarText">Te faltan $35.000 para envío gratis</div>
-          <div class="shipping-track"><div class="shipping-fill" id="shippingFill"></div></div>
-        </div>
-        <div class="cart-pack-note" id="cartPackPill"></div>
-        <div class="cart-reward-warn hidden" id="cartRewardWarn"></div>
-        <div id="cartItemsList"></div>
-      </div>
-      <div class="drawer-foot">
-        <div class="seg-group soft full compact" role="tablist">
-          <span class="seg-item active" role="tab" tabindex="0" data-action="set-delivery" data-delivery="envio">Envío a domicilio</span>
-          <span class="seg-item" role="tab" tabindex="0" data-action="set-delivery" data-delivery="retiro">Retiro Punta Alta / BB</span>
-        </div>
-        <div class="coupon-row">
-          <input type="text" id="couponInput" placeholder="Cupón (ej: ZCVINILOS10)" aria-label="Cupón" />
-          <button class="btn btn-outline btn-sm" data-action="apply-coupon">Aplicar</button>
-        </div>
-        <div class="tot-line"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
-        <div class="tot-line tot-line--success hidden" id="cartPackDiscRow"><span>Descuento pack</span><strong id="cartPackDiscVal">-$0</strong></div>
-        <div class="tot-line tot-line--promo hidden" id="cartCouponRow"><span>Cupón</span><strong id="cartCouponVal">-$0</strong></div>
-        <div class="tot-line grand"><span>Total</span><span id="cartTotal">$0</span></div>
-        <button type="button" class="btn btn-outline btn-sm btn-full cart-reel-btn" id="cartReelBtn" data-action="go-pack-reel">Ver animación 3D de mi pack antes de pedir</button>
-        <button class="btn btn-wa cart-checkout-btn" data-action="checkout-wa">Finalizar pedido por WhatsApp</button>
-      </div>
     </div>
   </div>
 
@@ -4893,23 +4769,37 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
       if (hdr) document.documentElement.style.setProperty('--header-h', hdr.offsetHeight + 'px');
     }
 
-    /* Multi-Tab View Router (Inicio <-> Personalizados with hash history) */
+    /* Multi-Tab View Router (Inicio <-> Personalizados <-> Jugá y Ganá <-> Carrito 3D) */
     function switchView(view, opts = {}) {
-      const targetView = view === 'custom' ? 'custom' : 'home';
-      const changed = state.activeView !== targetView;
+      const allowed = ['home', 'custom', 'game', 'cart'];
+      const targetView = allowed.includes(view) ? view : 'home';
+      const prevView = state.activeView;
+      const changed = prevView !== targetView;
       state.activeView = targetView;
 
-      const vHome = $('#viewHome');
-      const vCustom = $('#viewCustom');
-      if (vHome) vHome.classList.toggle('is-view-hidden', targetView !== 'home');
-      if (vCustom) vCustom.classList.toggle('is-view-hidden', targetView !== 'custom');
+      if (prevView === 'game' && targetView !== 'game') window.zcStack3D?.onDeactivate();
+      if (prevView === 'cart' && targetView !== 'cart') window.zcPackReel3D?.onDeactivate();
+
+      const viewMap = {
+        home: $('#viewHome'),
+        custom: $('#viewCustom'),
+        game: $('#viewGame'),
+        cart: $('#viewCart')
+      };
+      Object.entries(viewMap).forEach(([k, el]) => {
+        if (el) el.classList.toggle('is-view-hidden', k !== targetView);
+      });
       document.body.classList.toggle('view-custom', targetView === 'custom');
+      document.body.classList.toggle('view-game', targetView === 'game');
+      document.body.classList.toggle('view-cart', targetView === 'cart');
 
       $$('[data-nav-view]').forEach(el => el.classList.toggle('is-nav-active', el.dataset.navView === targetView));
-      setBottomActive(targetView === 'custom' ? 'bnav-custom' : 'bnav-home');
+      const bnavMap = { home: 'bnav-home', custom: 'bnav-custom', cart: 'open-cart', game: 'open-more' };
+      setBottomActive(bnavMap[targetView] || 'bnav-home');
 
       if (!opts.skipHash) {
-        const desiredHash = targetView === 'custom' ? '#/personalizados' : '#/';
+        const hashMap = { home: '#/', custom: '#/personalizados', game: '#/jugar', cart: '#/carrito' };
+        const desiredHash = hashMap[targetView] || '#/';
         if (window.location.hash !== desiredHash) {
           history.replaceState(null, '', desiredHash);
         }
@@ -4922,6 +4812,28 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         updateStudio();
         if (typeof scrollcraft !== 'undefined') { scrollcraft.observeReveals(); scrollcraft.schedule(); }
         if (!opts.noScroll) window.scrollTo({ top: 0, behavior: changed ? 'auto' : 'smooth' });
+      } else if (targetView === 'game') {
+        syncArcadeClaimedUI();
+        if (!opts.noScroll) window.scrollTo({ top: 0, behavior: changed ? 'auto' : 'smooth' });
+        if (typeof scrollcraft !== 'undefined') { scrollcraft.observeReveals(); scrollcraft.schedule(); }
+        requestAnimationFrame(() => window.zcStack3D?.onActivate());
+      } else if (targetView === 'cart') {
+        renderCart();
+        if (opts.scrollTarget) {
+          const el = document.getElementById(opts.scrollTarget);
+          if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+        } else if (!opts.noScroll) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        if (typeof scrollcraft !== 'undefined') {
+          scrollcraft.rebuildPackReel();
+          scrollcraft.observeReveals();
+          scrollcraft.schedule();
+        }
+        requestAnimationFrame(() => {
+          window.zcPackReel3D?.onActivate({ resetScroll: !opts.scrollTarget });
+          if (typeof scrollcraft !== 'undefined') scrollcraft.schedule();
+        });
       } else {
         if (opts.scrollTarget) {
           const el = document.getElementById(opts.scrollTarget);
@@ -4929,6 +4841,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         } else if (!opts.noScroll) {
           window.scrollTo({ top: 0, behavior: changed ? 'auto' : 'smooth' });
         }
+        if (typeof scrollcraft !== 'undefined') { scrollcraft.observeReveals(); scrollcraft.schedule(); }
       }
     }
 
@@ -5703,7 +5616,7 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         : (looseQty > 0 ? `Te faltan ${minPack - looseQty} stickers sueltos para activar ${packPct}% OFF` : `Llevando ${minPack}+ stickers sueltos tenés ${packPct}% OFF automático`);
 
       if (!state.cart.length) {
-        $('#cartItemsList').innerHTML = `<div class="cart-empty">Tu carrito está vacío. Sumá stickers desde el catálogo o cargá tus diseños.</div>`;
+        $('#cartItemsList').innerHTML = `<div class="cart-empty">Tu carrito está vacío. Arriba estás viendo un pack de ejemplo en 3D; sumá tus diseños favoritos para verlo armado con tus stickers.<div class="cart-empty-cta"><button type="button" class="btn btn-primary btn-sm" data-action="go-home-section" data-target="catalogo">Elegir stickers del catálogo</button></div></div>`;
       } else {
         $('#cartItemsList').innerHTML = state.cart.map((it, i) => {
           const isReward = it.kind === 'reward';
@@ -6101,6 +6014,11 @@ Subí uno o varios diseños (PNG, JPG o WEBP) en Personalizar para ver el presup
         closeOverlays();
         switchView('custom');
       }
+      else if (act === 'go-game') {
+        e.preventDefault();
+        closeOverlays();
+        switchView('game');
+      }
       else if (act === 'go-home-section') {
         e.preventDefault();
         closeOverlays();
@@ -6149,36 +6067,24 @@ Ahora te paso mis archivos por acá.`);
         const inp = $('#searchInput');
         if (inp) inp.focus();
       }
-      else if (act === 'go-pack-reel') {
+      else if (act === 'go-pack-reel' || act === 'open-cart') {
         e.preventDefault();
         closeOverlays();
-        switchView('home', { scrollTarget: 'packReelSection' });
+        switchView('cart');
+      }
+      else if (act === 'scroll-cart-detail') {
+        e.preventDefault();
+        $('#cartCheckoutSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      else if (act === 'scroll-pack-top') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
       else if (act === 'reel-peek') {
         const idx = Number(btn.dataset.idx);
         if (typeof scrollcraft !== 'undefined') scrollcraft.togglePeek(idx);
       }
-      else if (act === 'reel-finish') {
-        if (!state.cart.length) {
-          $('#catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          toast('Elegí tus stickers del catálogo para armar tu pack');
-        } else {
-          const rewardItem = state.cart.find(c => c.kind === 'reward');
-          const paidSub = state.cart.filter(c => c.kind !== 'reward').reduce((a, b) => a + (Number(b.price) || 0) * (Number(b.qty) || 0), 0);
-          const minOrd = Math.max(0, Number(state.cfg.arcadeMinOrder) || 0);
-          if (rewardItem && paidSub < Math.max(1, minOrd)) {
-            $('#catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            return toast(minOrd > 0 ? `Sumá al menos ${ars(minOrd)} en stickers para validar tu regalo` : 'Sumá al menos 1 producto al pedido para llevar tu regalo');
-          }
-          const lines = state.cart.map(c => c.kind === 'reward'
-            ? `- [REGALO ZC ARCADE] ${c.qty}x ${c.name} (${c.meta}): GRATIS`
-            : `- ${c.qty}x ${c.name} (${c.meta}): ${ars(c.price * c.qty)}`);
-          const del = state.delivery === 'retiro' ? 'Retiro en Punta Alta / Bahía Blanca' : 'Envío a domicilio';
-          const packL = !$('#cartPackDiscRow').classList.contains('hidden') ? `\nDescuento pack: ${$('#cartPackDiscVal').textContent}` : '';
-          openWA(`Hola ZC Vinilos, Quiero confirmar este pack:\n\n${lines.join('\n')}${packL}\n\nEntrega: ${del}\nTotal estimado: ${$('#cartTotal').textContent}\n\n(Si sumé personalizados, ahora te paso mis archivos por acá).`);
-        }
-      }
-      else if (act === 'open-cart') { setBottomActive('open-cart'); renderCart(); openOverlay('#cartOverlay'); }
+
       else if (act === 'open-chat') { setBottomActive('open-chat'); openOverlay('#chatOverlay'); $('#chatInput').focus(); }
       else if (act === 'open-more') { setBottomActive('open-more'); openOverlay('#moreOverlay'); }
       else if (act === 'request-admin') {
@@ -6586,47 +6492,11 @@ Ahora te paso mis archivos por acá.`);
       }
 
       function syncPackSummaryMetrics(data) {
-        const dot = $('#packReelDot');
-        if (dot) dot.classList.toggle('is-live', data.isLive);
         const modeTag = $('#packReelModeTag');
         if (modeTag) {
           modeTag.textContent = data.isLive
-            ? `Tu pack real · ${data.totalUnits} ${data.totalUnits === 1 ? 'unidad' : 'unidades'}`
+            ? `Tu pack · ${data.totalUnits} ${data.totalUnits === 1 ? 'sticker' : 'stickers'}`
             : `Vista previa · ${data.totalUnits} modelos`;
-        }
-        const countEl = $('#packReelCount');
-        if (countEl) {
-          countEl.textContent = data.isLive
-            ? `${data.totalUnits} ${data.totalUnits === 1 ? 'sticker' : 'stickers'}`
-            : `${data.totalUnits} diseños`;
-        }
-        const totEl = $('#packReelTotal');
-        if (totEl) totEl.textContent = ars(data.estimatedTotal);
-
-        const { minPack, packPct, looseQty, packDisc } = computeCartTotals();
-        const noteEl = $('#packReelDiscountNote');
-        if (noteEl) {
-          if (!data.isLive) {
-            noteEl.textContent = packPct > 0
-              ? `Sumá ${minPack} stickers sueltos del catálogo para activar ${packPct}% OFF automático`
-              : 'Elegí tus diseños favoritos del catálogo y mirá cómo se arma tu pack en 3D';
-            noteEl.classList.remove('is-unlocked');
-          } else if (packDisc > 0) {
-            noteEl.textContent = `Promo Pack activa: ahorrás ${ars(packDisc)} (-${packPct}% OFF)`;
-            noteEl.classList.add('is-unlocked');
-          } else if (packPct > 0 && looseQty > 0 && looseQty < minPack) {
-            const rem = minPack - looseQty;
-            noteEl.textContent = `Te ${rem === 1 ? 'falta 1 sticker suelto' : 'faltan ' + rem + ' stickers sueltos'} para activar ${packPct}% OFF`;
-            noteEl.classList.remove('is-unlocked');
-          } else {
-            noteEl.textContent = 'Listo para coordinar retiro en Punta Alta / Bahía Blanca o envío a todo el país';
-            noteEl.classList.remove('is-unlocked');
-          }
-        }
-
-        const primaryBtn = $('#packReelPrimaryBtn');
-        if (primaryBtn) {
-          primaryBtn.textContent = data.isLive ? 'Finalizar pedido por WhatsApp' : 'Elegir mis stickers del catálogo';
         }
       }
 
@@ -6636,10 +6506,6 @@ Ahora te paso mis archivos por acá.`);
 
         const sig = JSON.stringify(state.cart.map(c => [c.key, c.qty, c.price])) + '|' + state.localProducts.length + '|' + state.delivery + '|' + state.couponApplied + '|' + state.cfg.packMinQty + '|' + state.cfg.packDiscountPct + '|' + state.cfg.couponPct;
         if (sig === lastSignature && lastPackData) {
-          if (state.cart.length) {
-            const { total } = computeCartTotals();
-            if ($('#packReelTotal')) $('#packReelTotal').textContent = ars(total);
-          }
           schedule();
           return;
         }
@@ -6690,35 +6556,6 @@ Ahora te paso mis archivos por acá.`);
         /* Push target scroll progress to Three.js Spring-Damper 3D Pack Engine */
         window.zcPackReel3D?.setScrollProgress(p);
 
-        let phaseIdx = 0;
-        if (p >= 0.82) phaseIdx = 3;
-        else if (p >= 0.56) phaseIdx = 2;
-        else if (p >= 0.24) phaseIdx = 1;
-
-        const phases = [
-          {
-            title: 'Tus siluetas en vista explotada 3D',
-            desc: 'Cada sticker toma la silueta real de su diseño en vinilo troquelado. Deslizá para ver cómo convergen con física real.'
-          },
-          {
-            title: 'Alineando tus stickers elegidos',
-            desc: 'Cada diseño planea por el aire con inercia suave y entra en eje sin superposiciones ni cortes.'
-          },
-          {
-            title: 'Apilado en contacto real, capa por capa',
-            desc: 'Los stickers aterrizan uno sobre otro con rebote amortiguado formando el grosor físico real de tu paquete.'
-          },
-          {
-            title: 'Bolsa protectora sellada y pack listo',
-            desc: 'Tocá "Girar 3D" para rotar tu paquete o tocá una miniatura abajo para sacar ese diseño de la pila.'
-          }
-        ];
-        const ph = phases[phaseIdx];
-        if ($('#packReelTitle')) $('#packReelTitle').textContent = ph.title;
-        if ($('#packReelDesc')) $('#packReelDesc').textContent = ph.desc;
-
-        $$('.pack-spec-chip').forEach((chip, i) => chip.classList.toggle('is-active', i <= phaseIdx));
-
         if ($('#packReelProgressFill')) $('#packReelProgressFill').style.transform = `scaleX(${p.toFixed(4)})`;
         if ($('#packReelPct')) $('#packReelPct').textContent = `${Math.round(p * 100)}%`;
       }
@@ -6761,7 +6598,7 @@ Ahora te paso mis archivos por acá.`);
         }
 
         const sec = $('#packReelSection');
-        if (sec && state.activeView === 'home') {
+        if (sec && state.activeView === 'cart') {
           const hdrH = hdr ? hdr.offsetHeight : 96;
           const rect = sec.getBoundingClientRect();
           const travel = Math.max(1, sec.offsetHeight - (window.innerHeight - hdrH));
@@ -6860,7 +6697,7 @@ Ahora te paso mis archivos por acá.`);
         renderCart();
         syncArcadeClaimedUI();
         toast(`¡${tierTitle} sumado a tu carrito!`);
-        openOverlay('#cartOverlay');
+        switchView('cart');
       }
     };
 
@@ -6902,6 +6739,8 @@ Ahora te paso mis archivos por acá.`);
       const resolveHashView = () => {
         const h = (window.location.hash || '').toLowerCase();
         if (h.includes('personalizados') || h === '#estudio') switchView('custom', { skipHash: true });
+        else if (h.includes('jugar') || h === '#juego') switchView('game', { skipHash: true });
+        else if (h.includes('carrito') || h === '#packreelsection') switchView('cart', { skipHash: true });
         else switchView('home', { skipHash: true, noScroll: true });
       };
       window.addEventListener('hashchange', resolveHashView);
@@ -7282,11 +7121,11 @@ Ahora te paso mis archivos por acá.`);
     packControls.enabled = false;
     packControls.target.set(0, 0.55, 0);
 
-    /* Studio Lighting */
-    packScene.add(new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 1.15));
+    /* Bright Gallery Studio Lighting (integrated with page light palette) */
+    packScene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e4, 1.38));
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.05);
-    keyLight.position.set(5.5, 11, 7.5);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.75);
+    keyLight.position.set(5.5, 12, 7.5);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.camera.near = 1;
@@ -7300,29 +7139,29 @@ Ahora te paso mis archivos por acá.`);
     keyLight.shadow.normalBias = 0.015;
     packScene.add(keyLight);
 
-    const cyanRim = new THREE.PointLight(0x06b6d4, 5.2, 18, 1.5);
-    cyanRim.position.set(-4.6, 3.2, -3.5);
-    packScene.add(cyanRim);
+    const softFill = new THREE.DirectionalLight(0xdce8fb, 0.72);
+    softFill.position.set(-5.5, 6, -4.5);
+    packScene.add(softFill);
 
-    const cobaltRim = new THREE.PointLight(0x3b82f6, 4.4, 18, 1.5);
-    cobaltRim.position.set(4.5, 2.5, -3.8);
+    const cobaltRim = new THREE.PointLight(0x3b82f6, 2.2, 18, 1.5);
+    cobaltRim.position.set(4.5, 3.2, -3.8);
     packScene.add(cobaltRim);
 
-    /* Sleek Dark-Tech Studio Ground Disc + Contact Shadow Catcher */
+    /* Cool-Stone Architectural Pedestal Disc (makes white die-cut edges & shadows pop cleanly) */
     const discBase = new THREE.Mesh(
-      new THREE.CylinderGeometry(3.05, 3.25, 0.16, 48),
-      new THREE.MeshStandardMaterial({ color: 0x0b1224, roughness: 0.42, metalness: 0.45 })
+      new THREE.CylinderGeometry(3.05, 3.22, 0.16, 48),
+      new THREE.MeshStandardMaterial({ color: 0xdce4f0, roughness: 0.68, metalness: 0.04 })
     );
     discBase.position.y = -0.105;
     discBase.receiveShadow = true;
     packScene.add(discBase);
 
     const discGlow = new THREE.Mesh(
-      new THREE.TorusGeometry(3.08, 0.032, 12, 64),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65 })
+      new THREE.TorusGeometry(3.06, 0.024, 12, 64),
+      new THREE.MeshBasicMaterial({ color: 0x0852db, transparent: true, opacity: 0.28 })
     );
     discGlow.rotation.x = Math.PI / 2;
-    discGlow.position.y = -0.025;
+    discGlow.position.y = -0.024;
     packScene.add(discGlow);
 
     /* Dynamic Sticker Layers Group */
@@ -7332,10 +7171,10 @@ Ahora te paso mis archivos por acá.`);
     /* Translucent Polypropylene Protective Pouch + ZC Header Seal (Phase 3) */
     const bagGroup = new THREE.Group();
     const bagShellMat = new THREE.MeshPhysicalMaterial({
-      color: 0xe0f2fe,
+      color: 0xdce8fb,
       roughness: 0.08,
-      metalness: 0.04,
-      transmission: 0.25,
+      metalness: 0.02,
+      transmission: 0.22,
       transparent: true,
       opacity: 0.0,
       clearcoat: 1.0,
@@ -7346,7 +7185,7 @@ Ahora te paso mis archivos por acá.`);
     const bagBox = new THREE.Mesh(new THREE.BoxGeometry(3.48, 1.0, 3.48), bagShellMat);
     bagGroup.add(bagBox);
 
-    const bagWireMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0 });
+    const bagWireMat = new THREE.LineBasicMaterial({ color: 0x0852db, transparent: true, opacity: 0 });
     const bagEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.5, 1.02, 3.5)), bagWireMat);
     bagGroup.add(bagEdges);
 
@@ -7453,11 +7292,11 @@ Ahora te paso mis archivos por acá.`);
           metalness: item.isHolo ? 0.38 : 0.05
         });
         const edgeMat = new THREE.MeshStandardMaterial({
-          color: item.isHolo ? colorHex : 0xf8fafc,
-          roughness: item.isHolo ? 0.18 : 0.55,
-          metalness: item.isHolo ? 0.72 : 0.03,
+          color: item.isHolo ? colorHex : 0xe2e8f0,
+          roughness: item.isHolo ? 0.18 : 0.65,
+          metalness: item.isHolo ? 0.68 : 0.02,
           emissive: colorHex,
-          emissiveIntensity: item.isHolo ? 0.28 : 0.03
+          emissiveIntensity: item.isHolo ? 0.22 : 0.0
         });
 
         const mesh = new THREE.Mesh(fallbackPackGeo, [capMat, edgeMat]);
@@ -7586,7 +7425,7 @@ Ahora te paso mis archivos por acá.`);
     packRenderer.setAnimationLoop(() => {
       packTimer.update();
       const dt = Math.min(Math.max(packTimer.getDelta(), 0), 0.1);
-      if (!ps.visible || $('#viewHome')?.classList.contains('is-view-hidden')) return;
+      if (!ps.visible || $('#viewCart')?.classList.contains('is-view-hidden')) return;
       packElapsed += dt;
 
       /* Smooth scroll progress + velocity for aerodynamic air-drag tilt */
@@ -7695,12 +7534,12 @@ Ahora te paso mis archivos por acá.`);
       ps.bagY += ps.bagVy * dt;
       ps.bagOpacity += (bagTargetOp - ps.bagOpacity) * Math.min(1, dt * 9);
       bagGroup.position.set(0, ps.bagY, 0);
-      bagShellMat.opacity = ps.bagOpacity * 0.30;
-      bagWireMat.opacity = ps.bagOpacity * 0.55;
+      bagShellMat.opacity = ps.bagOpacity * 0.24;
+      bagWireMat.opacity = ps.bagOpacity * 0.36;
       bagHeaderMat.opacity = ps.bagOpacity * 0.96;
 
-      /* Subtle glow pulse on studio disc */
-      discGlow.material.opacity = 0.45 + finishT * 0.4 + Math.sin(packElapsed * 2.2) * 0.08;
+      /* Subtle cobalt ring highlight on studio disc */
+      discGlow.material.opacity = 0.22 + finishT * 0.26;
 
       /* Camera Choreography: 3/4 Isometric Stack -> Overhead Top-Down View at the End */
       const centerMidY = lerp(Math.max(0.65, (n * floatGap) * 0.40), stackCenterY, stackT);
@@ -7744,7 +7583,25 @@ Ahora te paso mis archivos por acá.`);
       setPackModels,
       setScrollProgress,
       setPeek,
-      toggleOrbit
+      toggleOrbit,
+      onActivate(opts = {}) {
+        ps.visible = true;
+        handlePackResize();
+        if (opts.resetScroll) {
+          ps.scrollTarget = 0;
+          ps.scrollSmooth = 0;
+          ps.scrollVel = 0;
+          ps.bagY = 3.2;
+          ps.bagVy = 0;
+          ps.bagOpacity = 0;
+        }
+        const models = window.ZC_BRIDGE?.getPackModels();
+        if (models?.length && !ps.layers.length) setPackModels(models);
+      },
+      onDeactivate() {
+        if (ps.orbitMode) toggleOrbit(false);
+        ps.visible = false;
+      }
     };
   })();
 
@@ -8505,7 +8362,7 @@ Ahora te paso mis archivos por acá.`);
     renderer.setAnimationLoop(() => {
       timer.update();
       const dt = Math.min(Math.max(timer.getDelta(), 0), 0.1);
-      if (!gs.visible || $('#viewHome')?.classList.contains('is-view-hidden')) return;
+      if (!gs.visible || $('#viewGame')?.classList.contains('is-view-hidden')) return;
       elapsed += dt;
 
       const targetSky = Math.min(SKY_STOPS.length - 1, gs.layersCount / 5.5);
@@ -8651,7 +8508,23 @@ Ahora te paso mis archivos por acá.`);
       claimPrize,
       enterInspect,
       exitInspect,
-      refreshStickers
+      refreshStickers,
+      onActivate() {
+        gs.visible = true;
+        handleResize();
+        syncHUD();
+      },
+      onDeactivate() {
+        if (gs.mode === 'playing') {
+          gs.mode = 'idle';
+          guideGroup.visible = false;
+          stageWrap.classList.remove('is-playing');
+          $('#stack3dStartOverlay')?.classList.remove('hidden');
+          $('#stack3dTapHint')?.classList.add('hidden');
+          buildIdlePreviewTower();
+        }
+        gs.visible = false;
+      }
     };
   })();
   </script>
